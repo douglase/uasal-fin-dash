@@ -1,0 +1,11 @@
+object_code,object_name,eoc,is_labor,is_fringe,fa_base,include,note
+1100,Civilian salaries,LABOR_DIRECT,True,False,True,True,Direct labor charged from payroll distribution
+1200,Leave and benefits,FRINGE,False,True,True,True,Fringe applied to direct labor
+2100,Travel of persons,TRAVEL,False,False,True,True,"Houston (MSC), Cape Kennedy (KSC), vendor visits"
+2300,Transportation of things,OTHER_DIRECT,False,False,True,True,Shipping of flight hardware and GSE
+2500,Contractual services,SUBCONTRACT,False,False,True,True,Fixed-price and cost-type procurements of instrument assemblies
+2510,Film and photographic services,OTHER_DIRECT,False,False,True,True,Film processing and densitometry services
+2600,Supplies and materials,MATERIALS,False,False,True,True,Laboratory stock and shop materials
+3100,Equipment,EQUIPMENT,False,False,False,True,Capital test equipment (excluded from the G&A base)
+9100,Laboratory overhead,INDIRECT,False,False,False,True,Applied at 60% of direct labor and fringe
+9200,General and administrative,INDIRECT,False,False,False,True,Applied at 6% of direct cost excluding equipment

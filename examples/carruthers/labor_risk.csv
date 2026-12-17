@@ -1,0 +1,6 @@
+wbs,uncertainty,note
+1,10%,"Project management is level of effort with a steady team"
+4.2,+40%/-10%,"Data reduction grows with the film returned from the lunar surface; a short exposure set shrinks it less than a long one grows it"
+5.1,+30%/-10%,"Instrument integration and test labor tends to run long after the detector overrun"
+5.1.6,+50%/-15%,"Signal electronics rework is possible after the vibration test"
+10.1,25%,"Crew training hours depend on the Apollo 16 schedule"

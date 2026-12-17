@@ -1,0 +1,2 @@
+check_id,reason,evidence,proposed_by,proposed_on,approved_by,approved_on
+R2:JO-7120-03:197206,"NRL's December 1971 job-order control total for JO-7120-03 posts a $1,860.00 travel voucher (TV-71-2231, Houston stowage review) that the transaction detail carries in January 1972. The accounting office confirmed the voucher was keyed to the wrong period. Report from detail; the January detail catches up.",out/checks.md R2:JO-7120-03:197206,Project Manager,1972-01-08,NRL Comptroller (financial analyst),1972-01-10

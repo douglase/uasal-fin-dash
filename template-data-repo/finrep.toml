@@ -1,0 +1,75 @@
+# finrep project configuration for a University of Arizona project whose month-end UA Analytics
+# downloads are kept in this repository. Reference: the finrep user guide, "Configuration reference".
+# Paths are relative to this file. Replace every value marked REPLACE.
+
+[project]
+adapter = "ua_analytics"            # read the raw UA Analytics downloads in ua/<month>/
+name = "Example Instrument Project" # REPLACE
+short = "EXAMPLE"                   # REPLACE: a short name for headings
+performer = "University of Arizona" # REPLACE
+customer = "Sponsor"                # REPLACE
+agreement = ""                      # optional: the award or agreement number
+as_of = "2026-10"                   # the last closed month: set it each month to the newest ua/ folder's month
+period_start = "2026-07"            # REPLACE: authority to proceed
+period_end = "2028-06"              # REPLACE: end of the period of performance
+fy_start_month = 7                  # UA's fiscal year starts 1 July
+report_fy_start_month = 7           # fiscal-year buckets in the time-phased table (T3); 10 for a federal year
+currency_note = "USD, then-year dollars"
+baseline_date = "2026-07-01"        # REPLACE: when the frozen plan (baseline.csv) was cut
+
+[paths]
+ua_reports = "ua"                   # one folder per month-end, e.g. ua/2026-10/, holding that month's downloads unchanged
+wbs = "wbs.csv"
+object_codes = "object_codes.csv"   # UA object codes mapped to elements of cost (UA's public list; extend as needed)
+accounts = "accounts.csv"
+team_map = "team_map.csv"
+rates = "rates.csv"
+labor_forecast = "labor_forecast.csv"
+nonlabor_forecast = "nonlabor_forecast.csv"
+baseline = "baseline.csv"
+changes = "changes.csv"
+funding = "funding.csv"
+milestones = "milestones.csv"
+waivers = "waivers.csv"
+narratives = "narratives.csv"
+out = "out"                         # built by CI; never committed (.gitignore)
+
+# [budget]                          # optional: the pdmbomgen budget tables (hardware cost model of record).
+# costs = "budget/costs.csv"        # scripts/build_reports.sh fills budget/ from BUDGET_REPO_URL at build time
+# specs = "budget/specs.csv"        # (the pdmbomgen budget repository), or commit a copy here
+# bom = "budget/PLACEHOLDER_pdmout.csv"   # the BOM export from VAULT_REPO_URL / VAULT_BOM_PATH, for check R6
+# bomgen_toml = "budget/bomgen.toml"
+
+[checks]
+waivers = false                     # true: every waivable failure needs an approved row in waivers.csv
+
+[thresholds]
+var_pct = 10                        # a variance needs a remark when BOTH thresholds are exceeded
+var_usd = 25000
+require_both = true
+min_cell_headcount = 3              # labor dollars are shown only for groups of at least this many people
+
+# [[indirect]]                      # REPLACE and uncomment: the agreement's F&A rate, applied to the estimate to complete
+# object_code = "7950"
+# name = "F&A"
+# rate = 0.10
+# base = ["LABOR_DIRECT", "FRINGE", "MATERIALS", "OTHER_DIRECT", "TRAVEL"]
+
+# [pay_periods]                     # optional: the payroll calendar, for the expense summary's pay-period tables
+# end = "2026-10-24"                # any pay-period end date
+# days = 14
+# count = 4
+
+# [filter]                          # optional: report only these Account Numbers (one finrep.toml per report)
+# accounts = ["1000001"]
+
+[risk]                              # the cost-risk report: pdmbomgen's Monte Carlo with labor by WBS element
+labor = "labor_risk.csv"            # wbs, uncertainty, note; a summary element covers the elements under it
+labor_uncertainty = "20%"           # elements not listed there
+hardware_uncertainty = "20%"        # costs.csv specs with no Uncertainty
+
+[notebooks]                         # the reports `finrep report` writes; these names are shipped with finrep
+report = "ledger_cost_report"
+budget = "ledger_budget_report"
+expenses = "ledger_expense_summary"
+risk = "ledger_risk_report"

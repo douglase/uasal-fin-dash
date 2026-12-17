@@ -1,0 +1,370 @@
+object_code,object_name,eoc,is_labor,is_fringe,fa_base,include,seen_in_project,reports_to,capital_class,note
+1000,Personal Services-Budget,LABOR_DIRECT,True,False,True,True,False,1100,,
+1100,Salaries-Budget,LABOR_DIRECT,True,False,True,True,False,1100,,
+1110,Clinical Salaries (ERE 5),LABOR_DIRECT,True,False,True,True,False,1100,,
+1120,Federal Salaries (ere 6),LABOR_DIRECT,True,False,True,True,False,1100,,
+1140,Regular Academic App/Fac Salaries (ere4),LABOR_DIRECT,True,False,True,True,True,1100,,
+1141,Regular App/Fac Temp Funds (ere 4),LABOR_DIRECT,True,False,True,True,True,1100,,
+1145,Ancillary App/Fac Fiscal Salaries (ere7),LABOR_DIRECT,True,False,True,True,False,1100,,
+1146,Ancillary App/Fac Academic Salari (ere7),LABOR_DIRECT,True,False,True,True,False,1100,,
+1148,Clinical Assistant Salaries (ere7),LABOR_DIRECT,True,False,True,True,False,1100,,
+1149,Clinical Asst PharmacySalaries (ere 4),LABOR_DIRECT,True,False,True,True,False,1100,,
+1150,Fiscal App/Fac Salaries (ere 4),LABOR_DIRECT,True,False,True,True,True,1100,,
+1151,Exec/Evening MBA Regular App/Fac (ere 4),LABOR_DIRECT,True,False,True,True,False,1100,,
+1152,Summer/Winter Sess Regular App/Fac(ere4,LABOR_DIRECT,True,False,True,True,False,1100,,
+1153,Employee Recognition Award - App&Faculty,LABOR_DIRECT,True,False,True,True,False,1100,,
+1158,Clinical Asst Exception Pay (ERE 7),LABOR_DIRECT,True,False,True,True,False,1100,,
+1160,Temporary Faculty/Administrative/Profess,LABOR_DIRECT,True,False,True,True,False,1100,,
+1161,Exec/Evening MBA Ancillary App/Fac (ere7,LABOR_DIRECT,True,False,True,True,False,1100,,
+1162,Ancillary App/Fac Limited Term (ere7),LABOR_DIRECT,True,False,True,True,False,1100,,
+1163,Employee Recognition Awrd - AncilFaculty,LABOR_DIRECT,True,False,True,True,False,1100,,
+1164,Post Doc Fiscal Salaries (ere 7),LABOR_DIRECT,True,False,True,True,True,1100,,
+1165,Post doc Temp Funds (ere 7),LABOR_DIRECT,True,False,True,True,False,1100,,
+1166,Post Doc Academic Salaries (ere 7),LABOR_DIRECT,True,False,True,True,False,1100,,
+1170,FWS Grad Student,LABOR_DIRECT,True,False,True,True,False,1100,,
+1173,Employee Recognition Award - Students,LABOR_DIRECT,True,False,True,True,False,1100,,
+1180,Classified Staff Salaries (ere 2),LABOR_DIRECT,True,False,True,True,True,1100,,
+1181,Employee Recognition Awd - ClassifiedReg,LABOR_DIRECT,True,False,True,True,False,1100,,
+1183,Employee Recognition Awrd-ClassifiedTemp,LABOR_DIRECT,True,False,True,True,False,1100,,
+1184,Ancillary App/Fac Temp Funds (ere7),LABOR_DIRECT,True,False,True,True,False,1100,,
+1185,Ancillary Staff Salaries (ere 3),LABOR_DIRECT,True,False,True,True,False,1100,,
+1190,Graduate Asst/Assoc Salaries (ere 8),LABOR_DIRECT,True,False,True,True,True,1100,,
+1191,Employee Recognition Award - Graduate,LABOR_DIRECT,True,False,True,True,False,1100,,
+1192,Summer/Winter SessGrad (ere 8),LABOR_DIRECT,True,False,True,True,False,1100,,
+1200,Allowance and Add'l Pay-Budget,LABOR_DIRECT,True,False,True,True,False,1100,,
+1210,SUPPLEMNTAL COMP-S/W,LABOR_DIRECT,True,False,True,True,False,1100,,
+1212,Supp Com Regular App/Fac (ere 4),LABOR_DIRECT,True,False,True,True,True,1100,,
+1213,Supp Comp Grad (ere 8),LABOR_DIRECT,True,False,True,True,True,1100,,
+1214,Supp Comp Classified Staff (ere 2),LABOR_DIRECT,True,False,True,True,False,1100,,
+1215,Supp Comp Clinical Faculty (ere 5),LABOR_DIRECT,True,False,True,True,False,1100,,
+1216,Supp Comp Ancillary App/Fac (ere7),LABOR_DIRECT,True,False,True,True,False,1100,,
+1217,Supp Comp Federal (ere 6),LABOR_DIRECT,True,False,True,True,False,1100,,
+1218,Supp Comp Ancillary Staff (ere3),LABOR_DIRECT,True,False,True,True,False,1100,,
+1220,Other Professional Services - Student,LABOR_DIRECT,True,False,True,True,False,1100,,
+1223,Other Prof Srv Clinical Faculty (ere 5),LABOR_DIRECT,True,False,True,True,False,1100,,
+1224,Other Prof Srv Ancillary App/Fac (ere7),LABOR_DIRECT,True,False,True,True,False,1100,,
+1225,Other Prof Srv App/Fac (ere 4),LABOR_DIRECT,True,False,True,True,False,1100,,
+1226,Moving Allowance-Clinical Faculty,LABOR_DIRECT,True,False,True,True,False,1100,,
+1228,Moving Allowance-Classified Staff,LABOR_DIRECT,True,False,True,True,False,1100,,
+1229,Moving Allowance-Faculty Ancillary,LABOR_DIRECT,True,False,True,True,True,1100,,
+1231,Moving Allowance-Ancillary Staff,LABOR_DIRECT,True,False,True,True,False,1100,,
+1232,Moving Allowance-RegularApp/FacTempFund,LABOR_DIRECT,True,False,True,True,False,1100,,
+1237,Moving Allowance-Regular Appointed,LABOR_DIRECT,True,False,True,True,False,1100,,
+1244,Transitional Benfit Allowance ERE 2,LABOR_DIRECT,True,False,True,True,False,1100,,
+1246,Transitional Benfit Allowance ERE 4,LABOR_DIRECT,True,False,True,True,False,1100,,
+1247,Transitional Benfit Allowance ERE 5,LABOR_DIRECT,True,False,True,True,False,1100,,
+1249,Transitional Benfit Allowance ERE 7,LABOR_DIRECT,True,False,True,True,False,1100,,
+1253,Cell Phone Allowance (Tax),LABOR_DIRECT,True,False,True,True,False,1100,,
+1257,Incentive Pay Clinical (ERE 5),LABOR_DIRECT,True,False,True,True,False,1100,,
+1258,Living Allowance (AMRCRP),LABOR_DIRECT,True,False,True,True,False,1100,,
+1265,Allowance Cash/Misc Appointed & Faculty,LABOR_DIRECT,True,False,True,True,False,1100,,
+1266,Allowance Cash/Misc Faculty Clinical,LABOR_DIRECT,True,False,True,True,False,1100,,
+1267,Auto Cash Allowance - Appointed&Faculty,LABOR_DIRECT,True,False,True,True,False,1100,,
+1268,Auto Cash Allowance - Faculty Ancillary,LABOR_DIRECT,True,False,True,True,False,1100,,
+1270,Cell Phone Allow Classified Staff Regulr,LABOR_DIRECT,True,False,True,True,False,1100,,
+1279,Living Allow (AMRCRP) Classifed Temp,LABOR_DIRECT,True,False,True,True,False,1100,,
+1280,Living Allow (AMRCRP) Graduate,LABOR_DIRECT,True,False,True,True,False,1100,,
+1281,Living Allow (AMRCRP)  Student,LABOR_DIRECT,True,False,True,True,False,1100,,
+1282,Child Care Voucher - Faculty Regular,LABOR_DIRECT,True,False,True,True,False,1100,,
+1283,Child Care Voucher - Faculty Clinical,LABOR_DIRECT,True,False,True,True,False,1100,,
+1284,Child Care Voucher - Faculty Ancillary,LABOR_DIRECT,True,False,True,True,False,1100,,
+1285,Child Care Voucher - Classified Regular,LABOR_DIRECT,True,False,True,True,False,1100,,
+1288,Child Care Voucher Grad Assist (ERE8),LABOR_DIRECT,True,False,True,True,False,1100,,
+1290,Adjustments to Salaries - FSO Only,LABOR_DIRECT,True,False,True,True,False,1100,,
+1291,Tech Allowance - Clinical Faculty,LABOR_DIRECT,True,False,True,True,False,1100,,
+1292,Tech Allowance - Student Employees,LABOR_DIRECT,True,False,True,True,False,1100,,
+1293,Tech Allowance - Classified Staff,LABOR_DIRECT,True,False,True,True,False,1100,,
+1294,Tech Allowance - Faculty Ancillary,LABOR_DIRECT,True,False,True,True,False,1100,,
+1295,Tech Allowance - Ancillary Staff,LABOR_DIRECT,True,False,True,True,False,1100,,
+1296,Tech Allowance - Reg App/Fac Temp Fund,LABOR_DIRECT,True,False,True,True,False,1100,,
+1297,Tech Allowance - Regular Appointed,LABOR_DIRECT,True,False,True,True,False,1100,,
+1298,Tech Allowance - Grad Assist/Assoc,LABOR_DIRECT,True,False,True,True,False,1100,,
+1299,Tech Allowance - Federal Employees,LABOR_DIRECT,True,False,True,True,False,1100,,
+1300,WAGES - Budget,LABOR_DIRECT,True,False,True,True,False,1100,,
+1310,Supplemental Pay - Not Encumbered,LABOR_DIRECT,True,False,True,True,False,1100,,
+1320,Supplemental Pay - Encumbered,LABOR_DIRECT,True,False,True,True,False,1100,,
+1330,Student Wages - Encumbered,LABOR_DIRECT,True,False,True,True,False,1100,,
+1340,Student Wages (ere1),LABOR_DIRECT,True,False,True,True,True,1100,,
+1345,High School Students - ERE 1,LABOR_DIRECT,True,False,True,True,False,1100,,
+1350,Work Study Students,LABOR_DIRECT,True,False,True,True,False,1100,,
+1360,Classified Staff Wages (ere 2),LABOR_DIRECT,True,False,True,True,True,1100,,
+1365,Extra Help Ancillary App/Fac Wages (ere7,LABOR_DIRECT,True,False,True,True,False,1100,,
+1370,Non Student Ancillary Staff Wages (ere3),LABOR_DIRECT,True,False,True,True,False,1100,,
+1371,Ancillary App/Fac Wages (ere 7),LABOR_DIRECT,True,False,True,True,False,1100,,
+1372,Post Doc Wages,LABOR_DIRECT,True,False,True,True,False,1100,,
+1375,Regular Appointed Wages,LABOR_DIRECT,True,False,True,True,True,1100,,
+1380,Overtime,LABOR_DIRECT,True,False,True,True,False,1100,,
+1381,Summer/Winter Student (ere 1),LABOR_DIRECT,True,False,True,True,False,1100,,
+1382,Overtime Pay - Student,LABOR_DIRECT,True,False,True,True,True,1100,,
+1383,Overtime Pay - Classified Regular,LABOR_DIRECT,True,False,True,True,True,1100,,
+1384,Overtime Pay - Classified Temporary,LABOR_DIRECT,True,False,True,True,False,1100,,
+1385,Overtime Pay - Appointed & Faculty,LABOR_DIRECT,True,False,True,True,False,1100,,
+1490,Adjustments to Wages - FSO Only,LABOR_DIRECT,True,False,True,True,False,1100,,
+2000,Employee Related Expenditures Budget,FRINGE,False,True,True,True,False,1200,,
+2110,Employee Related Expense (ERE),FRINGE,False,True,True,True,False,1200,,
+2111,Grad Assistant Tuition Remission (ERE),FRINGE,False,True,False,True,False,1200,,tuition: excluded from F&A base (P14)
+2112,Appointed & Faculty Regular ERE,FRINGE,False,True,True,True,False,1200,,
+2113,Faculty Clinical ERE,FRINGE,False,True,True,True,False,1200,,
+2114,Faculty Ancillary ERE,FRINGE,False,True,True,True,True,1200,,
+2115,Classified Regular ERE,FRINGE,False,True,True,True,False,1200,,
+2116,Classified Temporary ERE,FRINGE,False,True,True,True,False,1200,,
+2117,Student Employees ERE,FRINGE,False,True,True,True,True,1200,,
+2118,Federal Employees ERE,FRINGE,False,True,True,True,False,1200,,
+2119,Graduate Assistants ERE,FRINGE,False,True,True,True,True,1200,,
+2120,Graduate Assistants Tuition Remission ER,FRINGE,False,True,False,True,True,1200,,tuition: excluded from F&A base (P14)
+2121,Employee Full-Benefit ERE,FRINGE,False,True,True,True,True,1200,,
+2130,Graduate Tuition Benefit,FRINGE,False,True,False,True,True,1200,,tuition: excluded from F&A base (P14)
+2210,Instit Subsidy-Grad Asst Tuition Remissi,FRINGE,False,True,False,True,False,1200,,tuition: excluded from F&A base (P14)
+2390,Adjustments to ERE - FSO Only,FRINGE,False,True,True,True,False,1200,,
+2391,Adjustments to ERE - FSO/SPS Only,FRINGE,False,True,True,True,False,1200,,
+2395,HRA Expense - Financial Services Only,FRINGE,False,True,True,True,False,1200,,
+2710,Pension Expense,FRINGE,False,True,True,True,False,1200,,
+2711,OPEB Expense,FRINGE,False,True,True,True,False,1200,,
+3000,Other Direct Costs,OTHER_DIRECT,False,False,True,True,False,1400,,
+3100,OPERATIONS-Budget,OTHER_DIRECT,False,False,True,True,False,1400,,
+3110,Collection Agencies,OTHER_DIRECT,False,False,True,True,False,1400,,
+3120,Data Processing (External),OTHER_DIRECT,False,False,True,True,False,1400,,
+3125,Cloud Services,OTHER_DIRECT,False,False,True,True,False,1400,,
+3130,Entertainers & Performers,OTHER_DIRECT,False,False,True,True,False,1400,,
+3140,Financial,OTHER_DIRECT,False,False,True,True,False,1400,,
+3150,Lecturers' Fees & Stipends,OTHER_DIRECT,False,False,True,True,False,1400,,
+3151,Lecturer's Expenses (Pd to Third Party),OTHER_DIRECT,False,False,True,True,False,1400,,
+3152,Lecturer's Reimbursable Exp,OTHER_DIRECT,False,False,True,True,False,1400,,
+3160,Legal,OTHER_DIRECT,False,False,True,True,False,1400,,
+3170,Medical & Hospital Services,OTHER_DIRECT,False,False,True,True,False,1400,,
+3180,Security,OTHER_DIRECT,False,False,True,True,False,1400,,
+3190,Sports Officials,OTHER_DIRECT,False,False,True,True,False,1400,,
+3210,Subject Pay,OTHER_DIRECT,False,False,True,True,False,1400,,
+3220,Supervising Teachers,OTHER_DIRECT,False,False,True,True,False,1400,,
+3230,Technical Consultants,OTHER_DIRECT,False,False,True,True,True,1400,,
+3231,Tech Consult Exp (Pd to Third Party),OTHER_DIRECT,False,False,True,True,False,1400,,
+3232,Technical Consultant Reimbursable Expens,OTHER_DIRECT,False,False,True,True,False,1400,,
+3240,Temporary Labor,OTHER_DIRECT,False,False,True,True,True,1400,,
+3251,Participant Support-Stipend,OTHER_DIRECT,False,False,True,True,False,1400,,
+3252,Participant Support-Supplies,OTHER_DIRECT,False,False,True,True,False,1400,,
+3253,Participant Support-Travel,OTHER_DIRECT,False,False,True,True,False,1400,,
+3254,Participant Support-Other,OTHER_DIRECT,False,False,True,True,False,1400,,
+3310,Consultant Exp - Pd to Third Party,OTHER_DIRECT,False,False,True,True,False,1400,,
+3320,Patient Care Codes (SP Only),OTHER_DIRECT,False,False,True,True,False,1400,,
+3330,Patient Travel Reimbursement-SP ONLY,OTHER_DIRECT,False,False,True,True,False,1400,,
+3340,Subcontracts-Non-OH-SP,SUBCONTRACT,False,False,True,True,True,1400,,"subcontract: in F&A base (assumption A4, P26)"
+3345,Subcontracts-Non_OH ICA only,SUBCONTRACT,False,False,True,True,False,1400,,"subcontract: in F&A base (assumption A4, P26)"
+3350,Subcontracts-OH-SP ONLY,SUBCONTRACT,False,False,True,True,True,1400,,"subcontract: in F&A base (assumption A4, P26)"
+3480,Search Firm Services,OTHER_DIRECT,False,False,True,True,False,1400,,
+3481,Search Firm Travel,OTHER_DIRECT,False,False,True,True,False,1400,,
+3490,Other Professional Services,OTHER_DIRECT,False,False,True,True,True,1400,,
+3491,Other Pro Servi Reim (Pd to Third Party),OTHER_DIRECT,False,False,True,True,False,1400,,
+3492,Other Pro Service Reimbursable Expenses,OTHER_DIRECT,False,False,True,True,False,1400,,
+3510,R/M Services-Buildings,OTHER_DIRECT,False,False,True,True,False,1400,,
+3511,R/M Services-Chargebacks,OTHER_DIRECT,False,False,True,True,True,1400,,
+3530,R/M Services-Data Processing,OTHER_DIRECT,False,False,True,True,False,1400,,
+3550,R/M Services-Grounds,OTHER_DIRECT,False,False,True,True,False,1400,,
+3570,R/M Services-Scientific/Med Equipment,OTHER_DIRECT,False,False,True,True,False,1400,,
+3590,R/M Services-Office Furniture & Equipmen,OTHER_DIRECT,False,False,True,True,False,1400,,
+3620,R/M Services-Vehicle,OTHER_DIRECT,False,False,True,True,False,1400,,
+3780,R/M Services-Other,OTHER_DIRECT,False,False,True,True,False,1400,,
+3810,Networking,OTHER_DIRECT,False,False,True,True,False,1400,,
+3820,Postage & Mailing,OTHER_DIRECT,False,False,True,True,False,1400,,
+3830,Communications Installation Charges,OTHER_DIRECT,False,False,True,True,False,1400,,
+3840,Communications Equipment Charges,MATERIALS,False,False,True,True,False,1300,,
+3850,Communication User FTE Charges-UITS Only,OTHER_DIRECT,False,False,True,True,False,1400,,
+3860,Toll Usage Charges,OTHER_DIRECT,False,False,True,True,False,1400,,
+3870,Express Shipping,OTHER_DIRECT,False,False,True,True,False,1400,,
+3880,Shipping & Handling,OTHER_DIRECT,False,False,True,True,True,1400,,
+3950,Mobile Communication Service Plans,OTHER_DIRECT,False,False,True,True,False,1400,,
+3990,Communications - Other,OTHER_DIRECT,False,False,True,True,False,1400,,
+4110,Advertising - Publications,OTHER_DIRECT,False,False,True,True,False,1400,,
+4120,Advertising - Other,OTHER_DIRECT,False,False,True,True,True,1400,,
+4130,Animal Charges - Internal,MATERIALS,False,False,True,True,False,1300,,
+4140,Data Processing - Internal,OTHER_DIRECT,False,False,True,True,False,1400,,
+4150,Educational Training,OTHER_DIRECT,False,False,True,True,True,1400,,
+4160,Insurance - State Self-Insurance,OTHER_DIRECT,False,False,True,True,False,1400,,
+4170,Insurance - Other,OTHER_DIRECT,False,False,True,True,False,1400,,
+4180,Parking Services,OTHER_DIRECT,False,False,True,True,False,1400,,
+4190,Security - Internal,OTHER_DIRECT,False,False,True,True,False,1400,,
+4210,Miscellaneous Research Services,OTHER_DIRECT,False,False,True,True,True,1400,,
+4215,Banner Research Services,OTHER_DIRECT,False,False,True,True,False,1400,,
+4218,Service Center Cost,OTHER_DIRECT,False,False,True,True,False,1400,,
+4220,Background Checks - Internal,OTHER_DIRECT,False,False,True,True,True,1400,,
+4230,Biosphere2 Usage Fee,OTHER_DIRECT,False,False,True,True,False,1400,,
+4280,Cancer Ctr Internal Services (SPS Only),OTHER_DIRECT,False,False,True,True,False,1400,,
+4290,Misc. Services - Other Internal,OTHER_DIRECT,False,False,True,True,True,1400,,
+4510,Utilities - Electrical,OTHER_DIRECT,False,False,True,True,False,1500,,
+4511,Purchased Utility - Electric - FM Only,OTHER_DIRECT,False,False,True,True,False,1500,,
+4512,General Power Electricity - FM Only,OTHER_DIRECT,False,False,True,True,False,1500,,
+4513,Off-Campus Properties - Electric - FM O,OTHER_DIRECT,False,False,True,True,False,1500,,
+4515,Utilities - Solar Electricity,OTHER_DIRECT,False,False,True,True,False,1500,,
+4517,Utilities - Electric - Principal/Depreci,OTHER_DIRECT,False,False,True,True,False,1500,,
+4520,Utilities - Gas,OTHER_DIRECT,False,False,True,True,False,1500,,
+4521,Purchased Utility - Gas - FM Only,OTHER_DIRECT,False,False,True,True,False,1500,,
+4523,Off-Campus Properties - Gas - FM Only,OTHER_DIRECT,False,False,True,True,False,1500,,
+4526,Turbine Purchased Utility - Gas - FM Onl,OTHER_DIRECT,False,False,True,True,False,1500,,
+4530,Utilities - Steam,OTHER_DIRECT,False,False,True,True,False,1500,,
+4534,Boiler Produced - Steam - FM Only,OTHER_DIRECT,False,False,True,True,False,1500,,
+4540,Utilities - Refrigeration,OTHER_DIRECT,False,False,True,True,False,1500,,
+4550,Utilities - Water/Sewer,OTHER_DIRECT,False,False,True,True,False,1500,,
+4551,Purchased Utility - Water/Sewer - FM Onl,OTHER_DIRECT,False,False,True,True,False,1500,,
+4552,General Use Water/Sewer - FM Only,OTHER_DIRECT,False,False,True,True,False,1500,,
+4553,Off-Campus Properties - Water/Sewer - FM,OTHER_DIRECT,False,False,True,True,False,1500,,
+4555,Reclaimed Water - FM Only,OTHER_DIRECT,False,False,True,True,False,1500,,
+4590,Utilities - Other,OTHER_DIRECT,False,False,True,True,False,1500,,
+4610,Rentals - Data Processing Equipment,MATERIALS,False,False,True,True,False,1300,,
+4620,Software Licenses/Royalties,MATERIALS,False,False,True,True,True,1300,,
+4630,Rentals - Facilities/Buildings,MATERIALS,False,False,True,True,False,1300,,
+4640,Rentals - Office Furniture & Equipment,MATERIALS,False,False,True,True,False,1300,,
+4650,Rentals - Reproduction Equipment,MATERIALS,False,False,True,True,False,1300,,
+4660,Royalties/Copyrights,MATERIALS,False,False,True,True,False,1300,,
+4670,Rentals - Shop/Construction/Maintenance,MATERIALS,False,False,True,True,False,1300,,
+4680,Rentals - Vehicles,MATERIALS,False,False,True,True,False,1300,,
+4690,Rentals - Other,MATERIALS,False,False,True,True,True,1300,,
+4790,Licenses / Rentals / Royalties - Other,MATERIALS,False,False,True,True,False,1300,,
+4810,Audiovisual/Media & Graphics Services,OTHER_DIRECT,False,False,True,True,False,1400,,
+4820,Photography Services,OTHER_DIRECT,False,False,True,True,False,1400,,
+4830,Photocopy - Departmental Service Center,OTHER_DIRECT,False,False,True,True,False,1400,,
+4840,Printing & Lithography,OTHER_DIRECT,False,False,True,True,False,1400,,
+4850,Departmental Copy Cards,MATERIALS,False,False,True,True,False,1300,,
+4860,Manuscript/Journal Printing/Publication,OTHER_DIRECT,False,False,True,True,False,1400,,
+4990,Printing & Photography - Other,MATERIALS,False,False,True,True,False,1300,,
+5110,Agriculture Supplies - Feed & Seed,MATERIALS,False,False,True,True,False,1300,,
+5120,Supplies - Animals & Poultry,MATERIALS,False,False,True,True,False,1300,,
+5130,Agriculture Supplies - Other,MATERIALS,False,False,True,True,False,1300,,
+5140,Training Materials,MATERIALS,False,False,True,True,False,1300,,
+5150,Data Processing Supplies,MATERIALS,False,False,True,True,True,1300,,
+5160,Drugs & Medicines,MATERIALS,False,False,True,True,False,1300,,
+5165,Controlled Substances,MATERIALS,False,False,True,True,False,1300,,
+5175,Business Meals,MATERIALS,False,False,True,True,True,1300,,
+5180,Educational Supplies,MATERIALS,False,False,True,True,False,1300,,
+5190,Field Supplies,MATERIALS,False,False,True,True,False,1300,,
+5210,Fuel & Lubricants,MATERIALS,False,False,True,True,False,1300,,
+5211,Alternative Fuel,MATERIALS,False,False,True,True,False,1300,,
+5220,Housekeeping Supplies,MATERIALS,False,False,True,True,False,1300,,
+5230,Office Supplies,MATERIALS,False,False,True,True,True,1300,,
+5240,Radioactive Materials,MATERIALS,False,False,True,True,False,1300,,
+5245,Compressed Gas,MATERIALS,False,False,True,True,False,1300,,
+5250,R/M Supplies - Building,MATERIALS,False,False,True,True,False,1300,,
+5260,R/M Supplies - Shop,MATERIALS,False,False,True,True,False,1300,,
+5270,R/M Supplies - Other,MATERIALS,False,False,True,True,False,1300,,
+5280,Regulated Chemicals,MATERIALS,False,False,True,True,False,1300,,
+5290,Research Supplies/Medical - Laboratory,MATERIALS,False,False,True,True,True,1300,,
+5310,Clothing,MATERIALS,False,False,True,True,False,1300,,
+5315,Safety Gear,MATERIALS,False,False,True,True,False,1300,,
+5320,Vehicles Supplies,MATERIALS,False,False,True,True,False,1300,,
+5330,Genomic Array Supplies-OH,MATERIALS,False,False,True,True,False,1300,,
+5340,Genomic Array Supplies-Non OH,MATERIALS,False,False,True,True,False,1300,,
+5350,Awards,MATERIALS,False,False,True,True,False,1300,,
+5490,Operating Supplies - Other,MATERIALS,False,False,True,True,False,1300,,
+5495,Fraud - Concur,MATERIALS,False,False,True,True,False,1300,,
+5510,Bad Debt Expense,OTHER_DIRECT,False,False,True,True,False,1400,,
+5517,Gain/Loss on Impaired Asset,MATERIALS,False,False,True,True,False,1300,,
+5520,Conference Registration Fees,MATERIALS,False,False,True,True,True,1300,,
+5530,UBIT TAX PD-FSO ONLY,MATERIALS,False,False,True,True,False,1300,,
+5535,Purchasing Transaction Fees,OTHER_DIRECT,False,False,True,True,False,1400,,
+5540,Dues,OTHER_DIRECT,False,False,True,True,False,1400,,
+5560,Freight In/Out - (Noncapital related),MATERIALS,False,False,True,True,True,1300,,
+5570,Interview and RecruitExpense-In State,OTHER_DIRECT,False,False,True,True,False,1400,,
+5571,Interview and RecruitExpense-Out State,OTHER_DIRECT,False,False,True,True,False,1400,,
+5580,Moving Expense - In State,OTHER_DIRECT,False,False,True,True,False,1400,,
+5581,Moving Expense - Out of State,OTHER_DIRECT,False,False,True,True,False,1400,,
+5590,Operational Advance,MATERIALS,False,False,True,True,False,1300,,
+5610,Subscriptions,MATERIALS,False,False,True,True,False,1300,,
+5620,STUDENT RECRUITMENT,MATERIALS,False,False,True,True,False,1300,,
+5721,NonCap Inventoried Equip Not-UA Owned,MATERIALS,False,False,True,True,False,1300,,
+5722,Non-Cap Sponsor Funded Equip - UA Owned,MATERIALS,False,False,True,True,False,1300,,
+5725,Non-Capital Inventoried Vehicle-UA Owned,MATERIALS,False,False,True,True,False,1300,,
+5730,Noninventoried Noncapitalized Equipment,MATERIALS,False,False,True,True,False,1300,,
+5760,Noncapitalized Equipment - EDP,MATERIALS,False,False,True,True,True,1300,,
+5770,Noncapitalized Equipment - Other,MATERIALS,False,False,True,True,False,1300,,
+5775,Noncapitalized Furnishings,MATERIALS,False,False,True,True,True,1300,,
+5780,Miscellaneous - Other Operating,MATERIALS,False,False,True,True,False,1300,,
+5785,Credit Memos - FSO Only,MATERIALS,False,False,True,True,False,1300,,
+5790,INTEREST EXP-INTERNL,MATERIALS,False,False,True,True,False,1300,,
+5792,Cost of Sales Budget,MATERIALS,False,False,True,True,False,1300,,
+5800,Resale Supplies-Tax Paid @ Purchase,MATERIALS,False,False,True,True,False,1300,,
+5810,Resale Supplies-Tax Collected @ Sale,MATERIALS,False,False,True,True,False,1300,,
+5820,Resale Supplies-Tax Paid @ Purchase,MATERIALS,False,False,True,True,False,1300,,
+5830,Resale Supplies-Tax Collected @ Sale,MATERIALS,False,False,True,True,False,1300,,
+5840,Pass-Through Chgs-Tax Pd @ Purch - FSO O,MATERIALS,False,False,True,True,False,1300,,
+5850,Pass-Through Chgs-Tax Col @ Sale- FSO On,MATERIALS,False,False,True,True,False,1300,,
+5890,Books - Department,MATERIALS,False,False,True,True,False,1300,,
+5899,Net Expenses - FSO Only,MATERIALS,False,False,True,True,False,1300,,
+6000,TRAVEL- Budget,TRAVEL,False,False,True,True,False,1400,,
+6100,TRAVEL- In State Budget,TRAVEL,False,False,True,True,False,1400,,
+6140,TRAVEL-IN STATE,TRAVEL,False,False,True,True,False,1400,,
+6141,TRAVEL-IN STATE AIRLINES,TRAVEL,False,False,True,True,False,1400,,
+6142,TRAVEL-IN STATE HOTEL,TRAVEL,False,False,True,True,False,1400,,
+6200,TRAVEL- Out of State Budget,TRAVEL,False,False,True,True,False,1400,,
+6240,TRAVEL-OUT STATE,TRAVEL,False,False,True,True,True,1400,,
+6241,TRAVEL-OUT OF STATE AIRLINES,TRAVEL,False,False,True,True,True,1400,,
+6242,TRAVEL-OUT STATE HOTEL,TRAVEL,False,False,True,True,True,1400,,
+6340,FOREIGN TRAVEL,TRAVEL,False,False,True,True,True,1400,,
+6341,TRAVEL-FOREIGN AIRLINES,TRAVEL,False,False,True,True,True,1400,,
+6342,TRAVEL-FOREIGN HOTEL,TRAVEL,False,False,True,True,True,1400,,
+7000,CAPITAL- Budget,EQUIPMENT,False,False,False,True,False,0070,CAPITAL,"capital group: excluded from F&A base (assumption A1, P25)"
+7100,HARD COST Budget,EQUIPMENT,False,False,False,True,False,0070,CAPITAL,"capital group: excluded from F&A base (assumption A1, P25)"
+7110,Land,EQUIPMENT,False,False,False,True,False,0070,CAPITAL,"capital group: excluded from F&A base (assumption A1, P25)"
+7120,Buildings,EQUIPMENT,False,False,False,True,False,0070,CAPITAL,"capital group: excluded from F&A base (assumption A1, P25)"
+7130,Leasehold Improvements,EQUIPMENT,False,False,False,True,False,0070,CAPITAL,"capital group: excluded from F&A base (assumption A1, P25)"
+7140,Infrastructure,EQUIPMENT,False,False,False,True,False,0070,CAPITAL,"capital group: excluded from F&A base (assumption A1, P25)"
+7150,Sports Facilities (excluding buildings),EQUIPMENT,False,False,False,True,False,0070,CAPITAL,"capital group: excluded from F&A base (assumption A1, P25)"
+7155,Capital Intangibles,EQUIPMENT,False,False,False,True,False,0070,CAPITAL,"capital group: excluded from F&A base (assumption A1, P25)"
+7160,Electronics,EQUIPMENT,False,False,False,True,False,0070,CAPITAL,"capital group: excluded from F&A base (assumption A1, P25)"
+7161,Internal Wiring,EQUIPMENT,False,False,False,True,False,0070,CAPITAL,"capital group: excluded from F&A base (assumption A1, P25)"
+7162,External Wiring,EQUIPMENT,False,False,False,True,False,0070,CAPITAL,"capital group: excluded from F&A base (assumption A1, P25)"
+7163,Telephone Switch,EQUIPMENT,False,False,False,True,False,0070,CAPITAL,"capital group: excluded from F&A base (assumption A1, P25)"
+7170,Grouped Equipment and Furnishings,EQUIPMENT,False,False,False,True,False,0070,CAPITAL,"capital group: excluded from F&A base (assumption A1, P25)"
+7200,SOFT COST Budget,EQUIPMENT,False,False,False,True,False,0070,CAPITAL,"capital group: excluded from F&A base (assumption A1, P25)"
+7210,Architecture/Engineering Fees,EQUIPMENT,False,False,False,True,False,0070,CAPITAL,"capital group: excluded from F&A base (assumption A1, P25)"
+7220,Consultant Fees,EQUIPMENT,False,False,False,True,False,0070,CAPITAL,"capital group: excluded from F&A base (assumption A1, P25)"
+7240,"PDC-Design, Construction & Engineering",EQUIPMENT,False,False,False,True,False,0070,CAPITAL,"capital group: excluded from F&A base (assumption A1, P25)"
+7250,## Construction,EQUIPMENT,False,False,False,True,False,0070,CAPITAL,"capital group: excluded from F&A base (assumption A1, P25)"
+7255,Capital Project Audit,EQUIPMENT,False,False,False,True,False,0070,CAPITAL,"capital group: excluded from F&A base (assumption A1, P25)"
+7260,## Renovation & Remodeling,EQUIPMENT,False,False,False,True,False,0070,CAPITAL,"capital group: excluded from F&A base (assumption A1, P25)"
+7280,FM Construction Svcs,EQUIPMENT,False,False,False,True,False,0070,CAPITAL,"capital group: excluded from F&A base (assumption A1, P25)"
+7281,FM Support Services,EQUIPMENT,False,False,False,True,False,0070,CAPITAL,"capital group: excluded from F&A base (assumption A1, P25)"
+7290,* Survey/Test/Inspect,EQUIPMENT,False,False,False,True,False,0070,CAPITAL,"capital group: excluded from F&A base (assumption A1, P25)"
+7320,PDC - Construction Management Services,EQUIPMENT,False,False,False,True,False,0070,CAPITAL,"capital group: excluded from F&A base (assumption A1, P25)"
+7330,CIP Reclass -FSO Only,EQUIPMENT,False,False,False,True,False,0070,CAPITAL,"capital group: excluded from F&A base (assumption A1, P25)"
+7340,* Outside Moving,EQUIPMENT,False,False,False,True,False,0070,CAPITAL,"capital group: excluded from F&A base (assumption A1, P25)"
+7370,## Site Clearance,EQUIPMENT,False,False,False,True,False,0070,CAPITAL,"capital group: excluded from F&A base (assumption A1, P25)"
+7380,## Site Development,EQUIPMENT,False,False,False,True,False,0070,CAPITAL,"capital group: excluded from F&A base (assumption A1, P25)"
+7390,## Site Parking & Landscaping Developmen,EQUIPMENT,False,False,False,True,False,0070,CAPITAL,"capital group: excluded from F&A base (assumption A1, P25)"
+7410,## Site Utilities Extensions,EQUIPMENT,False,False,False,True,False,0070,CAPITAL,"capital group: excluded from F&A base (assumption A1, P25)"
+7420,Construction Manager,EQUIPMENT,False,False,False,True,False,0070,CAPITAL,"capital group: excluded from F&A base (assumption A1, P25)"
+7430,* Advertising/Printing,EQUIPMENT,False,False,False,True,False,0070,CAPITAL,"capital group: excluded from F&A base (assumption A1, P25)"
+7440,Other Construction Costs,EQUIPMENT,False,False,False,True,False,0070,CAPITAL,"capital group: excluded from F&A base (assumption A1, P25)"
+7460,* Telecom Lines,EQUIPMENT,False,False,False,True,False,0070,CAPITAL,"capital group: excluded from F&A base (assumption A1, P25)"
+7461,Telecom Lines-outside/subcontract labor,EQUIPMENT,False,False,False,True,False,0070,CAPITAL,"capital group: excluded from F&A base (assumption A1, P25)"
+7470,## Specl Fixed Equip,EQUIPMENT,False,False,False,True,False,0070,CAPITAL,"capital group: excluded from F&A base (assumption A1, P25)"
+7475,Grouped CIP Equipment and Furnishings,EQUIPMENT,False,False,False,True,False,0070,CAPITAL,"capital group: excluded from F&A base (assumption A1, P25)"
+7480,State Risk Management Insurance Premium/,EQUIPMENT,False,False,False,True,False,0070,CAPITAL,"capital group: excluded from F&A base (assumption A1, P25)"
+7490,* Parking Replacement (allocated),EQUIPMENT,False,False,False,True,False,0070,CAPITAL,"capital group: excluded from F&A base (assumption A1, P25)"
+7510,* Debt Issuance Costs,EQUIPMENT,False,False,False,True,False,0070,CAPITAL,"capital group: excluded from F&A base (assumption A1, P25)"
+7520,Reimbursable,EQUIPMENT,False,False,False,True,False,0070,CAPITAL,"capital group: excluded from F&A base (assumption A1, P25)"
+7530,C/M Reimbursable,EQUIPMENT,False,False,False,True,False,0070,CAPITAL,"capital group: excluded from F&A base (assumption A1, P25)"
+7540,Asbestos Abatement,EQUIPMENT,False,False,False,True,False,0070,CAPITAL,"capital group: excluded from F&A base (assumption A1, P25)"
+7590,* Contingency,EQUIPMENT,False,False,False,True,False,0070,CAPITAL,"capital group: excluded from F&A base (assumption A1, P25)"
+7610,Agricultural Machines & Equipment,EQUIPMENT,False,False,False,True,False,0070,CAPITAL,"capital group: excluded from F&A base (assumption A1, P25)"
+7620,Data Processing Equipment,EQUIPMENT,False,False,False,True,False,0070,CAPITAL,"capital group: excluded from F&A base (assumption A1, P25)"
+7630,Educational Equipment,EQUIPMENT,False,False,False,True,False,0070,CAPITAL,"capital group: excluded from F&A base (assumption A1, P25)"
+7640,Fixed Equipment,EQUIPMENT,False,False,False,True,False,0070,CAPITAL,"capital group: excluded from F&A base (assumption A1, P25)"
+7650,Household & Related,EQUIPMENT,False,False,False,True,False,0070,CAPITAL,"capital group: excluded from F&A base (assumption A1, P25)"
+7660,Medical Equipment,EQUIPMENT,False,False,False,True,False,0070,CAPITAL,"capital group: excluded from F&A base (assumption A1, P25)"
+7670,Office Equipment & Fixtures,EQUIPMENT,False,False,False,True,False,0070,CAPITAL,"capital group: excluded from F&A base (assumption A1, P25)"
+7680,Reproduction Equipment,EQUIPMENT,False,False,False,True,False,0070,CAPITAL,"capital group: excluded from F&A base (assumption A1, P25)"
+7690,Scientific Equipment,EQUIPMENT,False,False,False,True,True,0070,CAPITAL,"capital group: excluded from F&A base (assumption A1, P25)"
+7710,Shop/Construction/Maintenance - Equipmen,EQUIPMENT,False,False,False,True,False,0070,CAPITAL,"capital group: excluded from F&A base (assumption A1, P25)"
+7720,Gasoline Powered Transportation Equipmen,EQUIPMENT,False,False,False,True,False,0070,CAPITAL,"capital group: excluded from F&A base (assumption A1, P25)"
+7721,Alternative Fuel Transportation Equipmen,EQUIPMENT,False,False,False,True,False,0070,CAPITAL,"capital group: excluded from F&A base (assumption A1, P25)"
+7730,Other Equipment,EQUIPMENT,False,False,False,True,False,0070,CAPITAL,"capital group: excluded from F&A base (assumption A1, P25)"
+7750,DELIVERABLE NON-O/H,EQUIPMENT,False,False,False,True,False,0070,CAPITAL,"capital group: excluded from F&A base (assumption A1, P25)"
+7760,Capital Equipment - Other Owned,EQUIPMENT,False,False,False,True,True,1300,CAPITAL_SPONSOR_HW,capital sponsor hardware (P24): excluded from F&A base; tie to pdmbomgen spec via po_map
+7770,Capital Equipment Trade In,EQUIPMENT,False,False,False,True,False,0070,CAPITAL,"capital group: excluded from F&A base (assumption A1, P25)"
+7800,Library Acquisitions Budget,EQUIPMENT,False,False,False,True,False,0070,CAPITAL,"capital group: excluded from F&A base (assumption A1, P25)"
+7810,Library Acquisitions - Books,EQUIPMENT,False,False,False,True,False,0070,CAPITAL,"capital group: excluded from F&A base (assumption A1, P25)"
+7820,Library Acquisitions - Periodicals,EQUIPMENT,False,False,False,True,False,0070,CAPITAL,"capital group: excluded from F&A base (assumption A1, P25)"
+7830,Library Acquisitions - Other,EQUIPMENT,False,False,False,True,False,0070,CAPITAL,"capital group: excluded from F&A base (assumption A1, P25)"
+7840,* Art Objects & Displays,EQUIPMENT,False,False,False,True,False,0070,CAPITAL,"capital group: excluded from F&A base (assumption A1, P25)"
+7950,Indirect Cost Charge - FSO Only,INDIRECT,False,False,False,True,True,1800,,F&A charge itself; never in its own base
+7960,Gift Administrative Charge - FSO Only,INDIRECT,False,False,False,True,False,1800,,F&A charge itself; never in its own base
+7961,Administrative & Collection Costs,OTHER_DIRECT,False,False,True,True,False,1400,,
+7975,Sales & Service Int Cost Allocation,INDIRECT,False,False,False,True,False,1800,,F&A charge itself; never in its own base

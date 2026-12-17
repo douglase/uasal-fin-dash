@@ -1,0 +1,16 @@
+person_id,account,team,org,function,wbs,alloc_pct,labor_category,start,end,note
+P01,JO-7120-02,Management,NRL Space Science Division,Engineering/Design,4.1,100,Principal Investigator,1970-07,1972-09,PI effort is science management
+P02,JO-7120-09,Management,NRL Space Science Division,Engineering/Design,1,100,Project Manager,1970-07,1972-09,
+P03,JO-7120-09,Management,NRL Space Science Division,Other,1,100,Administrative Officer,1970-07,1972-09,Half-time on this project
+P04,JO-7120-01,Optics,NRL Optical Shop,Engineering/Design,5.1.7.1,100,Optical Engineer,1970-07,1972-06,
+P05,JO-7120-01,Optics,NRL Optical Shop,Manufacturing/Fabrication/Assembly/Test,5.1.7.1,100,Optical Technician,1970-10,1972-03,
+P06,JO-7120-01,Electronics,NRL Space Science Division,Engineering/Design,5.1.6.1,100,Electronics Engineer,1970-07,1972-06,
+P07,JO-7120-01,Electronics,NRL Space Science Division,Engineering/Design,5.1.6.1,100,Electronics Engineer,1970-10,1972-04,
+P08,JO-7120-01,Electronics,NRL Space Science Division,Manufacturing/Fabrication/Assembly/Test,5.1.6.2,100,Electronics Technician,1970-11,1972-04,
+P09,JO-7120-01,Mechanical,NRL Engineering Services,Engineering/Design,5.1.2.1,100,Mechanical Engineer,1970-07,1972-05,
+P10,JO-7120-01,Mechanical,NRL Engineering Services,Manufacturing/Fabrication/Assembly/Test,5.1.2.1,100,Machinist,1970-11,1972-02,
+P11,JO-7120-01,Mechanical,NRL Engineering Services,Engineering/Design,5.1.2.2,100,Draftsman,1970-08,1971-12,
+P12,JO-7120-01,Detector,NRL Space Science Division,Engineering/Design,5.1.8.1,100,Detector Physicist,1970-07,1972-09,
+P13,JO-7120-01,Detector,NRL Space Science Division,Manufacturing/Fabrication/Assembly/Test,5.1.8.2,100,Vacuum Technician,1970-09,1972-06,
+P14,JO-7120-01,Detector,NRL Space Science Division,Manufacturing/Fabrication/Assembly/Test,5.1.1.4,100,Integration & Test Technician,1971-03,1972-09,
+P15,JO-7120-09,Management,NRL Space Science Division,Engineering/Design,2,100,Systems Engineer,1970-07,1972-09,

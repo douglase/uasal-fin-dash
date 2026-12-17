@@ -1,0 +1,46 @@
+# Build the documentation site (docsify + compiled Carruthers example + pdmbomgen pages)
+# on every push to the mainline branch and deploy it to GitHub Pages through Actions.
+#
+# Setup (once): Settings -> Pages -> Build and deployment -> Source: "GitHub Actions".
+# If the deploy job is refused with "Branch ... is not allowed to deploy to github-pages",
+# allow the mainline branch under Settings -> Environments -> github-pages -> Deployment
+# branches and tags (or choose "No restriction").
+#
+# Serving the docs/ folder of a branch directly also works for the hand-written pages and the
+# API reference, but the compiled example (reports, checks, WBS dictionary, BOM dashboard)
+# exists only in the built site, so its links are dead there.
+name: Publish docs to GitHub Pages
+on:
+  push:
+    branches: [main]
+  workflow_dispatch: {}
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e ".[test,report]" "pdmbomgen[mc] @ git+https://github.com/douglase/pdmbomgen.git@main"
+      - run: python -m pytest -q
+      - run: bash scripts/build_site.sh _site && touch _site/.nojekyll
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

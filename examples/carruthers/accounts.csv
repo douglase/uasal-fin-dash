@@ -1,0 +1,5 @@
+account,sub_account,contract,product,default_wbs,fund_source,in_scope,note
+JO-7120-01,,NASA-MSC-S201,FUVC,5.1.1.1,NASA reimbursable order (MSC),True,Task 1: flight hardware design and fabrication
+JO-7120-02,,NASA-MSC-S201,FUVC,4.1,NASA reimbursable order (MSC),True,Task 2: science planning and data reduction
+JO-7120-03,,NASA-MSC-S201,FUVC,10.1,NASA reimbursable order (MSC),True,Task 3: integration and mission support
+JO-7120-09,,NASA-MSC-S201,FUVC,1,NASA reimbursable order (MSC),True,Project management and reporting

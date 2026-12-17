@@ -1,0 +1,20 @@
+fiscal_year,fiscal_period,account,object_code,doc_number,vendor,amount,description
+1971,7,JO-7120-01,2500,PO-71-0388,NRL Electron Optics Branch,120000.00,"PO issued: Electrographic tube, film transport, canister (flight + backup 1)"
+1971,8,JO-7120-01,2500,PO-71-0412,NRL Optical Shop,85000.00,"PO issued: Primary mirror, objective grating, barrel (flight + backup 1)"
+1971,11,JO-7120-01,2500,PO-71-0388,NRL Electron Optics Branch,-36000.00,Relieved by invoice
+1971,12,JO-7120-01,2500,PO-71-0412,NRL Optical Shop,-42500.00,Relieved by invoice
+1971,12,JO-7120-01,2500,PO-71-0455,Chesapeake Precision Machining,18500.00,"PO issued: Tripod, azimuth table, clamp, handle (fixed price)"
+1972,1,JO-7120-01,2500,PO-71-0533,NRL Optical Shop,12000.00,PO issued: Backup optical assembly 2 (CR-01)
+1972,2,JO-7120-01,2500,PO-71-0388,NRL Electron Optics Branch,-48000.00,Relieved by invoice
+1972,3,JO-7120-01,2500,PO-71-0388,NRL Electron Optics Branch,30000.00,"Change order: Electrographic tube, film transport, canister (flight + backup 1)"
+1972,3,JO-7120-01,2500,PO-71-0412,NRL Optical Shop,-38250.00,Relieved by invoice
+1972,3,JO-7120-01,2500,PO-71-0455,Chesapeake Precision Machining,-18500.00,Relieved by invoice
+1972,3,JO-7120-01,2600,PO-71-0588,Harshaw Chemical,6500.00,PO issued: LiF and CaF2 corrector plate blanks
+1972,4,JO-7120-01,2500,PO-71-0388,NRL Electron Optics Branch,-30000.00,Relieved by invoice
+1972,4,JO-7120-01,2500,PO-71-0412,NRL Optical Shop,8500.00,"Change order: Primary mirror, objective grating, barrel (flight + backup 1)"
+1972,4,JO-7120-01,2500,PO-71-0601,NRL Electron Optics Branch,30000.00,PO issued: Second backup detector assembly (CR-01 option)
+1972,5,JO-7120-01,2500,PO-71-0388,NRL Electron Optics Branch,-21000.00,Relieved by invoice
+1972,5,JO-7120-01,2500,PO-71-0412,NRL Optical Shop,-12750.00,Relieved by invoice
+1972,5,JO-7120-01,2600,PO-71-0588,Harshaw Chemical,-3900.00,Relieved by invoice
+1972,5,JO-7120-01,2600,PO-71-0620,Eveready Industrial,8200.00,PO issued: Battery cells and case
+1972,6,JO-7120-01,2500,PO-71-0533,NRL Optical Shop,-12000.00,Relieved by invoice

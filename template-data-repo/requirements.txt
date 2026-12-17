@@ -1,0 +1,7 @@
+# finrep, the report code, with pdmbomgen (its Monte Carlo powers the cost-risk report and check R6
+# reconciles the hardware budget against pdmbomgen's own total). Both are installed fresh from GitHub on
+# every pipeline run, so this repository holds only data. The line tracks finrep's main branch, as
+# pdmbomgen's templates do: a fix reaches the next run with nothing to change here, and so would a
+# breaking change. To freeze the code (for example while a month-end is reviewed), replace "main" with
+# a commit or a release tag. Every report names the finrep version and commit that built it.
+finrep[pdmbomgen] @ git+https://github.com/douglase/uasal-fin-dash.git@main

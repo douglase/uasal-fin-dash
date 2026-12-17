@@ -1,0 +1,25 @@
+change_id,date,status,wbs,eoc,period,delta,description
+CR-01,1971-06-15,authorized,5.1.8.1,LABOR_DIRECT,1971-09,4000,Second backup unit requested by NASA MSC: detector assembly and acceptance labor
+CR-01,1971-06-15,authorized,5.1.8.1,LABOR_DIRECT,1971-10,4000,Second backup unit requested by NASA MSC: detector assembly and acceptance labor
+CR-01,1971-06-15,authorized,5.1.8.1,LABOR_DIRECT,1971-11,4000,Second backup unit requested by NASA MSC: detector assembly and acceptance labor
+CR-01,1971-06-15,authorized,5.1.8.1,LABOR_DIRECT,1971-12,2000,Second backup unit requested by NASA MSC: detector assembly and acceptance labor
+CR-01,1971-06-15,authorized,5.1.6.1,LABOR_DIRECT,1971-09,2000,Second backup unit requested by NASA MSC: electronics build labor
+CR-01,1971-06-15,authorized,5.1.6.1,LABOR_DIRECT,1971-10,2000,Second backup unit requested by NASA MSC: electronics build labor
+CR-01,1971-06-15,authorized,5.1.6.1,LABOR_DIRECT,1971-11,2000,Second backup unit requested by NASA MSC: electronics build labor
+CR-01,1971-06-15,authorized,5.1.6.1,LABOR_DIRECT,1971-12,2000,Second backup unit requested by NASA MSC: electronics build labor
+CR-01,1971-06-15,authorized,5.1.8.1,FRINGE,1971-09,560,Fringe on CR-01 labor
+CR-01,1971-06-15,authorized,5.1.8.1,FRINGE,1971-10,560,Fringe on CR-01 labor
+CR-01,1971-06-15,authorized,5.1.8.1,FRINGE,1971-11,560,Fringe on CR-01 labor
+CR-01,1971-06-15,authorized,5.1.8.1,FRINGE,1971-12,280,Fringe on CR-01 labor
+CR-01,1971-06-15,authorized,5.1.6.1,FRINGE,1971-09,280,Fringe on CR-01 labor
+CR-01,1971-06-15,authorized,5.1.6.1,FRINGE,1971-10,280,Fringe on CR-01 labor
+CR-01,1971-06-15,authorized,5.1.6.1,FRINGE,1971-11,280,Fringe on CR-01 labor
+CR-01,1971-06-15,authorized,5.1.6.1,FRINGE,1971-12,280,Fringe on CR-01 labor
+CR-01,1971-06-15,authorized,5.1.8.1,SUBCONTRACT,1971-10,30000,Second backup detector assembly (vendor option exercised)
+CR-01,1971-06-15,authorized,5.1.7.1,SUBCONTRACT,1971-09,12000,Second backup optical assembly
+CR-01,1971-06-15,authorized,5.1.8.1,INDIRECT,1971-09,8000,Overhead and G&A on CR-01
+CR-01,1971-06-15,authorized,5.1.8.1,INDIRECT,1971-12,6000,Overhead and G&A on CR-01
+CR-01,1971-06-15,authorized,5.1.6.1,INDIRECT,1971-09,5000,Overhead and G&A on CR-01
+CR-01,1971-06-15,authorized,5.1.6.1,INDIRECT,1971-12,5000,Overhead and G&A on CR-01
+CR-02,1971-11-20,under_consideration,4.2,LABOR_DIRECT,1972-07,9000,Skylab S-201 reflight feasibility study (NASA request; not yet negotiated)
+CR-02,1971-11-20,under_consideration,4.2,INDIRECT,1972-07,6000,Overhead and G&A on CR-02

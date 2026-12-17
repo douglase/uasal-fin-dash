@@ -1,0 +1,9 @@
+doc_number,spec,note
+PO-71-0412,RFQ-OPTICS-001,"Optical shop work order: primary mirror, grating, barrel (flight + backup 1)"
+PO-71-0533,RFQ-OPTICS-001,Backup optical assembly 2 (CR-01)
+PO-71-0388,RFQ-DETECTOR-001,Electrographic tube and film transport (flight + backup 1)
+PO-71-0601,RFQ-DETECTOR-001,Second backup detector assembly (CR-01 option)
+PO-71-0455,RFQ-MECH-001,Chesapeake Precision Machining: mount and handle set
+PO-71-0620,RFQ-POWER-001,Eveready Industrial: cells and case
+PO-71-0644,RFQ-THERMAL-001,Goddard blanket shop reimbursable
+PO-71-0588,RFQ-FILTER-001,Corrector plate blanks (cost-only spec)

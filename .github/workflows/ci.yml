@@ -1,0 +1,36 @@
+name: Tests
+on:
+  push:
+    branches-ignore: [gh-pages]
+  pull_request: {}
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install "ruff>=0.6"
+      - name: PEP 8 and numpydoc (settings in pyproject.toml)
+        run: |
+          ruff format --check .
+          ruff check .
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - run: pip install -e ".[test,report]" pytest-cov "pdmbomgen[mc] @ git+https://github.com/douglase/pdmbomgen.git@main"
+      - name: Tests, with the coverage floor
+        run: python -m pytest -q --cov=finrep --cov-report=term --cov-fail-under=90
+      - name: Notebooks and API pages are up to date with their generators
+        run: |
+          python3 tools/make_notebooks.py
+          python3 tools/build_api_docs.py
+          git diff --exit-code -- finrep/notebooks docs/api

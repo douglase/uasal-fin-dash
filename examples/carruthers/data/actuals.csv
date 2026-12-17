@@ -1,0 +1,479 @@
+post_date,fiscal_year,fiscal_period,account,object_code,object_name,amount,doc_number,vendor,description,wbs
+1970-07-10,1971,1,JO-7120-01,2600,Supplies and materials,1269.38,REQ-70-438,Kodak,Laboratory stock and shop materials,5.1.2.1
+1970-07-19,1971,1,JO-7120-01,2600,Supplies and materials,610.93,REQ-70-198,NRL Stockroom,Laboratory stock and shop materials,5.1.8.2
+1970-07-23,1971,1,JO-7120-03,2100,Travel of persons,495.95,TV-70-1369,,Travel: MSC Houston / vendor visits,10.1
+1970-07-28,1971,1,JO-7120-01,9100,Laboratory overhead,1089.04,,,Overhead 60% on labor and fringe,5.1.2.1
+1970-07-28,1971,1,JO-7120-01,9100,Laboratory overhead,1150.48,,,Overhead 60% on labor and fringe,5.1.6.1
+1970-07-28,1971,1,JO-7120-01,9100,Laboratory overhead,1137.55,,,Overhead 60% on labor and fringe,5.1.7.1
+1970-07-28,1971,1,JO-7120-01,9100,Laboratory overhead,1252.76,,,Overhead 60% on labor and fringe,5.1.8.1
+1970-07-28,1971,1,JO-7120-01,9200,General and administrative,185.07,,,G&A 6% on direct cost excluding equipment,5.1.2.1
+1970-07-28,1971,1,JO-7120-01,9200,General and administrative,115.05,,,G&A 6% on direct cost excluding equipment,5.1.6.1
+1970-07-28,1971,1,JO-7120-01,9200,General and administrative,113.75,,,G&A 6% on direct cost excluding equipment,5.1.7.1
+1970-07-28,1971,1,JO-7120-01,9200,General and administrative,125.28,,,G&A 6% on direct cost excluding equipment,5.1.8.1
+1970-07-28,1971,1,JO-7120-01,9200,General and administrative,36.66,,,G&A 6% on direct cost excluding equipment,5.1.8.2
+1970-07-28,1971,1,JO-7120-02,9100,Laboratory overhead,807.26,,,Overhead 60% on labor and fringe,4.1
+1970-07-28,1971,1,JO-7120-02,9200,General and administrative,80.73,,,G&A 6% on direct cost excluding equipment,4.1
+1970-07-28,1971,1,JO-7120-03,9200,General and administrative,29.76,,,G&A 6% on direct cost excluding equipment,10.1
+1970-07-28,1971,1,JO-7120-09,9100,Laboratory overhead,1744.83,,,Overhead 60% on labor and fringe,1
+1970-07-28,1971,1,JO-7120-09,9100,Laboratory overhead,1115.75,,,Overhead 60% on labor and fringe,2
+1970-07-28,1971,1,JO-7120-09,9200,General and administrative,174.48,,,G&A 6% on direct cost excluding equipment,1
+1970-07-28,1971,1,JO-7120-09,9200,General and administrative,111.57,,,G&A 6% on direct cost excluding equipment,2
+1970-08-05,1971,2,JO-7120-01,2600,Supplies and materials,307.30,REQ-70-244,Kodak,Laboratory stock and shop materials,5.1.7.1
+1970-08-23,1971,2,JO-7120-01,2600,Supplies and materials,635.25,REQ-70-562,Alcoa Metals,Laboratory stock and shop materials,5.1.8.2
+1970-08-25,1971,2,JO-7120-03,2100,Travel of persons,874.22,TV-70-2792,,Travel: MSC Houston / vendor visits,10.1
+1970-08-28,1971,2,JO-7120-01,9100,Laboratory overhead,742.73,,,Overhead 60% on labor and fringe,5.1.2.1
+1970-08-28,1971,2,JO-7120-01,9100,Laboratory overhead,530.26,,,Overhead 60% on labor and fringe,5.1.2.2
+1970-08-28,1971,2,JO-7120-01,9100,Laboratory overhead,951.45,,,Overhead 60% on labor and fringe,5.1.6.1
+1970-08-28,1971,2,JO-7120-01,9100,Laboratory overhead,962.36,,,Overhead 60% on labor and fringe,5.1.7.1
+1970-08-28,1971,2,JO-7120-01,9100,Laboratory overhead,1103.69,,,Overhead 60% on labor and fringe,5.1.8.1
+1970-08-28,1971,2,JO-7120-01,9200,General and administrative,74.27,,,G&A 6% on direct cost excluding equipment,5.1.2.1
+1970-08-28,1971,2,JO-7120-01,9200,General and administrative,53.03,,,G&A 6% on direct cost excluding equipment,5.1.2.2
+1970-08-28,1971,2,JO-7120-01,9200,General and administrative,95.14,,,G&A 6% on direct cost excluding equipment,5.1.6.1
+1970-08-28,1971,2,JO-7120-01,9200,General and administrative,114.67,,,G&A 6% on direct cost excluding equipment,5.1.7.1
+1970-08-28,1971,2,JO-7120-01,9200,General and administrative,110.37,,,G&A 6% on direct cost excluding equipment,5.1.8.1
+1970-08-28,1971,2,JO-7120-01,9200,General and administrative,38.12,,,G&A 6% on direct cost excluding equipment,5.1.8.2
+1970-08-28,1971,2,JO-7120-02,9100,Laboratory overhead,672.19,,,Overhead 60% on labor and fringe,4.1
+1970-08-28,1971,2,JO-7120-02,9200,General and administrative,67.22,,,G&A 6% on direct cost excluding equipment,4.1
+1970-08-28,1971,2,JO-7120-03,9200,General and administrative,52.45,,,G&A 6% on direct cost excluding equipment,10.1
+1970-08-28,1971,2,JO-7120-09,9100,Laboratory overhead,1327.97,,,Overhead 60% on labor and fringe,1
+1970-08-28,1971,2,JO-7120-09,9100,Laboratory overhead,910.64,,,Overhead 60% on labor and fringe,2
+1970-08-28,1971,2,JO-7120-09,9200,General and administrative,132.80,,,G&A 6% on direct cost excluding equipment,1
+1970-08-28,1971,2,JO-7120-09,9200,General and administrative,91.06,,,G&A 6% on direct cost excluding equipment,2
+1970-09-04,1971,3,JO-7120-03,2100,Travel of persons,1440.50,TV-70-2396,,Travel: MSC Houston / vendor visits,10.1
+1970-09-08,1971,3,JO-7120-01,2600,Supplies and materials,1287.20,REQ-70-338,Kodak,Laboratory stock and shop materials,5.1.1.4
+1970-09-23,1971,3,JO-7120-01,2600,Supplies and materials,434.30,REQ-70-234,Edmund Scientific,Laboratory stock and shop materials,5.1.1.4
+1970-09-28,1971,3,JO-7120-01,9100,Laboratory overhead,1089.04,,,Overhead 60% on labor and fringe,5.1.2.1
+1970-09-28,1971,3,JO-7120-01,9100,Laboratory overhead,529.02,,,Overhead 60% on labor and fringe,5.1.2.2
+1970-09-28,1971,3,JO-7120-01,9100,Laboratory overhead,1150.48,,,Overhead 60% on labor and fringe,5.1.6.1
+1970-09-28,1971,3,JO-7120-01,9100,Laboratory overhead,1137.55,,,Overhead 60% on labor and fringe,5.1.7.1
+1970-09-28,1971,3,JO-7120-01,9100,Laboratory overhead,1178.86,,,Overhead 60% on labor and fringe,5.1.8.1
+1970-09-28,1971,3,JO-7120-01,9100,Laboratory overhead,522.00,,,Overhead 60% on labor and fringe,5.1.8.2
+1970-09-28,1971,3,JO-7120-01,9200,General and administrative,103.29,,,G&A 6% on direct cost excluding equipment,5.1.1.4
+1970-09-28,1971,3,JO-7120-01,9200,General and administrative,108.90,,,G&A 6% on direct cost excluding equipment,5.1.2.1
+1970-09-28,1971,3,JO-7120-01,9200,General and administrative,52.90,,,G&A 6% on direct cost excluding equipment,5.1.2.2
+1970-09-28,1971,3,JO-7120-01,9200,General and administrative,115.05,,,G&A 6% on direct cost excluding equipment,5.1.6.1
+1970-09-28,1971,3,JO-7120-01,9200,General and administrative,113.75,,,G&A 6% on direct cost excluding equipment,5.1.7.1
+1970-09-28,1971,3,JO-7120-01,9200,General and administrative,117.89,,,G&A 6% on direct cost excluding equipment,5.1.8.1
+1970-09-28,1971,3,JO-7120-01,9200,General and administrative,52.20,,,G&A 6% on direct cost excluding equipment,5.1.8.2
+1970-09-28,1971,3,JO-7120-02,9100,Laboratory overhead,848.09,,,Overhead 60% on labor and fringe,4.1
+1970-09-28,1971,3,JO-7120-02,9200,General and administrative,84.81,,,G&A 6% on direct cost excluding equipment,4.1
+1970-09-28,1971,3,JO-7120-03,9200,General and administrative,86.43,,,G&A 6% on direct cost excluding equipment,10.1
+1970-09-28,1971,3,JO-7120-09,9100,Laboratory overhead,1537.19,,,Overhead 60% on labor and fringe,1
+1970-09-28,1971,3,JO-7120-09,9100,Laboratory overhead,931.64,,,Overhead 60% on labor and fringe,2
+1970-09-28,1971,3,JO-7120-09,9200,General and administrative,153.72,,,G&A 6% on direct cost excluding equipment,1
+1970-09-28,1971,3,JO-7120-09,9200,General and administrative,93.16,,,G&A 6% on direct cost excluding equipment,2
+1970-10-08,1971,4,JO-7120-01,2600,Supplies and materials,1322.74,REQ-70-877,Kodak,Laboratory stock and shop materials,5.1.8.2
+1970-10-10,1971,4,JO-7120-03,2100,Travel of persons,625.79,TV-70-1113,,Travel: MSC Houston / vendor visits,10.1
+1970-10-18,1971,4,JO-7120-01,2600,Supplies and materials,491.00,REQ-70-401,Alcoa Metals,Laboratory stock and shop materials,5.1.8.2
+1970-10-28,1971,4,JO-7120-01,9100,Laboratory overhead,998.65,,,Overhead 60% on labor and fringe,5.1.2.1
+1970-10-28,1971,4,JO-7120-01,9100,Laboratory overhead,587.52,,,Overhead 60% on labor and fringe,5.1.2.2
+1970-10-28,1971,4,JO-7120-01,9100,Laboratory overhead,1971.88,,,Overhead 60% on labor and fringe,5.1.6.1
+1970-10-28,1971,4,JO-7120-01,9100,Laboratory overhead,1726.48,,,Overhead 60% on labor and fringe,5.1.7.1
+1970-10-28,1971,4,JO-7120-01,9100,Laboratory overhead,1241.50,,,Overhead 60% on labor and fringe,5.1.8.1
+1970-10-28,1971,4,JO-7120-01,9100,Laboratory overhead,522.65,,,Overhead 60% on labor and fringe,5.1.8.2
+1970-10-28,1971,4,JO-7120-01,9200,General and administrative,99.86,,,G&A 6% on direct cost excluding equipment,5.1.2.1
+1970-10-28,1971,4,JO-7120-01,9200,General and administrative,58.75,,,G&A 6% on direct cost excluding equipment,5.1.2.2
+1970-10-28,1971,4,JO-7120-01,9200,General and administrative,197.19,,,G&A 6% on direct cost excluding equipment,5.1.6.1
+1970-10-28,1971,4,JO-7120-01,9200,General and administrative,172.65,,,G&A 6% on direct cost excluding equipment,5.1.7.1
+1970-10-28,1971,4,JO-7120-01,9200,General and administrative,124.15,,,G&A 6% on direct cost excluding equipment,5.1.8.1
+1970-10-28,1971,4,JO-7120-01,9200,General and administrative,161.09,,,G&A 6% on direct cost excluding equipment,5.1.8.2
+1970-10-28,1971,4,JO-7120-02,9100,Laboratory overhead,755.43,,,Overhead 60% on labor and fringe,4.1
+1970-10-28,1971,4,JO-7120-02,9200,General and administrative,75.54,,,G&A 6% on direct cost excluding equipment,4.1
+1970-10-28,1971,4,JO-7120-03,9200,General and administrative,37.55,,,G&A 6% on direct cost excluding equipment,10.1
+1970-10-28,1971,4,JO-7120-09,9100,Laboratory overhead,1681.04,,,Overhead 60% on labor and fringe,1
+1970-10-28,1971,4,JO-7120-09,9100,Laboratory overhead,882.22,,,Overhead 60% on labor and fringe,2
+1970-10-28,1971,4,JO-7120-09,9200,General and administrative,168.10,,,G&A 6% on direct cost excluding equipment,1
+1970-10-28,1971,4,JO-7120-09,9200,General and administrative,88.22,,,G&A 6% on direct cost excluding equipment,2
+1970-11-11,1971,5,JO-7120-03,2100,Travel of persons,1548.72,TV-70-1828,,Travel: MSC Houston / vendor visits,10.1
+1970-11-15,1971,5,JO-7120-01,2600,Supplies and materials,1288.49,REQ-70-295,NRL Stockroom,Laboratory stock and shop materials,5.1.6.1
+1970-11-18,1971,5,JO-7120-01,2600,Supplies and materials,1278.25,REQ-70-435,Kodak,Laboratory stock and shop materials,5.1.2.1
+1970-11-28,1971,5,JO-7120-01,9100,Laboratory overhead,1429.22,,,Overhead 60% on labor and fringe,5.1.2.1
+1970-11-28,1971,5,JO-7120-01,9100,Laboratory overhead,622.37,,,Overhead 60% on labor and fringe,5.1.2.2
+1970-11-28,1971,5,JO-7120-01,9100,Laboratory overhead,1956.92,,,Overhead 60% on labor and fringe,5.1.6.1
+1970-11-28,1971,5,JO-7120-01,9100,Laboratory overhead,352.46,,,Overhead 60% on labor and fringe,5.1.6.2
+1970-11-28,1971,5,JO-7120-01,9100,Laboratory overhead,1667.19,,,Overhead 60% on labor and fringe,5.1.7.1
+1970-11-28,1971,5,JO-7120-01,9100,Laboratory overhead,1252.76,,,Overhead 60% on labor and fringe,5.1.8.1
+1970-11-28,1971,5,JO-7120-01,9100,Laboratory overhead,495.83,,,Overhead 60% on labor and fringe,5.1.8.2
+1970-11-28,1971,5,JO-7120-01,9200,General and administrative,219.62,,,G&A 6% on direct cost excluding equipment,5.1.2.1
+1970-11-28,1971,5,JO-7120-01,9200,General and administrative,62.24,,,G&A 6% on direct cost excluding equipment,5.1.2.2
+1970-11-28,1971,5,JO-7120-01,9200,General and administrative,273.00,,,G&A 6% on direct cost excluding equipment,5.1.6.1
+1970-11-28,1971,5,JO-7120-01,9200,General and administrative,35.25,,,G&A 6% on direct cost excluding equipment,5.1.6.2
+1970-11-28,1971,5,JO-7120-01,9200,General and administrative,166.72,,,G&A 6% on direct cost excluding equipment,5.1.7.1
+1970-11-28,1971,5,JO-7120-01,9200,General and administrative,125.28,,,G&A 6% on direct cost excluding equipment,5.1.8.1
+1970-11-28,1971,5,JO-7120-01,9200,General and administrative,49.58,,,G&A 6% on direct cost excluding equipment,5.1.8.2
+1970-11-28,1971,5,JO-7120-02,9100,Laboratory overhead,882.64,,,Overhead 60% on labor and fringe,4.1
+1970-11-28,1971,5,JO-7120-02,9200,General and administrative,88.26,,,G&A 6% on direct cost excluding equipment,4.1
+1970-11-28,1971,5,JO-7120-03,9200,General and administrative,92.92,,,G&A 6% on direct cost excluding equipment,10.1
+1970-11-28,1971,5,JO-7120-09,9100,Laboratory overhead,1549.65,,,Overhead 60% on labor and fringe,1
+1970-11-28,1971,5,JO-7120-09,9100,Laboratory overhead,1008.25,,,Overhead 60% on labor and fringe,2
+1970-11-28,1971,5,JO-7120-09,9200,General and administrative,154.96,,,G&A 6% on direct cost excluding equipment,1
+1970-11-28,1971,5,JO-7120-09,9200,General and administrative,100.83,,,G&A 6% on direct cost excluding equipment,2
+1970-12-06,1971,6,JO-7120-01,2600,Supplies and materials,720.64,REQ-70-180,NRL Stockroom,Laboratory stock and shop materials,5.1.7.1
+1970-12-23,1971,6,JO-7120-03,2100,Travel of persons,2290.26,TV-70-1513,,Travel: MSC Houston / vendor visits,10.1
+1970-12-25,1971,6,JO-7120-01,2600,Supplies and materials,665.31,REQ-70-710,Allied Electronics,Laboratory stock and shop materials,5.1.8.2
+1970-12-28,1971,6,JO-7120-01,9100,Laboratory overhead,1158.80,,,Overhead 60% on labor and fringe,5.1.2.1
+1970-12-28,1971,6,JO-7120-01,9100,Laboratory overhead,545.82,,,Overhead 60% on labor and fringe,5.1.2.2
+1970-12-28,1971,6,JO-7120-01,9100,Laboratory overhead,2005.63,,,Overhead 60% on labor and fringe,5.1.6.1
+1970-12-28,1971,6,JO-7120-01,9100,Laboratory overhead,285.17,,,Overhead 60% on labor and fringe,5.1.6.2
+1970-12-28,1971,6,JO-7120-01,9100,Laboratory overhead,1337.32,,,Overhead 60% on labor and fringe,5.1.7.1
+1970-12-28,1971,6,JO-7120-01,9100,Laboratory overhead,1127.49,,,Overhead 60% on labor and fringe,5.1.8.1
+1970-12-28,1971,6,JO-7120-01,9100,Laboratory overhead,578.26,,,Overhead 60% on labor and fringe,5.1.8.2
+1970-12-28,1971,6,JO-7120-01,9200,General and administrative,115.88,,,G&A 6% on direct cost excluding equipment,5.1.2.1
+1970-12-28,1971,6,JO-7120-01,9200,General and administrative,54.58,,,G&A 6% on direct cost excluding equipment,5.1.2.2
+1970-12-28,1971,6,JO-7120-01,9200,General and administrative,200.56,,,G&A 6% on direct cost excluding equipment,5.1.6.1
+1970-12-28,1971,6,JO-7120-01,9200,General and administrative,28.52,,,G&A 6% on direct cost excluding equipment,5.1.6.2
+1970-12-28,1971,6,JO-7120-01,9200,General and administrative,176.97,,,G&A 6% on direct cost excluding equipment,5.1.7.1
+1970-12-28,1971,6,JO-7120-01,9200,General and administrative,112.75,,,G&A 6% on direct cost excluding equipment,5.1.8.1
+1970-12-28,1971,6,JO-7120-01,9200,General and administrative,97.74,,,G&A 6% on direct cost excluding equipment,5.1.8.2
+1970-12-28,1971,6,JO-7120-02,9100,Laboratory overhead,680.04,,,Overhead 60% on labor and fringe,4.1
+1970-12-28,1971,6,JO-7120-02,9200,General and administrative,68.00,,,G&A 6% on direct cost excluding equipment,4.1
+1970-12-28,1971,6,JO-7120-03,9200,General and administrative,137.42,,,G&A 6% on direct cost excluding equipment,10.1
+1970-12-28,1971,6,JO-7120-09,9100,Laboratory overhead,1601.69,,,Overhead 60% on labor and fringe,1
+1970-12-28,1971,6,JO-7120-09,9100,Laboratory overhead,897.05,,,Overhead 60% on labor and fringe,2
+1970-12-28,1971,6,JO-7120-09,9200,General and administrative,160.17,,,G&A 6% on direct cost excluding equipment,1
+1970-12-28,1971,6,JO-7120-09,9200,General and administrative,89.70,,,G&A 6% on direct cost excluding equipment,2
+1971-01-16,1971,7,JO-7120-03,2100,Travel of persons,682.78,TV-71-2314,,Travel: MSC Houston / vendor visits,10.1
+1971-01-20,1971,7,JO-7120-01,2600,Supplies and materials,1093.83,REQ-71-715,Alcoa Metals,Laboratory stock and shop materials,5.1.6.1
+1971-01-24,1971,7,JO-7120-01,2600,Supplies and materials,504.09,REQ-71-816,Kodak,Laboratory stock and shop materials,5.1.2.1
+1971-01-28,1971,7,JO-7120-01,9100,Laboratory overhead,1445.60,,,Overhead 60% on labor and fringe,5.1.2.1
+1971-01-28,1971,7,JO-7120-01,9100,Laboratory overhead,590.01,,,Overhead 60% on labor and fringe,5.1.2.2
+1971-01-28,1971,7,JO-7120-01,9100,Laboratory overhead,1947.53,,,Overhead 60% on labor and fringe,5.1.6.1
+1971-01-28,1971,7,JO-7120-01,9100,Laboratory overhead,345.80,,,Overhead 60% on labor and fringe,5.1.6.2
+1971-01-28,1971,7,JO-7120-01,9100,Laboratory overhead,1543.64,,,Overhead 60% on labor and fringe,5.1.7.1
+1971-01-28,1971,7,JO-7120-01,9100,Laboratory overhead,1252.76,,,Overhead 60% on labor and fringe,5.1.8.1
+1971-01-28,1971,7,JO-7120-01,9100,Laboratory overhead,465.09,,,Overhead 60% on labor and fringe,5.1.8.2
+1971-01-28,1971,7,JO-7120-01,9200,General and administrative,174.81,,,G&A 6% on direct cost excluding equipment,5.1.2.1
+1971-01-28,1971,7,JO-7120-01,9200,General and administrative,59.00,,,G&A 6% on direct cost excluding equipment,5.1.2.2
+1971-01-28,1971,7,JO-7120-01,9200,General and administrative,260.38,,,G&A 6% on direct cost excluding equipment,5.1.6.1
+1971-01-28,1971,7,JO-7120-01,9200,General and administrative,34.58,,,G&A 6% on direct cost excluding equipment,5.1.6.2
+1971-01-28,1971,7,JO-7120-01,9200,General and administrative,154.36,,,G&A 6% on direct cost excluding equipment,5.1.7.1
+1971-01-28,1971,7,JO-7120-01,9200,General and administrative,125.28,,,G&A 6% on direct cost excluding equipment,5.1.8.1
+1971-01-28,1971,7,JO-7120-01,9200,General and administrative,46.51,,,G&A 6% on direct cost excluding equipment,5.1.8.2
+1971-01-28,1971,7,JO-7120-02,9100,Laboratory overhead,749.14,,,Overhead 60% on labor and fringe,4.1
+1971-01-28,1971,7,JO-7120-02,9200,General and administrative,74.91,,,G&A 6% on direct cost excluding equipment,4.1
+1971-01-28,1971,7,JO-7120-03,9200,General and administrative,40.97,,,G&A 6% on direct cost excluding equipment,10.1
+1971-01-28,1971,7,JO-7120-09,9100,Laboratory overhead,1750.67,,,Overhead 60% on labor and fringe,1
+1971-01-28,1971,7,JO-7120-09,9100,Laboratory overhead,1023.08,,,Overhead 60% on labor and fringe,2
+1971-01-28,1971,7,JO-7120-09,9200,General and administrative,175.07,,,G&A 6% on direct cost excluding equipment,1
+1971-01-28,1971,7,JO-7120-09,9200,General and administrative,102.31,,,G&A 6% on direct cost excluding equipment,2
+1971-02-12,1971,8,JO-7120-03,2100,Travel of persons,886.80,TV-71-1577,,Travel: MSC Houston / vendor visits,10.1
+1971-02-13,1971,8,JO-7120-01,2600,Supplies and materials,208.94,REQ-71-917,Kodak,Laboratory stock and shop materials,5.1.8.2
+1971-02-17,1971,8,JO-7120-01,2600,Supplies and materials,188.06,REQ-71-642,NRL Stockroom,Laboratory stock and shop materials,5.1.7.1
+1971-02-28,1971,8,JO-7120-01,9100,Laboratory overhead,1528.97,,,Overhead 60% on labor and fringe,5.1.2.1
+1971-02-28,1971,8,JO-7120-01,9100,Laboratory overhead,622.37,,,Overhead 60% on labor and fringe,5.1.2.2
+1971-02-28,1971,8,JO-7120-01,9100,Laboratory overhead,1886.87,,,Overhead 60% on labor and fringe,5.1.6.1
+1971-02-28,1971,8,JO-7120-01,9100,Laboratory overhead,277.18,,,Overhead 60% on labor and fringe,5.1.6.2
+1971-02-28,1971,8,JO-7120-01,9100,Laboratory overhead,1711.16,,,Overhead 60% on labor and fringe,5.1.7.1
+1971-02-28,1971,8,JO-7120-01,9100,Laboratory overhead,1226.46,,,Overhead 60% on labor and fringe,5.1.8.1
+1971-02-28,1971,8,JO-7120-01,9100,Laboratory overhead,485.36,,,Overhead 60% on labor and fringe,5.1.8.2
+1971-02-28,1971,8,JO-7120-01,9200,General and administrative,152.90,,,G&A 6% on direct cost excluding equipment,5.1.2.1
+1971-02-28,1971,8,JO-7120-01,9200,General and administrative,62.24,,,G&A 6% on direct cost excluding equipment,5.1.2.2
+1971-02-28,1971,8,JO-7120-01,9200,General and administrative,188.69,,,G&A 6% on direct cost excluding equipment,5.1.6.1
+1971-02-28,1971,8,JO-7120-01,9200,General and administrative,27.72,,,G&A 6% on direct cost excluding equipment,5.1.6.2
+1971-02-28,1971,8,JO-7120-01,9200,General and administrative,182.40,,,G&A 6% on direct cost excluding equipment,5.1.7.1
+1971-02-28,1971,8,JO-7120-01,9200,General and administrative,122.65,,,G&A 6% on direct cost excluding equipment,5.1.8.1
+1971-02-28,1971,8,JO-7120-01,9200,General and administrative,61.07,,,G&A 6% on direct cost excluding equipment,5.1.8.2
+1971-02-28,1971,8,JO-7120-02,9100,Laboratory overhead,789.98,,,Overhead 60% on labor and fringe,4.1
+1971-02-28,1971,8,JO-7120-02,9200,General and administrative,79.00,,,G&A 6% on direct cost excluding equipment,4.1
+1971-02-28,1971,8,JO-7120-03,9200,General and administrative,53.21,,,G&A 6% on direct cost excluding equipment,10.1
+1971-02-28,1971,8,JO-7120-09,9100,Laboratory overhead,1711.03,,,Overhead 60% on labor and fringe,1
+1971-02-28,1971,8,JO-7120-09,9100,Laboratory overhead,1024.32,,,Overhead 60% on labor and fringe,2
+1971-02-28,1971,8,JO-7120-09,9200,General and administrative,171.10,,,G&A 6% on direct cost excluding equipment,1
+1971-02-28,1971,8,JO-7120-09,9200,General and administrative,102.43,,,G&A 6% on direct cost excluding equipment,2
+1971-03-08,1971,9,JO-7120-01,2600,Supplies and materials,737.28,REQ-71-642,Edmund Scientific,Laboratory stock and shop materials,5.1.6.1
+1971-03-14,1971,9,JO-7120-01,3100,Equipment,14800.00,PO-71-640,Varian Vacuum,Vacuum calibration chamber upgrade,5.1.1.5
+1971-03-27,1971,9,JO-7120-01,2600,Supplies and materials,443.53,REQ-71-647,Edmund Scientific,Laboratory stock and shop materials,5.1.2.1
+1971-03-27,1971,9,JO-7120-03,2100,Travel of persons,1157.50,TV-71-1153,,Travel: MSC Houston / vendor visits,10.1
+1971-03-28,1971,9,JO-7120-01,9100,Laboratory overhead,1482.82,,,Overhead 60% on labor and fringe,5.1.2.1
+1971-03-28,1971,9,JO-7120-01,9100,Laboratory overhead,622.37,,,Overhead 60% on labor and fringe,5.1.2.2
+1971-03-28,1971,9,JO-7120-01,9100,Laboratory overhead,2101.28,,,Overhead 60% on labor and fringe,5.1.6.1
+1971-03-28,1971,9,JO-7120-01,9100,Laboratory overhead,351.13,,,Overhead 60% on labor and fringe,5.1.6.2
+1971-03-28,1971,9,JO-7120-01,9100,Laboratory overhead,1630.79,,,Overhead 60% on labor and fringe,5.1.7.1
+1971-03-28,1971,9,JO-7120-01,9100,Laboratory overhead,1092.41,,,Overhead 60% on labor and fringe,5.1.8.1
+1971-03-28,1971,9,JO-7120-01,9100,Laboratory overhead,499.76,,,Overhead 60% on labor and fringe,5.1.8.2
+1971-03-28,1971,9,JO-7120-01,9200,General and administrative,174.89,,,G&A 6% on direct cost excluding equipment,5.1.2.1
+1971-03-28,1971,9,JO-7120-01,9200,General and administrative,62.24,,,G&A 6% on direct cost excluding equipment,5.1.2.2
+1971-03-28,1971,9,JO-7120-01,9200,General and administrative,254.36,,,G&A 6% on direct cost excluding equipment,5.1.6.1
+1971-03-28,1971,9,JO-7120-01,9200,General and administrative,35.11,,,G&A 6% on direct cost excluding equipment,5.1.6.2
+1971-03-28,1971,9,JO-7120-01,9200,General and administrative,163.08,,,G&A 6% on direct cost excluding equipment,5.1.7.1
+1971-03-28,1971,9,JO-7120-01,9200,General and administrative,109.24,,,G&A 6% on direct cost excluding equipment,5.1.8.1
+1971-03-28,1971,9,JO-7120-01,9200,General and administrative,49.98,,,G&A 6% on direct cost excluding equipment,5.1.8.2
+1971-03-28,1971,9,JO-7120-02,9100,Laboratory overhead,807.26,,,Overhead 60% on labor and fringe,4.1
+1971-03-28,1971,9,JO-7120-02,9200,General and administrative,80.73,,,G&A 6% on direct cost excluding equipment,4.1
+1971-03-28,1971,9,JO-7120-03,9200,General and administrative,69.45,,,G&A 6% on direct cost excluding equipment,10.1
+1971-03-28,1971,9,JO-7120-09,9100,Laboratory overhead,1653.28,,,Overhead 60% on labor and fringe,1
+1971-03-28,1971,9,JO-7120-09,9100,Laboratory overhead,1057.67,,,Overhead 60% on labor and fringe,2
+1971-03-28,1971,9,JO-7120-09,9200,General and administrative,165.33,,,G&A 6% on direct cost excluding equipment,1
+1971-03-28,1971,9,JO-7120-09,9200,General and administrative,105.77,,,G&A 6% on direct cost excluding equipment,2
+1971-04-06,1971,10,JO-7120-01,2600,Supplies and materials,1091.87,REQ-71-457,Kodak,Laboratory stock and shop materials,5.1.8.2
+1971-04-08,1971,10,JO-7120-03,2100,Travel of persons,1231.64,TV-71-1412,,Travel: MSC Houston / vendor visits,10.1
+1971-04-13,1971,10,JO-7120-01,2600,Supplies and materials,838.63,REQ-71-484,Allied Electronics,Laboratory stock and shop materials,5.1.1.4
+1971-04-28,1971,10,JO-7120-01,9100,Laboratory overhead,1386.74,,,Overhead 60% on labor and fringe,5.1.2.1
+1971-04-28,1971,10,JO-7120-01,9100,Laboratory overhead,548.31,,,Overhead 60% on labor and fringe,5.1.2.2
+1971-04-28,1971,10,JO-7120-01,9100,Laboratory overhead,2104.65,,,Overhead 60% on labor and fringe,5.1.6.1
+1971-04-28,1971,10,JO-7120-01,9100,Laboratory overhead,347.14,,,Overhead 60% on labor and fringe,5.1.6.2
+1971-04-28,1971,10,JO-7120-01,9100,Laboratory overhead,1667.78,,,Overhead 60% on labor and fringe,5.1.7.1
+1971-04-28,1971,10,JO-7120-01,9100,Laboratory overhead,1216.44,,,Overhead 60% on labor and fringe,5.1.8.1
+1971-04-28,1971,10,JO-7120-01,9100,Laboratory overhead,482.75,,,Overhead 60% on labor and fringe,5.1.8.2
+1971-04-28,1971,10,JO-7120-01,9200,General and administrative,50.32,,,G&A 6% on direct cost excluding equipment,5.1.1.4
+1971-04-28,1971,10,JO-7120-01,9200,General and administrative,138.67,,,G&A 6% on direct cost excluding equipment,5.1.2.1
+1971-04-28,1971,10,JO-7120-01,9200,General and administrative,54.83,,,G&A 6% on direct cost excluding equipment,5.1.2.2
+1971-04-28,1971,10,JO-7120-01,9200,General and administrative,210.46,,,G&A 6% on direct cost excluding equipment,5.1.6.1
+1971-04-28,1971,10,JO-7120-01,9200,General and administrative,34.71,,,G&A 6% on direct cost excluding equipment,5.1.6.2
+1971-04-28,1971,10,JO-7120-01,9200,General and administrative,166.78,,,G&A 6% on direct cost excluding equipment,5.1.7.1
+1971-04-28,1971,10,JO-7120-01,9200,General and administrative,121.64,,,G&A 6% on direct cost excluding equipment,5.1.8.1
+1971-04-28,1971,10,JO-7120-01,9200,General and administrative,113.79,,,G&A 6% on direct cost excluding equipment,5.1.8.2
+1971-04-28,1971,10,JO-7120-02,9100,Laboratory overhead,789.98,,,Overhead 60% on labor and fringe,4.1
+1971-04-28,1971,10,JO-7120-02,9200,General and administrative,79.00,,,G&A 6% on direct cost excluding equipment,4.1
+1971-04-28,1971,10,JO-7120-03,9200,General and administrative,73.90,,,G&A 6% on direct cost excluding equipment,10.1
+1971-04-28,1971,10,JO-7120-09,9100,Laboratory overhead,1714.51,,,Overhead 60% on labor and fringe,1
+1971-04-28,1971,10,JO-7120-09,9100,Laboratory overhead,951.41,,,Overhead 60% on labor and fringe,2
+1971-04-28,1971,10,JO-7120-09,9200,General and administrative,171.45,,,G&A 6% on direct cost excluding equipment,1
+1971-04-28,1971,10,JO-7120-09,9200,General and administrative,95.14,,,G&A 6% on direct cost excluding equipment,2
+1971-05-04,1971,11,JO-7120-03,2100,Travel of persons,2606.99,TV-71-1799,,Travel: MSC Houston / vendor visits,10.1
+1971-05-09,1971,11,JO-7120-01,2600,Supplies and materials,1153.13,REQ-71-254,Allied Electronics,Laboratory stock and shop materials,5.1.8.2
+1971-05-14,1971,11,JO-7120-01,2500,Contractual services,36000.00,PO-71-0388,NRL Electron Optics Branch,"Invoice: Electrographic tube, film transport, canister (flight + backup 1)",5.1.8.1
+1971-05-15,1971,11,JO-7120-01,2600,Supplies and materials,737.02,REQ-71-945,Kodak,Laboratory stock and shop materials,5.1.1.4
+1971-05-28,1971,11,JO-7120-01,9100,Laboratory overhead,1494.73,,,Overhead 60% on labor and fringe,5.1.2.1
+1971-05-28,1971,11,JO-7120-01,9100,Laboratory overhead,622.37,,,Overhead 60% on labor and fringe,5.1.2.2
+1971-05-28,1971,11,JO-7120-01,9100,Laboratory overhead,1936.55,,,Overhead 60% on labor and fringe,5.1.6.1
+1971-05-28,1971,11,JO-7120-01,9100,Laboratory overhead,356.46,,,Overhead 60% on labor and fringe,5.1.6.2
+1971-05-28,1971,11,JO-7120-01,9100,Laboratory overhead,1659.57,,,Overhead 60% on labor and fringe,5.1.7.1
+1971-05-28,1971,11,JO-7120-01,9100,Laboratory overhead,1022.26,,,Overhead 60% on labor and fringe,5.1.8.1
+1971-05-28,1971,11,JO-7120-01,9100,Laboratory overhead,489.95,,,Overhead 60% on labor and fringe,5.1.8.2
+1971-05-28,1971,11,JO-7120-01,9200,General and administrative,44.22,,,G&A 6% on direct cost excluding equipment,5.1.1.4
+1971-05-28,1971,11,JO-7120-01,9200,General and administrative,149.47,,,G&A 6% on direct cost excluding equipment,5.1.2.1
+1971-05-28,1971,11,JO-7120-01,9200,General and administrative,62.24,,,G&A 6% on direct cost excluding equipment,5.1.2.2
+1971-05-28,1971,11,JO-7120-01,9200,General and administrative,193.66,,,G&A 6% on direct cost excluding equipment,5.1.6.1
+1971-05-28,1971,11,JO-7120-01,9200,General and administrative,35.65,,,G&A 6% on direct cost excluding equipment,5.1.6.2
+1971-05-28,1971,11,JO-7120-01,9200,General and administrative,165.96,,,G&A 6% on direct cost excluding equipment,5.1.7.1
+1971-05-28,1971,11,JO-7120-01,9200,General and administrative,2262.23,,,G&A 6% on direct cost excluding equipment,5.1.8.1
+1971-05-28,1971,11,JO-7120-01,9200,General and administrative,118.18,,,G&A 6% on direct cost excluding equipment,5.1.8.2
+1971-05-28,1971,11,JO-7120-02,9100,Laboratory overhead,859.09,,,Overhead 60% on labor and fringe,4.1
+1971-05-28,1971,11,JO-7120-02,9200,General and administrative,85.91,,,G&A 6% on direct cost excluding equipment,4.1
+1971-05-28,1971,11,JO-7120-03,9200,General and administrative,156.42,,,G&A 6% on direct cost excluding equipment,10.1
+1971-05-28,1971,11,JO-7120-09,9100,Laboratory overhead,1693.24,,,Overhead 60% on labor and fringe,1
+1971-05-28,1971,11,JO-7120-09,9100,Laboratory overhead,1050.26,,,Overhead 60% on labor and fringe,2
+1971-05-28,1971,11,JO-7120-09,9200,General and administrative,169.32,,,G&A 6% on direct cost excluding equipment,1
+1971-05-28,1971,11,JO-7120-09,9200,General and administrative,105.03,,,G&A 6% on direct cost excluding equipment,2
+1971-06-03,1971,12,JO-7120-01,2500,Contractual services,42500.00,PO-71-0412,NRL Optical Shop,"Invoice: Primary mirror, objective grating, barrel (flight + backup 1)",5.1.7.1
+1971-06-04,1971,12,JO-7120-01,2600,Supplies and materials,1850.70,REQ-71-638,Allied Electronics,Laboratory stock and shop materials,5.1.6.1
+1971-06-09,1971,12,JO-7120-01,2600,Supplies and materials,1410.55,REQ-71-459,Alcoa Metals,Laboratory stock and shop materials,5.1.7.1
+1971-06-11,1971,12,JO-7120-01,2600,Supplies and materials,1795.65,REQ-71-210,Kodak,Laboratory stock and shop materials,5.1.6.1
+1971-06-18,1971,12,JO-7120-01,2600,Supplies and materials,2239.16,REQ-71-993,Kodak,Laboratory stock and shop materials,5.1.6.1
+1971-06-27,1971,12,JO-7120-03,2100,Travel of persons,994.66,TV-71-2191,,Travel: MSC Houston / vendor visits,10.1
+1971-06-28,1971,12,JO-7120-01,9100,Laboratory overhead,633.38,,,Overhead 60% on labor and fringe,5.1.1.4
+1971-06-28,1971,12,JO-7120-01,9100,Laboratory overhead,1729.97,,,Overhead 60% on labor and fringe,5.1.2.1
+1971-06-28,1971,12,JO-7120-01,9100,Laboratory overhead,494.16,,,Overhead 60% on labor and fringe,5.1.2.2
+1971-06-28,1971,12,JO-7120-01,9100,Laboratory overhead,2275.68,,,Overhead 60% on labor and fringe,5.1.6.1
+1971-06-28,1971,12,JO-7120-01,9100,Laboratory overhead,666.28,,,Overhead 60% on labor and fringe,5.1.6.2
+1971-06-28,1971,12,JO-7120-01,9100,Laboratory overhead,1694.56,,,Overhead 60% on labor and fringe,5.1.7.1
+1971-06-28,1971,12,JO-7120-01,9100,Laboratory overhead,1175.10,,,Overhead 60% on labor and fringe,5.1.8.1
+1971-06-28,1971,12,JO-7120-01,9100,Laboratory overhead,583.49,,,Overhead 60% on labor and fringe,5.1.8.2
+1971-06-28,1971,12,JO-7120-01,9200,General and administrative,63.34,,,G&A 6% on direct cost excluding equipment,5.1.1.4
+1971-06-28,1971,12,JO-7120-01,9200,General and administrative,173.00,,,G&A 6% on direct cost excluding equipment,5.1.2.1
+1971-06-28,1971,12,JO-7120-01,9200,General and administrative,49.42,,,G&A 6% on direct cost excluding equipment,5.1.2.2
+1971-06-28,1971,12,JO-7120-01,9200,General and administrative,580.70,,,G&A 6% on direct cost excluding equipment,5.1.6.1
+1971-06-28,1971,12,JO-7120-01,9200,General and administrative,66.63,,,G&A 6% on direct cost excluding equipment,5.1.6.2
+1971-06-28,1971,12,JO-7120-01,9200,General and administrative,2804.09,,,G&A 6% on direct cost excluding equipment,5.1.7.1
+1971-06-28,1971,12,JO-7120-01,9200,General and administrative,117.51,,,G&A 6% on direct cost excluding equipment,5.1.8.1
+1971-06-28,1971,12,JO-7120-01,9200,General and administrative,58.35,,,G&A 6% on direct cost excluding equipment,5.1.8.2
+1971-06-28,1971,12,JO-7120-02,9100,Laboratory overhead,854.37,,,Overhead 60% on labor and fringe,4.1
+1971-06-28,1971,12,JO-7120-02,9200,General and administrative,85.44,,,G&A 6% on direct cost excluding equipment,4.1
+1971-06-28,1971,12,JO-7120-03,9200,General and administrative,59.68,,,G&A 6% on direct cost excluding equipment,10.1
+1971-06-28,1971,12,JO-7120-09,9100,Laboratory overhead,1718.17,,,Overhead 60% on labor and fringe,1
+1971-06-28,1971,12,JO-7120-09,9100,Laboratory overhead,1044.08,,,Overhead 60% on labor and fringe,2
+1971-06-28,1971,12,JO-7120-09,9200,General and administrative,171.82,,,G&A 6% on direct cost excluding equipment,1
+1971-06-28,1971,12,JO-7120-09,9200,General and administrative,104.41,,,G&A 6% on direct cost excluding equipment,2
+1971-07-06,1972,1,JO-7120-01,2600,Supplies and materials,2030.79,REQ-71-596,Kodak,Laboratory stock and shop materials,5.1.2.1
+1971-07-10,1972,1,JO-7120-01,2600,Supplies and materials,1629.50,REQ-71-393,Alcoa Metals,Laboratory stock and shop materials,5.1.1.4
+1971-07-14,1972,1,JO-7120-01,2600,Supplies and materials,2145.25,REQ-71-450,Edmund Scientific,Laboratory stock and shop materials,5.1.6.1
+1971-07-24,1972,1,JO-7120-03,2100,Travel of persons,1159.42,TV-71-1087,,Travel: MSC Houston / vendor visits,10.1
+1971-07-26,1972,1,JO-7120-01,2600,Supplies and materials,1530.48,REQ-71-181,Kodak,Laboratory stock and shop materials,5.1.7.1
+1971-07-28,1972,1,JO-7120-01,9100,Laboratory overhead,632.60,,,Overhead 60% on labor and fringe,5.1.1.4
+1971-07-28,1972,1,JO-7120-01,9100,Laboratory overhead,1867.18,,,Overhead 60% on labor and fringe,5.1.2.1
+1971-07-28,1972,1,JO-7120-01,9100,Laboratory overhead,521.62,,,Overhead 60% on labor and fringe,5.1.2.2
+1971-07-28,1972,1,JO-7120-01,9100,Laboratory overhead,2159.95,,,Overhead 60% on labor and fringe,5.1.6.1
+1971-07-28,1972,1,JO-7120-01,9100,Laboratory overhead,701.35,,,Overhead 60% on labor and fringe,5.1.6.2
+1971-07-28,1972,1,JO-7120-01,9100,Laboratory overhead,1850.67,,,Overhead 60% on labor and fringe,5.1.7.1
+1971-07-28,1972,1,JO-7120-01,9100,Laboratory overhead,1305.52,,,Overhead 60% on labor and fringe,5.1.8.1
+1971-07-28,1972,1,JO-7120-01,9100,Laboratory overhead,615.57,,,Overhead 60% on labor and fringe,5.1.8.2
+1971-07-28,1972,1,JO-7120-01,9200,General and administrative,161.03,,,G&A 6% on direct cost excluding equipment,5.1.1.4
+1971-07-28,1972,1,JO-7120-01,9200,General and administrative,308.57,,,G&A 6% on direct cost excluding equipment,5.1.2.1
+1971-07-28,1972,1,JO-7120-01,9200,General and administrative,52.16,,,G&A 6% on direct cost excluding equipment,5.1.2.2
+1971-07-28,1972,1,JO-7120-01,9200,General and administrative,344.71,,,G&A 6% on direct cost excluding equipment,5.1.6.1
+1971-07-28,1972,1,JO-7120-01,9200,General and administrative,70.14,,,G&A 6% on direct cost excluding equipment,5.1.6.2
+1971-07-28,1972,1,JO-7120-01,9200,General and administrative,276.90,,,G&A 6% on direct cost excluding equipment,5.1.7.1
+1971-07-28,1972,1,JO-7120-01,9200,General and administrative,130.55,,,G&A 6% on direct cost excluding equipment,5.1.8.1
+1971-07-28,1972,1,JO-7120-01,9200,General and administrative,61.56,,,G&A 6% on direct cost excluding equipment,5.1.8.2
+1971-07-28,1972,1,JO-7120-02,9100,Laboratory overhead,791.81,,,Overhead 60% on labor and fringe,4.1
+1971-07-28,1972,1,JO-7120-02,9200,General and administrative,79.18,,,G&A 6% on direct cost excluding equipment,4.1
+1971-07-28,1972,1,JO-7120-03,9200,General and administrative,69.57,,,G&A 6% on direct cost excluding equipment,10.1
+1971-07-28,1972,1,JO-7120-09,9100,Laboratory overhead,1746.37,,,Overhead 60% on labor and fringe,1
+1971-07-28,1972,1,JO-7120-09,9100,Laboratory overhead,987.25,,,Overhead 60% on labor and fringe,2
+1971-07-28,1972,1,JO-7120-09,9200,General and administrative,174.64,,,G&A 6% on direct cost excluding equipment,1
+1971-07-28,1972,1,JO-7120-09,9200,General and administrative,98.72,,,G&A 6% on direct cost excluding equipment,2
+1971-08-04,1972,2,JO-7120-01,2600,Supplies and materials,1467.04,REQ-71-944,NRL Stockroom,Laboratory stock and shop materials,5.1.7.1
+1971-08-08,1972,2,JO-7120-01,2600,Supplies and materials,992.83,REQ-71-769,Alcoa Metals,Laboratory stock and shop materials,5.1.2.1
+1971-08-09,1972,2,JO-7120-01,2500,Contractual services,48000.00,PO-71-0388,NRL Electron Optics Branch,"Invoice: Electrographic tube, film transport, canister (flight + backup 1)",5.1.8.1
+1971-08-09,1972,2,JO-7120-01,2510,Film and photographic services,831.70,,NRL Photo Lab,Test film processing,5.1.8.2
+1971-08-16,1972,2,JO-7120-01,2600,Supplies and materials,1309.42,REQ-71-960,Edmund Scientific,Laboratory stock and shop materials,5.1.8.2
+1971-08-20,1972,2,JO-7120-01,2600,Supplies and materials,1079.08,REQ-71-786,NRL Stockroom,Laboratory stock and shop materials,5.1.1.4
+1971-08-24,1972,2,JO-7120-03,2100,Travel of persons,1052.10,TV-71-1655,,Travel: MSC Houston / vendor visits,10.1
+1971-08-28,1972,2,JO-7120-01,9100,Laboratory overhead,630.55,,,Overhead 60% on labor and fringe,5.1.1.4
+1971-08-28,1972,2,JO-7120-01,9100,Laboratory overhead,1584.14,,,Overhead 60% on labor and fringe,5.1.2.1
+1971-08-28,1972,2,JO-7120-01,9100,Laboratory overhead,383.00,,,Overhead 60% on labor and fringe,5.1.2.2
+1971-08-28,1972,2,JO-7120-01,9100,Laboratory overhead,2315.86,,,Overhead 60% on labor and fringe,5.1.6.1
+1971-08-28,1972,2,JO-7120-01,9100,Laboratory overhead,691.53,,,Overhead 60% on labor and fringe,5.1.6.2
+1971-08-28,1972,2,JO-7120-01,9100,Laboratory overhead,1763.03,,,Overhead 60% on labor and fringe,5.1.7.1
+1971-08-28,1972,2,JO-7120-01,9100,Laboratory overhead,1305.52,,,Overhead 60% on labor and fringe,5.1.8.1
+1971-08-28,1972,2,JO-7120-01,9100,Laboratory overhead,688.56,,,Overhead 60% on labor and fringe,5.1.8.2
+1971-08-28,1972,2,JO-7120-01,9200,General and administrative,127.80,,,G&A 6% on direct cost excluding equipment,5.1.1.4
+1971-08-28,1972,2,JO-7120-01,9200,General and administrative,217.98,,,G&A 6% on direct cost excluding equipment,5.1.2.1
+1971-08-28,1972,2,JO-7120-01,9200,General and administrative,38.30,,,G&A 6% on direct cost excluding equipment,5.1.2.2
+1971-08-28,1972,2,JO-7120-01,9200,General and administrative,231.59,,,G&A 6% on direct cost excluding equipment,5.1.6.1
+1971-08-28,1972,2,JO-7120-01,9200,General and administrative,69.15,,,G&A 6% on direct cost excluding equipment,5.1.6.2
+1971-08-28,1972,2,JO-7120-01,9200,General and administrative,264.33,,,G&A 6% on direct cost excluding equipment,5.1.7.1
+1971-08-28,1972,2,JO-7120-01,9200,General and administrative,3010.55,,,G&A 6% on direct cost excluding equipment,5.1.8.1
+1971-08-28,1972,2,JO-7120-01,9200,General and administrative,197.32,,,G&A 6% on direct cost excluding equipment,5.1.8.2
+1971-08-28,1972,2,JO-7120-02,9100,Laboratory overhead,693.65,,,Overhead 60% on labor and fringe,4.1
+1971-08-28,1972,2,JO-7120-02,9200,General and administrative,69.37,,,G&A 6% on direct cost excluding equipment,4.1
+1971-08-28,1972,2,JO-7120-03,9200,General and administrative,63.13,,,G&A 6% on direct cost excluding equipment,10.1
+1971-08-28,1972,2,JO-7120-09,9100,Laboratory overhead,1567.67,,,Overhead 60% on labor and fringe,1
+1971-08-28,1972,2,JO-7120-09,9100,Laboratory overhead,939.50,,,Overhead 60% on labor and fringe,2
+1971-08-28,1972,2,JO-7120-09,9200,General and administrative,156.77,,,G&A 6% on direct cost excluding equipment,1
+1971-08-28,1972,2,JO-7120-09,9200,General and administrative,93.95,,,G&A 6% on direct cost excluding equipment,2
+1971-09-04,1972,3,JO-7120-03,2300,Transportation of things,620.00,,Air Express,Engineering model to MSC for stowage fit check,10.1
+1971-09-05,1972,3,JO-7120-01,2500,Contractual services,18500.00,PO-71-0455,Chesapeake Precision Machining,"Invoice: Tripod, azimuth table, clamp, handle (fixed price)",5.1.2.1
+1971-09-10,1972,3,JO-7120-03,2100,Travel of persons,1866.91,TV-71-1164,,Travel: MSC Houston / vendor visits,10.1
+1971-09-17,1972,3,JO-7120-01,2600,Supplies and materials,395.37,REQ-71-815,Edmund Scientific,Laboratory stock and shop materials,5.1.1.4
+1971-09-19,1972,3,JO-7120-01,2500,Contractual services,38250.00,PO-71-0412,NRL Optical Shop,"Invoice: Primary mirror, objective grating, barrel (flight + backup 1)",5.1.7.1
+1971-09-20,1972,3,JO-7120-01,2510,Film and photographic services,530.23,,NRL Photo Lab,Test film processing,5.1.8.2
+1971-09-20,1972,3,JO-7120-01,2600,Supplies and materials,1793.42,REQ-71-730,NRL Stockroom,Laboratory stock and shop materials,5.1.8.2
+1971-09-23,1972,3,JO-7120-01,2600,Supplies and materials,536.85,REQ-71-812,Edmund Scientific,Laboratory stock and shop materials,5.1.7.1
+1971-09-25,1972,3,JO-7120-01,2600,Supplies and materials,1948.50,REQ-71-821,Allied Electronics,Laboratory stock and shop materials,5.1.1.4
+1971-09-28,1972,3,JO-7120-01,9100,Laboratory overhead,682.42,,,Overhead 60% on labor and fringe,5.1.1.4
+1971-09-28,1972,3,JO-7120-01,9100,Laboratory overhead,1695.24,,,Overhead 60% on labor and fringe,5.1.2.1
+1971-09-28,1972,3,JO-7120-01,9100,Laboratory overhead,518.99,,,Overhead 60% on labor and fringe,5.1.2.2
+1971-09-28,1972,3,JO-7120-01,9100,Laboratory overhead,2372.23,,,Overhead 60% on labor and fringe,5.1.6.1
+1971-09-28,1972,3,JO-7120-01,9100,Laboratory overhead,701.35,,,Overhead 60% on labor and fringe,5.1.6.2
+1971-09-28,1972,3,JO-7120-01,9100,Laboratory overhead,1892.36,,,Overhead 60% on labor and fringe,5.1.7.1
+1971-09-28,1972,3,JO-7120-01,9100,Laboratory overhead,1305.52,,,Overhead 60% on labor and fringe,5.1.8.1
+1971-09-28,1972,3,JO-7120-01,9100,Laboratory overhead,688.56,,,Overhead 60% on labor and fringe,5.1.8.2
+1971-09-28,1972,3,JO-7120-01,9200,General and administrative,208.87,,,G&A 6% on direct cost excluding equipment,5.1.1.4
+1971-09-28,1972,3,JO-7120-01,9200,General and administrative,1279.52,,,G&A 6% on direct cost excluding equipment,5.1.2.1
+1971-09-28,1972,3,JO-7120-01,9200,General and administrative,51.90,,,G&A 6% on direct cost excluding equipment,5.1.2.2
+1971-09-28,1972,3,JO-7120-01,9200,General and administrative,237.22,,,G&A 6% on direct cost excluding equipment,5.1.6.1
+1971-09-28,1972,3,JO-7120-01,9200,General and administrative,70.14,,,G&A 6% on direct cost excluding equipment,5.1.6.2
+1971-09-28,1972,3,JO-7120-01,9200,General and administrative,2516.45,,,G&A 6% on direct cost excluding equipment,5.1.7.1
+1971-09-28,1972,3,JO-7120-01,9200,General and administrative,130.55,,,G&A 6% on direct cost excluding equipment,5.1.8.1
+1971-09-28,1972,3,JO-7120-01,9200,General and administrative,208.27,,,G&A 6% on direct cost excluding equipment,5.1.8.2
+1971-09-28,1972,3,JO-7120-02,9100,Laboratory overhead,817.99,,,Overhead 60% on labor and fringe,4.1
+1971-09-28,1972,3,JO-7120-02,9200,General and administrative,81.80,,,G&A 6% on direct cost excluding equipment,4.1
+1971-09-28,1972,3,JO-7120-03,9200,General and administrative,149.21,,,G&A 6% on direct cost excluding equipment,10.1
+1971-09-28,1972,3,JO-7120-09,9100,Laboratory overhead,1778.10,,,Overhead 60% on labor and fringe,1
+1971-09-28,1972,3,JO-7120-09,9100,Laboratory overhead,1122.75,,,Overhead 60% on labor and fringe,2
+1971-09-28,1972,3,JO-7120-09,9200,General and administrative,177.81,,,G&A 6% on direct cost excluding equipment,1
+1971-09-28,1972,3,JO-7120-09,9200,General and administrative,112.27,,,G&A 6% on direct cost excluding equipment,2
+1971-10-03,1972,4,JO-7120-03,2100,Travel of persons,1256.29,TV-71-1972,,Travel: MSC Houston / vendor visits,10.1
+1971-10-04,1972,4,JO-7120-01,2600,Supplies and materials,668.16,REQ-71-339,Kodak,Laboratory stock and shop materials,5.1.1.4
+1971-10-07,1972,4,JO-7120-01,2500,Contractual services,30000.00,PO-71-0388,NRL Electron Optics Branch,"Invoice: Electrographic tube, film transport, canister (flight + backup 1)",5.1.8.1
+1971-10-11,1972,4,JO-7120-01,2600,Supplies and materials,404.31,REQ-71-117,NRL Stockroom,Laboratory stock and shop materials,5.1.8.2
+1971-10-14,1972,4,JO-7120-01,2600,Supplies and materials,214.40,REQ-71-943,Alcoa Metals,Laboratory stock and shop materials,5.1.8.2
+1971-10-26,1972,4,JO-7120-01,2510,Film and photographic services,476.80,,NRL Photo Lab,Test film processing,5.1.8.2
+1971-10-28,1972,4,JO-7120-01,9100,Laboratory overhead,659.21,,,Overhead 60% on labor and fringe,5.1.1.4
+1971-10-28,1972,4,JO-7120-01,9100,Laboratory overhead,1328.59,,,Overhead 60% on labor and fringe,5.1.2.1
+1971-10-28,1972,4,JO-7120-01,9100,Laboratory overhead,136.64,,,Overhead 60% on labor and fringe,5.1.2.2
+1971-10-28,1972,4,JO-7120-01,9100,Laboratory overhead,2372.23,,,Overhead 60% on labor and fringe,5.1.6.1
+1971-10-28,1972,4,JO-7120-01,9100,Laboratory overhead,701.35,,,Overhead 60% on labor and fringe,5.1.6.2
+1971-10-28,1972,4,JO-7120-01,9100,Laboratory overhead,1712.07,,,Overhead 60% on labor and fringe,5.1.7.1
+1971-10-28,1972,4,JO-7120-01,9100,Laboratory overhead,1305.52,,,Overhead 60% on labor and fringe,5.1.8.1
+1971-10-28,1972,4,JO-7120-01,9100,Laboratory overhead,688.56,,,Overhead 60% on labor and fringe,5.1.8.2
+1971-10-28,1972,4,JO-7120-01,9200,General and administrative,106.01,,,G&A 6% on direct cost excluding equipment,5.1.1.4
+1971-10-28,1972,4,JO-7120-01,9200,General and administrative,132.86,,,G&A 6% on direct cost excluding equipment,5.1.2.1
+1971-10-28,1972,4,JO-7120-01,9200,General and administrative,13.66,,,G&A 6% on direct cost excluding equipment,5.1.2.2
+1971-10-28,1972,4,JO-7120-01,9200,General and administrative,237.22,,,G&A 6% on direct cost excluding equipment,5.1.6.1
+1971-10-28,1972,4,JO-7120-01,9200,General and administrative,70.14,,,G&A 6% on direct cost excluding equipment,5.1.6.2
+1971-10-28,1972,4,JO-7120-01,9200,General and administrative,171.21,,,G&A 6% on direct cost excluding equipment,5.1.7.1
+1971-10-28,1972,4,JO-7120-01,9200,General and administrative,1930.55,,,G&A 6% on direct cost excluding equipment,5.1.8.1
+1971-10-28,1972,4,JO-7120-01,9200,General and administrative,134.59,,,G&A 6% on direct cost excluding equipment,5.1.8.2
+1971-10-28,1972,4,JO-7120-02,9100,Laboratory overhead,811.44,,,Overhead 60% on labor and fringe,4.1
+1971-10-28,1972,4,JO-7120-02,9200,General and administrative,81.14,,,G&A 6% on direct cost excluding equipment,4.1
+1971-10-28,1972,4,JO-7120-03,9200,General and administrative,75.38,,,G&A 6% on direct cost excluding equipment,10.1
+1971-10-28,1972,4,JO-7120-09,9100,Laboratory overhead,1846.12,,,Overhead 60% on labor and fringe,1
+1971-10-28,1972,4,JO-7120-09,9100,Laboratory overhead,1193.73,,,Overhead 60% on labor and fringe,2
+1971-10-28,1972,4,JO-7120-09,9200,General and administrative,184.61,,,G&A 6% on direct cost excluding equipment,1
+1971-10-28,1972,4,JO-7120-09,9200,General and administrative,119.37,,,G&A 6% on direct cost excluding equipment,2
+1971-11-03,1972,5,JO-7120-01,2600,Supplies and materials,3900.00,PO-71-0588,Harshaw Chemical,Invoice: LiF and CaF2 corrector plate blanks,5.1.7.2
+1971-11-04,1972,5,JO-7120-01,2510,Film and photographic services,708.02,,NRL Photo Lab,Test film processing,5.1.8.2
+1971-11-07,1972,5,JO-7120-01,2500,Contractual services,12750.00,PO-71-0412,NRL Optical Shop,"Invoice: Primary mirror, objective grating, barrel (flight + backup 1)",5.1.7.1
+1971-11-08,1972,5,JO-7120-01,2500,Contractual services,21000.00,PO-71-0388,NRL Electron Optics Branch,"Invoice: Electrographic tube, film transport, canister (flight + backup 1)",5.1.8.1
+1971-11-12,1972,5,JO-7120-01,2600,Supplies and materials,1123.87,REQ-71-156,Alcoa Metals,Laboratory stock and shop materials,5.1.8.2
+1971-11-14,1972,5,JO-7120-02,3100,Equipment,9600.00,PO-71-486,Joyce-Loebl,Microdensitometer (film scanning),9.1
+1971-11-18,1972,5,JO-7120-01,2600,Supplies and materials,600.33,REQ-71-986,Alcoa Metals,Laboratory stock and shop materials,5.1.2.1
+1971-11-20,1972,5,JO-7120-01,2600,Supplies and materials,738.86,REQ-71-442,Kodak,Laboratory stock and shop materials,5.1.1.4
+1971-11-25,1972,5,JO-7120-03,2100,Travel of persons,1700.06,TV-71-2930,,Travel: MSC Houston / vendor visits,10.1
+1971-11-28,1972,5,JO-7120-01,9100,Laboratory overhead,682.42,,,Overhead 60% on labor and fringe,5.1.1.4
+1971-11-28,1972,5,JO-7120-01,9100,Laboratory overhead,1250.19,,,Overhead 60% on labor and fringe,5.1.2.1
+1971-11-28,1972,5,JO-7120-01,9100,Laboratory overhead,129.42,,,Overhead 60% on labor and fringe,5.1.2.2
+1971-11-28,1972,5,JO-7120-01,9100,Laboratory overhead,2372.23,,,Overhead 60% on labor and fringe,5.1.6.1
+1971-11-28,1972,5,JO-7120-01,9100,Laboratory overhead,701.35,,,Overhead 60% on labor and fringe,5.1.6.2
+1971-11-28,1972,5,JO-7120-01,9100,Laboratory overhead,1585.06,,,Overhead 60% on labor and fringe,5.1.7.1
+1971-11-28,1972,5,JO-7120-01,9100,Laboratory overhead,1305.52,,,Overhead 60% on labor and fringe,5.1.8.1
+1971-11-28,1972,5,JO-7120-01,9100,Laboratory overhead,688.56,,,Overhead 60% on labor and fringe,5.1.8.2
+1971-11-28,1972,5,JO-7120-01,9200,General and administrative,112.57,,,G&A 6% on direct cost excluding equipment,5.1.1.4
+1971-11-28,1972,5,JO-7120-01,9200,General and administrative,161.04,,,G&A 6% on direct cost excluding equipment,5.1.2.1
+1971-11-28,1972,5,JO-7120-01,9200,General and administrative,12.94,,,G&A 6% on direct cost excluding equipment,5.1.2.2
+1971-11-28,1972,5,JO-7120-01,9200,General and administrative,237.22,,,G&A 6% on direct cost excluding equipment,5.1.6.1
+1971-11-28,1972,5,JO-7120-01,9200,General and administrative,70.14,,,G&A 6% on direct cost excluding equipment,5.1.6.2
+1971-11-28,1972,5,JO-7120-01,9200,General and administrative,923.51,,,G&A 6% on direct cost excluding equipment,5.1.7.1
+1971-11-28,1972,5,JO-7120-01,9200,General and administrative,234.00,,,G&A 6% on direct cost excluding equipment,5.1.7.2
+1971-11-28,1972,5,JO-7120-01,9200,General and administrative,1390.55,,,G&A 6% on direct cost excluding equipment,5.1.8.1
+1971-11-28,1972,5,JO-7120-01,9200,General and administrative,178.77,,,G&A 6% on direct cost excluding equipment,5.1.8.2
+1971-11-28,1972,5,JO-7120-02,9100,Laboratory overhead,894.88,,,Overhead 60% on labor and fringe,4.1
+1971-11-28,1972,5,JO-7120-02,9200,General and administrative,89.49,,,G&A 6% on direct cost excluding equipment,4.1
+1971-11-28,1972,5,JO-7120-03,9200,General and administrative,102.00,,,G&A 6% on direct cost excluding equipment,10.1
+1971-11-28,1972,5,JO-7120-09,9100,Laboratory overhead,1840.99,,,Overhead 60% on labor and fringe,1
+1971-11-28,1972,5,JO-7120-09,9100,Laboratory overhead,1264.71,,,Overhead 60% on labor and fringe,2
+1971-11-28,1972,5,JO-7120-09,9200,General and administrative,184.10,,,G&A 6% on direct cost excluding equipment,1
+1971-11-28,1972,5,JO-7120-09,9200,General and administrative,126.47,,,G&A 6% on direct cost excluding equipment,2
+1971-12-05,1972,6,JO-7120-01,2600,Supplies and materials,1339.13,REQ-71-520,Kodak,Laboratory stock and shop materials,5.1.7.1
+1971-12-13,1972,6,JO-7120-01,2510,Film and photographic services,761.33,,NRL Photo Lab,Test film processing,5.1.8.2
+1971-12-13,1972,6,JO-7120-01,2600,Supplies and materials,1758.08,REQ-71-812,Edmund Scientific,Laboratory stock and shop materials,5.1.6.1
+1971-12-23,1972,6,JO-7120-01,2600,Supplies and materials,1297.93,REQ-71-297,Allied Electronics,Laboratory stock and shop materials,5.1.1.4
+1971-12-26,1972,6,JO-7120-01,2500,Contractual services,12000.00,PO-71-0533,NRL Optical Shop,Invoice: Backup optical assembly 2 (CR-01),5.1.7.1
+1971-12-27,1972,6,JO-7120-03,2100,Travel of persons,2676.29,TV-71-1869,,Travel: MSC Houston / vendor visits,10.1
+1971-12-28,1972,6,JO-7120-01,9100,Laboratory overhead,682.42,,,Overhead 60% on labor and fringe,5.1.1.4
+1971-12-28,1972,6,JO-7120-01,9100,Laboratory overhead,1017.53,,,Overhead 60% on labor and fringe,5.1.2.1
+1971-12-28,1972,6,JO-7120-01,9100,Laboratory overhead,131.39,,,Overhead 60% on labor and fringe,5.1.2.2
+1971-12-28,1972,6,JO-7120-01,9100,Laboratory overhead,2020.64,,,Overhead 60% on labor and fringe,5.1.6.1
+1971-12-28,1972,6,JO-7120-01,9100,Laboratory overhead,666.99,,,Overhead 60% on labor and fringe,5.1.6.2
+1971-12-28,1972,6,JO-7120-01,9100,Laboratory overhead,1427.50,,,Overhead 60% on labor and fringe,5.1.7.1
+1971-12-28,1972,6,JO-7120-01,9100,Laboratory overhead,1305.52,,,Overhead 60% on labor and fringe,5.1.8.1
+1971-12-28,1972,6,JO-7120-01,9100,Laboratory overhead,658.27,,,Overhead 60% on labor and fringe,5.1.8.2
+1971-12-28,1972,6,JO-7120-01,9200,General and administrative,146.12,,,G&A 6% on direct cost excluding equipment,5.1.1.4
+1971-12-28,1972,6,JO-7120-01,9200,General and administrative,101.75,,,G&A 6% on direct cost excluding equipment,5.1.2.1
+1971-12-28,1972,6,JO-7120-01,9200,General and administrative,13.14,,,G&A 6% on direct cost excluding equipment,5.1.2.2
+1971-12-28,1972,6,JO-7120-01,9200,General and administrative,307.55,,,G&A 6% on direct cost excluding equipment,5.1.6.1
+1971-12-28,1972,6,JO-7120-01,9200,General and administrative,66.70,,,G&A 6% on direct cost excluding equipment,5.1.6.2
+1971-12-28,1972,6,JO-7120-01,9200,General and administrative,943.10,,,G&A 6% on direct cost excluding equipment,5.1.7.1
+1971-12-28,1972,6,JO-7120-01,9200,General and administrative,130.55,,,G&A 6% on direct cost excluding equipment,5.1.8.1
+1971-12-28,1972,6,JO-7120-01,9200,General and administrative,111.51,,,G&A 6% on direct cost excluding equipment,5.1.8.2
+1971-12-28,1972,6,JO-7120-02,9100,Laboratory overhead,631.49,,,Overhead 60% on labor and fringe,4.1
+1971-12-28,1972,6,JO-7120-02,9200,General and administrative,63.15,,,G&A 6% on direct cost excluding equipment,4.1
+1971-12-28,1972,6,JO-7120-03,9200,General and administrative,160.58,,,G&A 6% on direct cost excluding equipment,10.1
+1971-12-28,1972,6,JO-7120-09,9100,Laboratory overhead,1754.99,,,Overhead 60% on labor and fringe,1
+1971-12-28,1972,6,JO-7120-09,9100,Laboratory overhead,1273.75,,,Overhead 60% on labor and fringe,2
+1971-12-28,1972,6,JO-7120-09,9200,General and administrative,175.50,,,G&A 6% on direct cost excluding equipment,1
+1971-12-28,1972,6,JO-7120-09,9200,General and administrative,127.37,,,G&A 6% on direct cost excluding equipment,2
+1972-01-06,1972,7,JO-7120-03,2100,Travel of persons,1860.00,TV-71-2231,,"Travel: Houston stowage review (December voucher, posted January)",10.1
+1972-01-28,1972,7,JO-7120-01,9100,Laboratory overhead,682.42,,,Overhead 60% on labor and fringe,5.1.1.4
+1972-01-28,1972,7,JO-7120-01,9100,Laboratory overhead,1247.80,,,Overhead 60% on labor and fringe,5.1.2.1
+1972-01-28,1972,7,JO-7120-01,9100,Laboratory overhead,2315.93,,,Overhead 60% on labor and fringe,5.1.6.1
+1972-01-28,1972,7,JO-7120-01,9100,Laboratory overhead,674.71,,,Overhead 60% on labor and fringe,5.1.6.2
+1972-01-28,1972,7,JO-7120-01,9100,Laboratory overhead,1754.46,,,Overhead 60% on labor and fringe,5.1.7.1
+1972-01-28,1972,7,JO-7120-01,9100,Laboratory overhead,1305.52,,,Overhead 60% on labor and fringe,5.1.8.1
+1972-01-28,1972,7,JO-7120-01,9100,Laboratory overhead,688.56,,,Overhead 60% on labor and fringe,5.1.8.2
+1972-01-28,1972,7,JO-7120-02,9100,Laboratory overhead,935.78,,,Overhead 60% on labor and fringe,4.1
+1972-01-28,1972,7,JO-7120-09,9100,Laboratory overhead,1781.84,,,Overhead 60% on labor and fringe,1
+1972-01-28,1972,7,JO-7120-09,9100,Laboratory overhead,1254.39,,,Overhead 60% on labor and fringe,2

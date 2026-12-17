@@ -1,0 +1,1040 @@
+object_code,object_code_name,reports_to_code,reports_to_name,qr_section,qr_group,source
+0010,State Appropriation,0010,State Appropriations,Revenue,Appropriations,snp_crosswalk_6.23.2026.xlsx
+0011,State Capital Appropriation,0011,Capital Appropriations,Revenue,Appropriations,snp_crosswalk_6.23.2026.xlsx
+0015,State Sales Tax TRIF,0015,Share of State Sales Taxes,Revenue,Appropriations,snp_crosswalk_6.23.2026.xlsx
+0016,State Excise Tax,0060,Other Non-Operating Revenues,Revenue,Appropriations,snp_crosswalk_6.23.2026.xlsx
+0018,State Lottery Allocation,0025,Other state and local subsidies,Revenue,Appropriations,snp_crosswalk_6.23.2026.xlsx
+0019,AZ Lottery Allocation-Capital Commitment,0071,Capital Commitment - AZ Lottery Revenue,Revenue,Appropriations,snp_crosswalk_6.23.2026.xlsx
+0020,Federal Appropriations,0035,Federal Subsidies,Revenue,Appropriations,snp_crosswalk_6.23.2026.xlsx
+0021,County Appropriations,0025,Other state and local subsidies,Revenue,Appropriations,snp_crosswalk_6.23.2026.xlsx
+0030,1st Per-Undergrad Res Tuition,0100,Tuition and Fees (Net Scholarship Allow),Revenue,Tuition & Fees,snp_crosswalk_6.23.2026.xlsx
+0031,1st Period-Res Grad Tuition,0100,Tuition and Fees (Net Scholarship Allow),Revenue,Tuition & Fees,snp_crosswalk_6.23.2026.xlsx
+0039,Scholarship Allowance and Discount,0100,Tuition and Fees (Net Scholarship Allow),Revenue,Tuition & Fees,snp_crosswalk_6.23.2026.xlsx
+0040,2nd Per-Undergrad Res Tuition,0100,Tuition and Fees (Net Scholarship Allow),Revenue,Tuition & Fees,snp_crosswalk_6.23.2026.xlsx
+0041,2nd Period-Res Grad Tuition,0100,Tuition and Fees (Net Scholarship Allow),Revenue,Tuition & Fees,snp_crosswalk_6.23.2026.xlsx
+0050,Other Period - Resident Tuition,0100,Tuition and Fees (Net Scholarship Allow),Revenue,Tuition & Fees,snp_crosswalk_6.23.2026.xlsx
+0051,Winter- Resident Undergrad Tuition,0100,Tuition and Fees (Net Scholarship Allow),Revenue,Tuition & Fees,snp_crosswalk_6.23.2026.xlsx
+0052,Winter- Resident Grad Tuition,0100,Tuition and Fees (Net Scholarship Allow),Revenue,Tuition & Fees,snp_crosswalk_6.23.2026.xlsx
+0053,Summer - Resident Undergrad Tuition,0100,Tuition and Fees (Net Scholarship Allow),Revenue,Tuition & Fees,snp_crosswalk_6.23.2026.xlsx
+0054,Summer - Resident Grad Tuition,0100,Tuition and Fees (Net Scholarship Allow),Revenue,Tuition & Fees,snp_crosswalk_6.23.2026.xlsx
+0060,1st Per-Undergrad NonRes Tuition,0100,Tuition and Fees (Net Scholarship Allow),Revenue,Tuition & Fees,snp_crosswalk_6.23.2026.xlsx
+0061,1st Period-NonRes Grad Tuition,0100,Tuition and Fees (Net Scholarship Allow),Revenue,Tuition & Fees,snp_crosswalk_6.23.2026.xlsx
+0070,2nd Per-Undergrad NonRes Tuition,0100,Tuition and Fees (Net Scholarship Allow),Revenue,Tuition & Fees,snp_crosswalk_6.23.2026.xlsx
+0071,2nd Period-NonRes Grad Tuition,0100,Tuition and Fees (Net Scholarship Allow),Revenue,Tuition & Fees,snp_crosswalk_6.23.2026.xlsx
+0075,Study Abroad Tuition Undergrad,0100,Tuition and Fees (Net Scholarship Allow),Revenue,Tuition & Fees,snp_crosswalk_6.23.2026.xlsx
+0076,Study Abroad Tuition Grad,0100,Tuition and Fees (Net Scholarship Allow),Revenue,Tuition & Fees,snp_crosswalk_6.23.2026.xlsx
+0080,Other Period - Nonresident Tuition,0100,Tuition and Fees (Net Scholarship Allow),Revenue,Tuition & Fees,snp_crosswalk_6.23.2026.xlsx
+0081,Winter- Non Resident Undergrad Tuition,0100,Tuition and Fees (Net Scholarship Allow),Revenue,Tuition & Fees,snp_crosswalk_6.23.2026.xlsx
+0082,Winter- Non Resident Grad Tuition,0100,Tuition and Fees (Net Scholarship Allow),Revenue,Tuition & Fees,snp_crosswalk_6.23.2026.xlsx
+0083,Summer - Non Resident Undergrad Tuition,0100,Tuition and Fees (Net Scholarship Allow),Revenue,Tuition & Fees,snp_crosswalk_6.23.2026.xlsx
+0084,Summer - NonResident Grad Tuition,0100,Tuition and Fees (Net Scholarship Allow),Revenue,Tuition & Fees,snp_crosswalk_6.23.2026.xlsx
+0085,Undergrad Online,0100,Tuition and Fees (Net Scholarship Allow),Revenue,Tuition & Fees,snp_crosswalk_6.23.2026.xlsx
+0086,Grad Online,0100,Tuition and Fees (Net Scholarship Allow),Revenue,Tuition & Fees,snp_crosswalk_6.23.2026.xlsx
+0087,Grad Distributed Education,0100,Tuition and Fees (Net Scholarship Allow),Revenue,Tuition & Fees,snp_crosswalk_6.23.2026.xlsx
+0088,Undergrad Distributed Education,0100,Tuition and Fees (Net Scholarship Allow),Revenue,Tuition & Fees,snp_crosswalk_6.23.2026.xlsx
+0089,Law - Flat Fee Programs,0100,Tuition and Fees (Net Scholarship Allow),Revenue,Tuition & Fees,snp_crosswalk_6.23.2026.xlsx
+0090,Law - Special Tuition,0100,Tuition and Fees (Net Scholarship Allow),Revenue,Tuition & Fees,snp_crosswalk_6.23.2026.xlsx
+0091,Family Studies-Special Tuition-Undergrad,0100,Tuition and Fees (Net Scholarship Allow),Revenue,Tuition & Fees,snp_crosswalk_6.23.2026.xlsx
+0092,Retail&ConsSci - SpecTuition - Undergrad,0100,Tuition and Fees (Net Scholarship Allow),Revenue,Tuition & Fees,snp_crosswalk_6.23.2026.xlsx
+0093,Geography&Dev - SpecialTuit - Undergrad,0100,Tuition and Fees (Net Scholarship Allow),Revenue,Tuition & Fees,snp_crosswalk_6.23.2026.xlsx
+0094,GeoInfoSysTech - SpecialTuit - Graduate,0100,Tuition and Fees (Net Scholarship Allow),Revenue,Tuition & Fees,snp_crosswalk_6.23.2026.xlsx
+0095,Arch and Landscape Arch - Grad,0100,Tuition and Fees (Net Scholarship Allow),Revenue,Tuition & Fees,snp_crosswalk_6.23.2026.xlsx
+0096,Program Fee - Undergraduate,0100,Tuition and Fees (Net Scholarship Allow),Revenue,Tuition & Fees,snp_crosswalk_6.23.2026.xlsx
+0097,Program Fee - Graduate,0100,Tuition and Fees (Net Scholarship Allow),Revenue,Tuition & Fees,snp_crosswalk_6.23.2026.xlsx
+0098,Differential Tuition - Undergraduate,0100,Tuition and Fees (Net Scholarship Allow),Revenue,Tuition & Fees,snp_crosswalk_6.23.2026.xlsx
+0099,Differential Tuition - Graduate,0100,Tuition and Fees (Net Scholarship Allow),Revenue,Tuition & Fees,snp_crosswalk_6.23.2026.xlsx
+0100,Pharmacy - Special Tuition,0100,Tuition and Fees (Net Scholarship Allow),Revenue,Tuition & Fees,snp_crosswalk_6.23.2026.xlsx
+0101,Honors Program Fee - Undergraduate,0100,Tuition and Fees (Net Scholarship Allow),Revenue,Tuition & Fees,snp_crosswalk_6.23.2026.xlsx
+0104,Global Direct Discount for Tuition/Fees,0100,Tuition and Fees (Net Scholarship Allow),Revenue,Tuition & Fees,snp_crosswalk_6.23.2026.xlsx
+0105,Public Health Special Tuition - Graduate,0100,Tuition and Fees (Net Scholarship Allow),Revenue,Tuition & Fees,snp_crosswalk_6.23.2026.xlsx
+0106,Public Health - Special Tuition - Underg,0100,Tuition and Fees (Net Scholarship Allow),Revenue,Tuition & Fees,snp_crosswalk_6.23.2026.xlsx
+0108,Fine Arts - Special Tuition - Graduate,0100,Tuition and Fees (Net Scholarship Allow),Revenue,Tuition & Fees,snp_crosswalk_6.23.2026.xlsx
+0109,Fine Arts - Special Tuition - Undergradu,0100,Tuition and Fees (Net Scholarship Allow),Revenue,Tuition & Fees,snp_crosswalk_6.23.2026.xlsx
+0110,Eller Masters Program Fee,0100,Tuition and Fees (Net Scholarship Allow),Revenue,Tuition & Fees,snp_crosswalk_6.23.2026.xlsx
+0111,SIRLS-Graduate Special Tuition,0100,Tuition and Fees (Net Scholarship Allow),Revenue,Tuition & Fees,snp_crosswalk_6.23.2026.xlsx
+0112,Course Material Opt Out,0100,Tuition and Fees (Net Scholarship Allow),Revenue,Tuition & Fees,snp_crosswalk_6.23.2026.xlsx
+0115,School of Planning Special Tuition,0100,Tuition and Fees (Net Scholarship Allow),Revenue,Tuition & Fees,snp_crosswalk_6.23.2026.xlsx
+0116,SGAPP-Special Tuition Master of Public A,0100,Tuition and Fees (Net Scholarship Allow),Revenue,Tuition & Fees,snp_crosswalk_6.23.2026.xlsx
+0117,SGAPP-Special Tuition - Undergraduate,0100,Tuition and Fees (Net Scholarship Allow),Revenue,Tuition & Fees,snp_crosswalk_6.23.2026.xlsx
+0118,Phil/Pol/Econ/Law - Sp Tuit-Undergrad,0100,Tuition and Fees (Net Scholarship Allow),Revenue,Tuition & Fees,snp_crosswalk_6.23.2026.xlsx
+0119,Human Language Technology - Sp Tuit-Grad,0100,Tuition and Fees (Net Scholarship Allow),Revenue,Tuition & Fees,snp_crosswalk_6.23.2026.xlsx
+0120,Nursing Special Tuition-Graduate,0100,Tuition and Fees (Net Scholarship Allow),Revenue,Tuition & Fees,snp_crosswalk_6.23.2026.xlsx
+0122,Nursing Special Tuition-Undergraduate,0100,Tuition and Fees (Net Scholarship Allow),Revenue,Tuition & Fees,snp_crosswalk_6.23.2026.xlsx
+0123,NURSING-ACCEL BSN,0100,Tuition and Fees (Net Scholarship Allow),Revenue,Tuition & Fees,snp_crosswalk_6.23.2026.xlsx
+0129,Eller Pre-Business Program Fees,0100,Tuition and Fees (Net Scholarship Allow),Revenue,Tuition & Fees,snp_crosswalk_6.23.2026.xlsx
+0130,Eller UG Differential Tuition,0100,Tuition and Fees (Net Scholarship Allow),Revenue,Tuition & Fees,snp_crosswalk_6.23.2026.xlsx
+0131,Arch and Landscape Arch - Undergrad,0100,Tuition and Fees (Net Scholarship Allow),Revenue,Tuition & Fees,snp_crosswalk_6.23.2026.xlsx
+0132,Engineering Spec Tuition - Undergrad,0100,Tuition and Fees (Net Scholarship Allow),Revenue,Tuition & Fees,snp_crosswalk_6.23.2026.xlsx
+0133,Engineering Spec Tuition - Graduate,0100,Tuition and Fees (Net Scholarship Allow),Revenue,Tuition & Fees,snp_crosswalk_6.23.2026.xlsx
+0134,Journalism Special Tuition - Graduate,0100,Tuition and Fees (Net Scholarship Allow),Revenue,Tuition & Fees,snp_crosswalk_6.23.2026.xlsx
+0135,Journalism Special Tuition - Undergrad,0100,Tuition and Fees (Net Scholarship Allow),Revenue,Tuition & Fees,snp_crosswalk_6.23.2026.xlsx
+0136,MIS - Graduate,0100,Tuition and Fees (Net Scholarship Allow),Revenue,Tuition & Fees,snp_crosswalk_6.23.2026.xlsx
+0137,Engineering Spec Tuition - Lower Div,0100,Tuition and Fees (Net Scholarship Allow),Revenue,Tuition & Fees,snp_crosswalk_6.23.2026.xlsx
+0140,Correspondence & Extension,0100,Tuition and Fees (Net Scholarship Allow),Revenue,Tuition & Fees,snp_crosswalk_6.23.2026.xlsx
+0141,DISTANCE LEARNING,0100,Tuition and Fees (Net Scholarship Allow),Revenue,Tuition & Fees,snp_crosswalk_6.23.2026.xlsx
+0142,CREDIT OUTREACH,0100,Tuition and Fees (Net Scholarship Allow),Revenue,Tuition & Fees,snp_crosswalk_6.23.2026.xlsx
+0143,OPSCI-Distance Learning,0100,Tuition and Fees (Net Scholarship Allow),Revenue,Tuition & Fees,snp_crosswalk_6.23.2026.xlsx
+0145,Eller Evening MBA,0100,Tuition and Fees (Net Scholarship Allow),Revenue,Tuition & Fees,snp_crosswalk_6.23.2026.xlsx
+0146,Correspondence & Extension - Internal,0100,Tuition and Fees (Net Scholarship Allow),Revenue,Tuition & Fees,snp_crosswalk_6.23.2026.xlsx
+0147,Distance Learning - Internal,0100,Tuition and Fees (Net Scholarship Allow),Revenue,Tuition & Fees,snp_crosswalk_6.23.2026.xlsx
+0155,Uncollectible -Tuition & Fees (FSO Only),0100,Tuition and Fees (Net Scholarship Allow),,,snp_crosswalk_6.23.2026.xlsx
+0160,Admission Application,0100,Tuition and Fees (Net Scholarship Allow),Revenue,Tuition & Fees,snp_crosswalk_6.23.2026.xlsx
+0161,Admission Application - Internal,0100,Tuition and Fees (Net Scholarship Allow),Revenue,Tuition & Fees,snp_crosswalk_6.23.2026.xlsx
+0170,Special Exam,0100,Tuition and Fees (Net Scholarship Allow),Revenue,Tuition & Fees,snp_crosswalk_6.23.2026.xlsx
+0171,Special Exam - Internal,0100,Tuition and Fees (Net Scholarship Allow),Revenue,Tuition & Fees,snp_crosswalk_6.23.2026.xlsx
+0180,Late Registration Fees,0100,Tuition and Fees (Net Scholarship Allow),Revenue,Tuition & Fees,snp_crosswalk_6.23.2026.xlsx
+0210,College/Course Fees,0100,Tuition and Fees (Net Scholarship Allow),Revenue,Tuition & Fees,snp_crosswalk_6.23.2026.xlsx
+0211,College/Course Fees - Internal,0100,Tuition and Fees (Net Scholarship Allow),Revenue,Tuition & Fees,snp_crosswalk_6.23.2026.xlsx
+0220,College Fee Revenue,0100,Tuition and Fees (Net Scholarship Allow),,,snp_crosswalk_6.23.2026.xlsx
+0230,Graduation Fees,0100,Tuition and Fees (Net Scholarship Allow),Revenue,Tuition & Fees,snp_crosswalk_6.23.2026.xlsx
+0240,Transcripts,0100,Tuition and Fees (Net Scholarship Allow),Revenue,Tuition & Fees,snp_crosswalk_6.23.2026.xlsx
+0241,Transcripts - Internal,0100,Tuition and Fees (Net Scholarship Allow),Revenue,Tuition & Fees,snp_crosswalk_6.23.2026.xlsx
+0250,Retained Fees Allocated Revenue-FSO Only,0100,Tuition and Fees (Net Scholarship Allow),,,snp_crosswalk_6.23.2026.xlsx
+0251,Outreach Col Rev-For Credit-Tuition,0100,Tuition and Fees (Net Scholarship Allow),Revenue,Tuition & Fees,snp_crosswalk_6.23.2026.xlsx
+0252,Outreach Col Rev-For Credit- Differentia,0100,Tuition and Fees (Net Scholarship Allow),Revenue,Tuition & Fees,snp_crosswalk_6.23.2026.xlsx
+0253,Summer Session Revenue Distributed,0100,Tuition and Fees (Net Scholarship Allow),Revenue,Tuition & Fees,snp_crosswalk_6.23.2026.xlsx
+0254,Outreach Col Rev-For Credit- Program Fee,0100,Tuition and Fees (Net Scholarship Allow),Revenue,Tuition & Fees,snp_crosswalk_6.23.2026.xlsx
+0255,Online Distribution,0100,Tuition and Fees (Net Scholarship Allow),Revenue,Tuition & Fees,snp_crosswalk_6.23.2026.xlsx
+0256,Distributed Education,0100,Tuition and Fees (Net Scholarship Allow),Revenue,Tuition & Fees,snp_crosswalk_6.23.2026.xlsx
+0257,Community Distributed Education,0100,Tuition and Fees (Net Scholarship Allow),Revenue,Tuition & Fees,snp_crosswalk_6.23.2026.xlsx
+0259,Study Abroad Distributed,0100,Tuition and Fees (Net Scholarship Allow),Revenue,Tuition & Fees,snp_crosswalk_6.23.2026.xlsx
+0260,Library Fines,0100,Tuition and Fees (Net Scholarship Allow),Revenue,Tuition & Fees,snp_crosswalk_6.23.2026.xlsx
+0270,Student Fee Alloc-AHSC - FSO Only,0100,Tuition and Fees (Net Scholarship Allow),,,snp_crosswalk_6.23.2026.xlsx
+0271,Student Fee Alloc-UAS - FSO Only,0100,Tuition and Fees (Net Scholarship Allow),,,snp_crosswalk_6.23.2026.xlsx
+0272,Student Fee Alloc-AG - FSO Only,0100,Tuition and Fees (Net Scholarship Allow),,,snp_crosswalk_6.23.2026.xlsx
+0273,Student Fee Alloc-VM- FSO Only,0100,Tuition and Fees (Net Scholarship Allow),,,snp_crosswalk_6.23.2026.xlsx
+0280,Student Fees - Other,0100,Tuition and Fees (Net Scholarship Allow),Revenue,Tuition & Fees,snp_crosswalk_6.23.2026.xlsx
+0281,Student Fees - Other Internal,0100,Tuition and Fees (Net Scholarship Allow),Revenue,Tuition & Fees,snp_crosswalk_6.23.2026.xlsx
+0282,AFAT Fees -Endowments,0065,Additions to Permanent Endowments,Revenue,Tuition & Fees,snp_crosswalk_6.23.2026.xlsx
+0285,Revenue Allocations - FSO Only,0100,Tuition and Fees (Net Scholarship Allow),,,snp_crosswalk_6.23.2026.xlsx
+0300,Federal Grants and Contracts - Operating,0200,Federal Grants / Contracts / Approp,Revenue,"Gifts, Grants & Contracts",snp_crosswalk_6.23.2026.xlsx
+0301,YE Revenue Accrual/Federal G&C -FSO Only,0200,Federal Grants / Contracts / Approp,,,snp_crosswalk_6.23.2026.xlsx
+0302,Federal Grants and Contracts Internal,0200,Federal Grants / Contracts / Approp,Revenue,"Gifts, Grants & Contracts",snp_crosswalk_6.23.2026.xlsx
+0303,Financial Aid Grants (prim Pell Grants),0150,Financial Aid Grants (prim Pell Grants),Revenue,"Gifts, Grants & Contracts",snp_crosswalk_6.23.2026.xlsx
+0304,Federal Subsidies,0035,Federal Subsidies,Revenue,"Gifts, Grants & Contracts",snp_crosswalk_6.23.2026.xlsx
+0305,Uncollectible - Non Gov't (FNSV only),0500,Non-Government Grants and Contracts,,,snp_crosswalk_6.23.2026.xlsx
+0306,Federal Grants and Contracts-OP (Loans),0200,Federal Grants / Contracts / Approp,Revenue,"Gifts, Grants & Contracts",snp_crosswalk_6.23.2026.xlsx
+0310,State Grants and Contracts-Operating,0300,State Grants and Contracts,Revenue,"Gifts, Grants & Contracts",snp_crosswalk_6.23.2026.xlsx
+0311,YE Revenue Accrual/State G&C - FSO Only,0300,State Grants and Contracts,,,snp_crosswalk_6.23.2026.xlsx
+0312,State Grants and Contracts-Non Operating,0025,Other state and local subsidies,Revenue,"Gifts, Grants & Contracts",snp_crosswalk_6.23.2026.xlsx
+0315,State Grants and Contracts-Internal,0300,State Grants and Contracts,Revenue,"Gifts, Grants & Contracts",snp_crosswalk_6.23.2026.xlsx
+0320,Local Grants and Contracts-Operating,0400,Local Grants / Contracts / Appropriation,Revenue,"Gifts, Grants & Contracts",snp_crosswalk_6.23.2026.xlsx
+0321,YE Revenue Accrual/Local G&C - FSO Only,0400,Local Grants / Contracts / Appropriation,,,snp_crosswalk_6.23.2026.xlsx
+0322,Local Grants and Contracts-Non Operating,0025,Other state and local subsidies,Revenue,"Gifts, Grants & Contracts",snp_crosswalk_6.23.2026.xlsx
+0323,Local Grants and Contracts-Capital,0045,Capital Grants / Gifts / Conveyances,Revenue,"Gifts, Grants & Contracts",snp_crosswalk_6.23.2026.xlsx
+0325,Local Grants and Contracts-Internal,0400,Local Grants / Contracts / Appropriation,Revenue,"Gifts, Grants & Contracts",snp_crosswalk_6.23.2026.xlsx
+0330,Private Grants and Contracts - Operating,0500,Non-Government Grants and Contracts,Revenue,"Gifts, Grants & Contracts",snp_crosswalk_6.23.2026.xlsx
+0331,YE Revenue Accrual/Private G&C -FSO Only,0500,Non-Government Grants and Contracts,,,snp_crosswalk_6.23.2026.xlsx
+0332,Private Grants and Contracts - Non Opera,0030,Nongoverment subsidies,,,snp_crosswalk_6.23.2026.xlsx
+0335,Private Grants and Contracts - Internal,0500,Non-Government Grants and Contracts,Revenue,"Gifts, Grants & Contracts",snp_crosswalk_6.23.2026.xlsx
+0340,Foreign Grants and Contracts - Operating,0500,Non-Government Grants and Contracts,Revenue,"Gifts, Grants & Contracts",snp_crosswalk_6.23.2026.xlsx
+0341,YE Revenue Accrual/Foreign G&C -FSO Only,0500,Non-Government Grants and Contracts,,,snp_crosswalk_6.23.2026.xlsx
+0342,Foreign Grants and Contracts - Non Oper,0030,Nongoverment subsidies,Revenue,"Gifts, Grants & Contracts",snp_crosswalk_6.23.2026.xlsx
+0344,Foreign Grants and Contracts - Internal,0500,Non-Government Grants and Contracts,Revenue,"Gifts, Grants & Contracts",snp_crosswalk_6.23.2026.xlsx
+0345,Refunds to Grantors,0200,Federal Grants / Contracts / Approp,Revenue,"Gifts, Grants & Contracts",snp_crosswalk_6.23.2026.xlsx
+0347,Private Contract Payroll Reimbursements,0500,Non-Government Grants and Contracts,Revenue,"Gifts, Grants & Contracts",snp_crosswalk_6.23.2026.xlsx
+0350,Gifts - Business,0040,Gifts,Revenue,"Gifts, Grants & Contracts",snp_crosswalk_6.23.2026.xlsx
+0351,Gifts - Business - Capital,0045,Capital Grants / Gifts / Conveyances,Revenue,"Gifts, Grants & Contracts",snp_crosswalk_6.23.2026.xlsx
+0352,Gifts - Business - Endowments,0065,Additions to Permanent Endowments,Revenue,"Gifts, Grants & Contracts",snp_crosswalk_6.23.2026.xlsx
+0355,Uncollectible - Gifts (FNSV Only),0040,Gifts,,,snp_crosswalk_6.23.2026.xlsx
+0360,Gifts - U of A Foundation,0040,Gifts,Revenue,"Gifts, Grants & Contracts",snp_crosswalk_6.23.2026.xlsx
+0361,Gifts - U of A Foundation-Capital,0045,Capital Grants / Gifts / Conveyances,Revenue,"Gifts, Grants & Contracts",snp_crosswalk_6.23.2026.xlsx
+0362,Gifts - U of A Foundation-Endowments,0065,Additions to Permanent Endowments,,,snp_crosswalk_6.23.2026.xlsx
+0370,Gifts - Individuals,0040,Gifts,Revenue,"Gifts, Grants & Contracts",snp_crosswalk_6.23.2026.xlsx
+0371,Gifts - Individuals-Capital,0045,Capital Grants / Gifts / Conveyances,Revenue,"Gifts, Grants & Contracts",snp_crosswalk_6.23.2026.xlsx
+0372,Gifts - Individuals-Endowments,0065,Additions to Permanent Endowments,Revenue,"Gifts, Grants & Contracts",snp_crosswalk_6.23.2026.xlsx
+0375,Gifts - Alumni,0040,Gifts,Revenue,"Gifts, Grants & Contracts",snp_crosswalk_6.23.2026.xlsx
+0376,Gifts - Priority Seating,0040,Gifts,,,snp_crosswalk_6.23.2026.xlsx
+0380,Gifts - Other Organizations,0040,Gifts,Revenue,"Gifts, Grants & Contracts",snp_crosswalk_6.23.2026.xlsx
+0381,Gifts - Other Organizations-Capital,0045,Capital Grants / Gifts / Conveyances,Revenue,"Gifts, Grants & Contracts",snp_crosswalk_6.23.2026.xlsx
+0382,Gifts - Other Organizations-Endowments,0065,Additions to Permanent Endowments,Revenue,"Gifts, Grants & Contracts",snp_crosswalk_6.23.2026.xlsx
+0385,Capital Grants/Gifts/Convey - Non Cash,0045,Capital Grants / Gifts / Conveyances,Revenue,"Gifts, Grants & Contracts",snp_crosswalk_6.23.2026.xlsx
+0390,SALES & SERVICES Budget,0600,Sales and Services of Educational Depts,Revenue,Sales & Services,snp_crosswalk_6.23.2026.xlsx
+0400,Sales - Tax Added,0600,Sales and Services of Educational Depts,Revenue,Sales & Services,snp_crosswalk_6.23.2026.xlsx
+0405,Sales - Tax Added (Out of State),0600,Sales and Services of Educational Depts,Revenue,Sales & Services,snp_crosswalk_6.23.2026.xlsx
+0410,SALES-TAX ADDED - Internal,0600,Sales and Services of Educational Depts,Revenue,Sales & Services,snp_crosswalk_6.23.2026.xlsx
+0420,Sales - To US Government - Tax Added,0600,Sales and Services of Educational Depts,Revenue,Sales & Services,snp_crosswalk_6.23.2026.xlsx
+0450,Sales - Tax Included,0600,Sales and Services of Educational Depts,Revenue,Sales & Services,snp_crosswalk_6.23.2026.xlsx
+0460,SALES-TAX INCLUDED - Internal,0600,Sales and Services of Educational Depts,Revenue,Sales & Services,snp_crosswalk_6.23.2026.xlsx
+0500,Sales - Nontaxable - Resale,0600,Sales and Services of Educational Depts,Revenue,Sales & Services,snp_crosswalk_6.23.2026.xlsx
+0501,Sales - Nontaxable - Resale - Internal,0600,Sales and Services of Educational Depts,Revenue,Sales & Services,snp_crosswalk_6.23.2026.xlsx
+0510,Sales - Nontaxable - Labor,0600,Sales and Services of Educational Depts,Revenue,Sales & Services,snp_crosswalk_6.23.2026.xlsx
+0511,Sales - Nontaxable - Labor - Internal,0600,Sales and Services of Educational Depts,Revenue,Sales & Services,snp_crosswalk_6.23.2026.xlsx
+0520,Sales - Nontaxable - Hospitals,0600,Sales and Services of Educational Depts,Revenue,Sales & Services,snp_crosswalk_6.23.2026.xlsx
+0530,Sales - Nontaxable - Out-of-State,0600,Sales and Services of Educational Depts,Revenue,Sales & Services,snp_crosswalk_6.23.2026.xlsx
+0540,Sales - Nontaxable - Tax Exempt,0600,Sales and Services of Educational Depts,Revenue,Sales & Services,snp_crosswalk_6.23.2026.xlsx
+0541,Sales - Nontaxable - TaxExempt - Internl,0600,Sales and Services of Educational Depts,Revenue,Sales & Services,snp_crosswalk_6.23.2026.xlsx
+0550,Sales - Tax Paid - Internal,0600,Sales and Services of Educational Depts,Revenue,Sales & Services,snp_crosswalk_6.23.2026.xlsx
+0570,Sales Tax Collected,0600,Sales and Services of Educational Depts,Revenue,Sales & Services,snp_crosswalk_6.23.2026.xlsx
+0575,Sales Tax Collected-Out of State,0600,Sales and Services of Educational Depts,Revenue,Sales & Services,snp_crosswalk_6.23.2026.xlsx
+0579,Sales Tax Collected - Internal,0600,Sales and Services of Educational Depts,Revenue,Sales & Services,snp_crosswalk_6.23.2026.xlsx
+0580,Sales Tax Distribution - FSO Only,0600,Sales and Services of Educational Depts,,,snp_crosswalk_6.23.2026.xlsx
+0581,SALES TAX CONSIG/FSO,0600,Sales and Services of Educational Depts,,,snp_crosswalk_6.23.2026.xlsx
+0582,SALES TAX CONSIG/FSO - Internal,0600,Sales and Services of Educational Depts,,,snp_crosswalk_6.23.2026.xlsx
+0585,Sales Tax Distribution Internal-FSO Only,0600,Sales and Services of Educational Depts,,,snp_crosswalk_6.23.2026.xlsx
+0600,Services,0600,Sales and Services of Educational Depts,Revenue,Sales & Services,snp_crosswalk_6.23.2026.xlsx
+0610,Admission & Ticket Sales - Nontaxable,0600,Sales and Services of Educational Depts,Revenue,Sales & Services,snp_crosswalk_6.23.2026.xlsx
+0615,Admission & Ticket Sales - Nontaxable In,0600,Sales and Services of Educational Depts,Revenue,Sales & Services,snp_crosswalk_6.23.2026.xlsx
+0616,Services - Internal,0600,Sales and Services of Educational Depts,Revenue,Sales & Services,snp_crosswalk_6.23.2026.xlsx
+0618,Service Center Cost Recovery,0600,Sales and Services of Educational Depts,Revenue,Sales & Services,snp_crosswalk_6.23.2026.xlsx
+0620,Commissions & Royalties,0600,Sales and Services of Educational Depts,Revenue,Sales & Services,snp_crosswalk_6.23.2026.xlsx
+0621,Comiss/Royalty/Patent Transfers(OTTonly),0600,Sales and Services of Educational Depts,,,snp_crosswalk_6.23.2026.xlsx
+0625,Commissions & Royalties - Internal,0600,Sales and Services of Educational Depts,Revenue,Sales & Services,snp_crosswalk_6.23.2026.xlsx
+0630,Royalties - Endowments,0050,Investment Income,,,snp_crosswalk_6.23.2026.xlsx
+0640,Farm Sales - Nontaxable,0600,Sales and Services of Educational Depts,Revenue,Sales & Services,snp_crosswalk_6.23.2026.xlsx
+0641,Farm Sales - Nontaxable - Internal,0600,Sales and Services of Educational Depts,Revenue,Sales & Services,snp_crosswalk_6.23.2026.xlsx
+0650,Food Sales - Nontaxable,0600,Sales and Services of Educational Depts,Revenue,Sales & Services,snp_crosswalk_6.23.2026.xlsx
+0655,Food Sales - Nontaxable Internal,0600,Sales and Services of Educational Depts,Revenue,Sales & Services,snp_crosswalk_6.23.2026.xlsx
+0660,Guarantees,0600,Sales and Services of Educational Depts,Revenue,Sales & Services,snp_crosswalk_6.23.2026.xlsx
+0670,Licenses / Fees / Fines,0600,Sales and Services of Educational Depts,Revenue,Sales & Services,snp_crosswalk_6.23.2026.xlsx
+0676,Unrelated Business Income - Fees,0600,Sales and Services of Educational Depts,Revenue,Sales & Services,snp_crosswalk_6.23.2026.xlsx
+0677,Dorm Damage Fees,0600,Sales and Services of Educational Depts,Revenue,Sales & Services,snp_crosswalk_6.23.2026.xlsx
+0678,Conduct Fees,0600,Sales and Services of Educational Depts,Revenue,Sales & Services,snp_crosswalk_6.23.2026.xlsx
+0679,Licenses / Fees / Fines - Internal,0600,Sales and Services of Educational Depts,Revenue,Sales & Services,snp_crosswalk_6.23.2026.xlsx
+0680,Program & Advertising - Nontaxable,0600,Sales and Services of Educational Depts,Revenue,Sales & Services,snp_crosswalk_6.23.2026.xlsx
+0681,Program & Advertising - Nontaxable - Int,0600,Sales and Services of Educational Depts,Revenue,Sales & Services,snp_crosswalk_6.23.2026.xlsx
+0690,Rentals - Nontaxable - External,0600,Sales and Services of Educational Depts,Revenue,Sales & Services,snp_crosswalk_6.23.2026.xlsx
+0691,Summer Session Rental Income,0600,Sales and Services of Educational Depts,Revenue,Sales & Services,snp_crosswalk_6.23.2026.xlsx
+0692,Conference Service Rental Rev - External,0600,Sales and Services of Educational Depts,Revenue,Sales & Services,snp_crosswalk_6.23.2026.xlsx
+0693,Scholarship Allowance & Discount for Aux,0700,Auxiliary Enterprises - Net of Allowance,,,snp_crosswalk_6.23.2026.xlsx
+0694,Conference Service Rental Rev - Internal,0600,Sales and Services of Educational Depts,Revenue,Sales & Services,snp_crosswalk_6.23.2026.xlsx
+0695,Rentals - Nontaxable - Internal,0600,Sales and Services of Educational Depts,Revenue,Sales & Services,snp_crosswalk_6.23.2026.xlsx
+0696,Rental Income - Endowments Only,0050,Investment Income,,,snp_crosswalk_6.23.2026.xlsx
+0710,Seminars & Conferences,0600,Sales and Services of Educational Depts,Revenue,Sales & Services,snp_crosswalk_6.23.2026.xlsx
+0711,AISS Revenue - Non Credit,0600,Sales and Services of Educational Depts,Revenue,Sales & Services,snp_crosswalk_6.23.2026.xlsx
+0715,Seminars & Conferences-Internal,0600,Sales and Services of Educational Depts,Revenue,Sales & Services,snp_crosswalk_6.23.2026.xlsx
+0720,Textbooks - Nontaxable,0600,Sales and Services of Educational Depts,Revenue,Sales & Services,snp_crosswalk_6.23.2026.xlsx
+0745,Uncollectible - Sales and Services,0600,Sales and Services of Educational Depts,Revenue,Sales & Services,snp_crosswalk_6.23.2026.xlsx
+0749,Discounts on Sales and Services,0600,Sales and Services of Educational Depts,Revenue,Sales & Services,snp_crosswalk_6.23.2026.xlsx
+0750,Investment Income,0050,Investment Income,,,snp_crosswalk_6.23.2026.xlsx
+0751,Investment Income - Internal Loans,0050,Investment Income,,,snp_crosswalk_6.23.2026.xlsx
+0752,Interest,0050,Investment Income,,,snp_crosswalk_6.23.2026.xlsx
+0753,Dividends,0050,Investment Income,,,snp_crosswalk_6.23.2026.xlsx
+0754,Interest - Student Loans,0800,Other Operating Revenues,,,snp_crosswalk_6.23.2026.xlsx
+0755,Premium/Discount,0050,Investment Income,,,snp_crosswalk_6.23.2026.xlsx
+0756,Premium/Discount - Endowment,0050,Investment Income,,,snp_crosswalk_6.23.2026.xlsx
+0760,Realized Investment Gain,0050,Investment Income,,,snp_crosswalk_6.23.2026.xlsx
+0761,Unrealized Investment Gain,0050,Investment Income,,,snp_crosswalk_6.23.2026.xlsx
+0762,Chng in Endow Value,0050,Investment Income,,,snp_crosswalk_6.23.2026.xlsx
+0770,Investment Income Allocation,0050,Investment Income,,,snp_crosswalk_6.23.2026.xlsx
+0780,SEP Held Endowment Income Allocation,0050,Investment Income,,,snp_crosswalk_6.23.2026.xlsx
+0781,End Mgt Cst Dist - FSO Only,0050,Investment Income,,,snp_crosswalk_6.23.2026.xlsx
+0782,GI Pool Endowment Income Allocation,0050,Investment Income,,,snp_crosswalk_6.23.2026.xlsx
+0783,Investment Mngmt Fees,0050,Investment Income,,,snp_crosswalk_6.23.2026.xlsx
+0800,Insurance Recovery,0800,Other Operating Revenues,Revenue,Miscellaneous Income and Transfers,snp_crosswalk_6.23.2026.xlsx
+0810,Land Grant Revenues,0025,Other state and local subsidies,Revenue,Miscellaneous Income and Transfers,snp_crosswalk_6.23.2026.xlsx
+0820,Capital Asset Disposal Proceeds,0060,Other Non-Operating Revenues,Revenue,Miscellaneous Income and Transfers,snp_crosswalk_6.23.2026.xlsx
+0830,Witness & Jury Duty,0800,Other Operating Revenues,Revenue,Miscellaneous Income and Transfers,snp_crosswalk_6.23.2026.xlsx
+0840,Misc Income-Nonoperating-FSO Only,0060,Other Non-Operating Revenues,,,snp_crosswalk_6.23.2026.xlsx
+0850,Auxiliary income- FSO Only,0700,Auxiliary Enterprises - Net of Allowance,,,snp_crosswalk_6.23.2026.xlsx
+0855,Uncollectible - Auxiliaries,0700,Auxiliary Enterprises - Net of Allowance,,,snp_crosswalk_6.23.2026.xlsx
+0899,Net Revenues - FSO Only,0800,Other Operating Revenues,,,snp_crosswalk_6.23.2026.xlsx
+0910,Construction Rev Allocations - FSO Only,0800,Other Operating Revenues,,,snp_crosswalk_6.23.2026.xlsx
+0911,Building Renewal FY06/07 Allocation,0800,Other Operating Revenues,Revenue,Miscellaneous Income and Transfers,snp_crosswalk_6.23.2026.xlsx
+0912,Plant Additions from Title Conveyances,0045,Capital Grants / Gifts / Conveyances,,,snp_crosswalk_6.23.2026.xlsx
+0913,Plant Additions from Current Fiscal Year,0070,Net Capital Addition (Deductions),,,snp_crosswalk_6.23.2026.xlsx
+0914,Plant Additions from Lease/Purchase,0070,Net Capital Addition (Deductions),,,snp_crosswalk_6.23.2026.xlsx
+0915,Retirement of Indebtedness - Principal,0070,Net Capital Addition (Deductions),Revenue,Miscellaneous Income and Transfers,snp_crosswalk_6.23.2026.xlsx
+0920,Debt Proceeds - Original,0800,Other Operating Revenues,,,snp_crosswalk_6.23.2026.xlsx
+0921,Debt Proceeds-Interest Earnings,0800,Other Operating Revenues,,,snp_crosswalk_6.23.2026.xlsx
+0930,Discretionary Inter-unit Transfer,0095,Voluntary Transfers,Revenue,Miscellaneous Income and Transfers,snp_crosswalk_6.23.2026.xlsx
+0931,Internal Loan Principal,0800,Other Operating Revenues,Revenue,Miscellaneous Income and Transfers,snp_crosswalk_6.23.2026.xlsx
+0932,Budget Adjustment Income Transfer,0095,Voluntary Transfers,Revenue,Miscellaneous Income and Transfers,snp_crosswalk_6.23.2026.xlsx
+0933,Original Budget Transfer,0095,Voluntary Transfers,,,snp_crosswalk_6.23.2026.xlsx
+0934,ERE Budget Allocation Transfer,0095,Voluntary Transfers,,,snp_crosswalk_6.23.2026.xlsx
+0935,Mandatory Transfer In,0090,Mandatory Transfers,Revenue,Miscellaneous Income and Transfers,snp_crosswalk_6.23.2026.xlsx
+0936,Miscellaneous Income - Internal,0800,Other Operating Revenues,Revenue,Miscellaneous Income and Transfers,snp_crosswalk_6.23.2026.xlsx
+0937,Miscellaneous Non-Operating Revenue,0060,Other Non-Operating Revenues,,,snp_crosswalk_6.23.2026.xlsx
+0939,Discretionary Intra-unit Transfers,0095,Voluntary Transfers,Revenue,Miscellaneous Income and Transfers,snp_crosswalk_6.23.2026.xlsx
+0940,Miscellaneous Income,0800,Other Operating Revenues,Revenue,Miscellaneous Income and Transfers,snp_crosswalk_6.23.2026.xlsx
+0941,Misc Investment Income,0050,Investment Income,,,snp_crosswalk_6.23.2026.xlsx
+0945,Miscellaneous Revenue - Non Operating,0060,Other Non-Operating Revenues,,,snp_crosswalk_6.23.2026.xlsx
+0950,Indirect Cost Recovery - FSO Only,0800,Other Operating Revenues,Revenue,Miscellaneous Income and Transfers,snp_crosswalk_6.23.2026.xlsx
+0951,Indirect Cost Recovery Allocated,0800,Other Operating Revenues,Revenue,Miscellaneous Income and Transfers,snp_crosswalk_6.23.2026.xlsx
+0962,Gift Administrative Cost Recovery - FSO,0800,Other Operating Revenues,,,snp_crosswalk_6.23.2026.xlsx
+0980,NDSL/Perkins - Federal Government Advanc,0200,Federal Grants / Contracts / Approp,,,snp_crosswalk_6.23.2026.xlsx
+0981,NDSL/Perkins - Institutional Match,0200,Federal Grants / Contracts / Approp,,,snp_crosswalk_6.23.2026.xlsx
+0983,Health Professions - Federal Advance,0200,Federal Grants / Contracts / Approp,,,snp_crosswalk_6.23.2026.xlsx
+0984,Health Professions - Institutional Match,0200,Federal Grants / Contracts / Approp,,,snp_crosswalk_6.23.2026.xlsx
+0995,Transfers of Operations,0075,Extraordinary Items,,,snp_crosswalk_6.23.2026.xlsx
+1000,Personal Services-Budget,1100,Salaries and Wages,,,snp_crosswalk_6.23.2026.xlsx
+1100,Salaries-Budget,1100,Salaries and Wages,,,snp_crosswalk_6.23.2026.xlsx
+1110,Clinical Salaries (ERE 5),1100,Salaries and Wages,,,snp_crosswalk_6.23.2026.xlsx
+1120,Federal Salaries (ere 6),1100,Salaries and Wages,,,snp_crosswalk_6.23.2026.xlsx
+1140,Regular Academic App/Fac Salaries (ere4),1100,Salaries and Wages,,,snp_crosswalk_6.23.2026.xlsx
+1141,Regular App/Fac Temp Funds (ere 4),1100,Salaries and Wages,,,snp_crosswalk_6.23.2026.xlsx
+1145,Ancillary App/Fac Fiscal Salaries (ere7),1100,Salaries and Wages,,,snp_crosswalk_6.23.2026.xlsx
+1146,Ancillary App/Fac Academic Salari (ere7),1100,Salaries and Wages,,,snp_crosswalk_6.23.2026.xlsx
+1148,Clinical Assistant Salaries (ere7),1100,Salaries and Wages,,,snp_crosswalk_6.23.2026.xlsx
+1149,Clinical Asst PharmacySalaries (ere 4),1100,Salaries and Wages,,,snp_crosswalk_6.23.2026.xlsx
+1150,Fiscal App/Fac Salaries (ere 4),1100,Salaries and Wages,,,snp_crosswalk_6.23.2026.xlsx
+1151,Exec/Evening MBA Regular App/Fac (ere 4),1100,Salaries and Wages,,,snp_crosswalk_6.23.2026.xlsx
+1152,Summer/Winter Sess Regular App/Fac(ere4,1100,Salaries and Wages,,,snp_crosswalk_6.23.2026.xlsx
+1153,Employee Recognition Award - App&Faculty,1100,Salaries and Wages,,,snp_crosswalk_6.23.2026.xlsx
+1158,Clinical Asst Exception Pay (ERE 7),1100,Salaries and Wages,,,snp_crosswalk_6.23.2026.xlsx
+1160,Temporary Faculty/Administrative/Profess,1100,Salaries and Wages,,,snp_crosswalk_6.23.2026.xlsx
+1161,Exec/Evening MBA Ancillary App/Fac (ere7,1100,Salaries and Wages,,,snp_crosswalk_6.23.2026.xlsx
+1162,Ancillary App/Fac Limited Term (ere7),1100,Salaries and Wages,,,snp_crosswalk_6.23.2026.xlsx
+1163,Employee Recognition Awrd - AncilFaculty,1100,Salaries and Wages,,,snp_crosswalk_6.23.2026.xlsx
+1164,Post Doc Fiscal Salaries (ere 7),1100,Salaries and Wages,,,snp_crosswalk_6.23.2026.xlsx
+1165,Post doc Temp Funds (ere 7),1100,Salaries and Wages,,,snp_crosswalk_6.23.2026.xlsx
+1166,Post Doc Academic Salaries (ere 7),1100,Salaries and Wages,,,snp_crosswalk_6.23.2026.xlsx
+1170,FWS Grad Student,1100,Salaries and Wages,,,snp_crosswalk_6.23.2026.xlsx
+1173,Employee Recognition Award - Students,1100,Salaries and Wages,,,snp_crosswalk_6.23.2026.xlsx
+1180,Classified Staff Salaries (ere 2),1100,Salaries and Wages,,,snp_crosswalk_6.23.2026.xlsx
+1181,Employee Recognition Awd - ClassifiedReg,1100,Salaries and Wages,,,snp_crosswalk_6.23.2026.xlsx
+1183,Employee Recognition Awrd-ClassifiedTemp,1100,Salaries and Wages,,,snp_crosswalk_6.23.2026.xlsx
+1184,Ancillary App/Fac Temp Funds (ere7),1100,Salaries and Wages,,,snp_crosswalk_6.23.2026.xlsx
+1185,Ancillary Staff Salaries (ere 3),1100,Salaries and Wages,,,snp_crosswalk_6.23.2026.xlsx
+1190,Graduate Asst/Assoc Salaries (ere 8),1100,Salaries and Wages,,,snp_crosswalk_6.23.2026.xlsx
+1191,Employee Recognition Award - Graduate,1100,Salaries and Wages,,,snp_crosswalk_6.23.2026.xlsx
+1192,Summer/Winter SessGrad (ere 8),1100,Salaries and Wages,,,snp_crosswalk_6.23.2026.xlsx
+1200,Allowance and Add'l Pay-Budget,1100,Salaries and Wages,,,snp_crosswalk_6.23.2026.xlsx
+1210,SUPPLEMNTAL COMP-S/W,1100,Salaries and Wages,,,snp_crosswalk_6.23.2026.xlsx
+1212,Supp Com Regular App/Fac (ere 4),1100,Salaries and Wages,,,snp_crosswalk_6.23.2026.xlsx
+1213,Supp Comp Grad (ere 8),1100,Salaries and Wages,,,snp_crosswalk_6.23.2026.xlsx
+1214,Supp Comp Classified Staff (ere 2),1100,Salaries and Wages,,,snp_crosswalk_6.23.2026.xlsx
+1215,Supp Comp Clinical Faculty (ere 5),1100,Salaries and Wages,,,snp_crosswalk_6.23.2026.xlsx
+1216,Supp Comp Ancillary App/Fac (ere7),1100,Salaries and Wages,,,snp_crosswalk_6.23.2026.xlsx
+1217,Supp Comp Federal (ere 6),1100,Salaries and Wages,,,snp_crosswalk_6.23.2026.xlsx
+1218,Supp Comp Ancillary Staff (ere3),1100,Salaries and Wages,,,snp_crosswalk_6.23.2026.xlsx
+1220,Other Professional Services - Student,1100,Salaries and Wages,,,snp_crosswalk_6.23.2026.xlsx
+1223,Other Prof Srv Clinical Faculty (ere 5),1100,Salaries and Wages,,,snp_crosswalk_6.23.2026.xlsx
+1224,Other Prof Srv Ancillary App/Fac (ere7),1100,Salaries and Wages,,,snp_crosswalk_6.23.2026.xlsx
+1225,Other Prof Srv App/Fac (ere 4),1100,Salaries and Wages,,,snp_crosswalk_6.23.2026.xlsx
+1226,Moving Allowance-Clinical Faculty,1100,Salaries and Wages,,,snp_crosswalk_6.23.2026.xlsx
+1228,Moving Allowance-Classified Staff,1100,Salaries and Wages,,,snp_crosswalk_6.23.2026.xlsx
+1229,Moving Allowance-Faculty Ancillary,1100,Salaries and Wages,,,snp_crosswalk_6.23.2026.xlsx
+1231,Moving Allowance-Ancillary Staff,1100,Salaries and Wages,,,snp_crosswalk_6.23.2026.xlsx
+1232,Moving Allowance-RegularApp/FacTempFund,1100,Salaries and Wages,,,snp_crosswalk_6.23.2026.xlsx
+1237,Moving Allowance-Regular Appointed,1100,Salaries and Wages,,,snp_crosswalk_6.23.2026.xlsx
+1244,Transitional Benfit Allowance ERE 2,1100,Salaries and Wages,,,snp_crosswalk_6.23.2026.xlsx
+1246,Transitional Benfit Allowance ERE 4,1100,Salaries and Wages,,,snp_crosswalk_6.23.2026.xlsx
+1247,Transitional Benfit Allowance ERE 5,1100,Salaries and Wages,,,snp_crosswalk_6.23.2026.xlsx
+1249,Transitional Benfit Allowance ERE 7,1100,Salaries and Wages,,,snp_crosswalk_6.23.2026.xlsx
+1253,Cell Phone Allowance (Tax),1100,Salaries and Wages,,,snp_crosswalk_6.23.2026.xlsx
+1257,Incentive Pay Clinical (ERE 5),1100,Salaries and Wages,,,snp_crosswalk_6.23.2026.xlsx
+1258,Living Allowance (AMRCRP),1100,Salaries and Wages,,,snp_crosswalk_6.23.2026.xlsx
+1265,Allowance Cash/Misc Appointed & Faculty,1100,Salaries and Wages,,,snp_crosswalk_6.23.2026.xlsx
+1266,Allowance Cash/Misc Faculty Clinical,1100,Salaries and Wages,,,snp_crosswalk_6.23.2026.xlsx
+1267,Auto Cash Allowance - Appointed&Faculty,1100,Salaries and Wages,,,snp_crosswalk_6.23.2026.xlsx
+1268,Auto Cash Allowance - Faculty Ancillary,1100,Salaries and Wages,,,snp_crosswalk_6.23.2026.xlsx
+1270,Cell Phone Allow Classified Staff Regulr,1100,Salaries and Wages,,,snp_crosswalk_6.23.2026.xlsx
+1279,Living Allow (AMRCRP) Classifed Temp,1100,Salaries and Wages,,,snp_crosswalk_6.23.2026.xlsx
+1280,Living Allow (AMRCRP) Graduate,1100,Salaries and Wages,,,snp_crosswalk_6.23.2026.xlsx
+1281,Living Allow (AMRCRP)  Student,1100,Salaries and Wages,,,snp_crosswalk_6.23.2026.xlsx
+1282,Child Care Voucher - Faculty Regular,1100,Salaries and Wages,,,snp_crosswalk_6.23.2026.xlsx
+1283,Child Care Voucher - Faculty Clinical,1100,Salaries and Wages,,,snp_crosswalk_6.23.2026.xlsx
+1284,Child Care Voucher - Faculty Ancillary,1100,Salaries and Wages,,,snp_crosswalk_6.23.2026.xlsx
+1285,Child Care Voucher - Classified Regular,1100,Salaries and Wages,,,snp_crosswalk_6.23.2026.xlsx
+1288,Child Care Voucher Grad Assist (ERE8),1100,Salaries and Wages,,,snp_crosswalk_6.23.2026.xlsx
+1290,Adjustments to Salaries - FSO Only,1100,Salaries and Wages,,,snp_crosswalk_6.23.2026.xlsx
+1291,Tech Allowance - Clinical Faculty,1100,Salaries and Wages,,,snp_crosswalk_6.23.2026.xlsx
+1292,Tech Allowance - Student Employees,1100,Salaries and Wages,,,snp_crosswalk_6.23.2026.xlsx
+1293,Tech Allowance - Classified Staff,1100,Salaries and Wages,,,snp_crosswalk_6.23.2026.xlsx
+1294,Tech Allowance - Faculty Ancillary,1100,Salaries and Wages,,,snp_crosswalk_6.23.2026.xlsx
+1295,Tech Allowance - Ancillary Staff,1100,Salaries and Wages,,,snp_crosswalk_6.23.2026.xlsx
+1296,Tech Allowance - Reg App/Fac Temp Fund,1100,Salaries and Wages,,,snp_crosswalk_6.23.2026.xlsx
+1297,Tech Allowance - Regular Appointed,1100,Salaries and Wages,,,snp_crosswalk_6.23.2026.xlsx
+1298,Tech Allowance - Grad Assist/Assoc,1100,Salaries and Wages,,,snp_crosswalk_6.23.2026.xlsx
+1299,Tech Allowance - Federal Employees,1100,Salaries and Wages,,,snp_crosswalk_6.23.2026.xlsx
+1300,WAGES - Budget,1100,Salaries and Wages,,,snp_crosswalk_6.23.2026.xlsx
+1310,Supplemental Pay - Not Encumbered,1100,Salaries and Wages,,,snp_crosswalk_6.23.2026.xlsx
+1320,Supplemental Pay - Encumbered,1100,Salaries and Wages,,,snp_crosswalk_6.23.2026.xlsx
+1330,Student Wages - Encumbered,1100,Salaries and Wages,,,snp_crosswalk_6.23.2026.xlsx
+1340,Student Wages (ere1),1100,Salaries and Wages,,,snp_crosswalk_6.23.2026.xlsx
+1345,High School Students - ERE 1,1100,Salaries and Wages,,,snp_crosswalk_6.23.2026.xlsx
+1350,Work Study Students,1100,Salaries and Wages,,,snp_crosswalk_6.23.2026.xlsx
+1360,Classified Staff Wages (ere 2),1100,Salaries and Wages,,,snp_crosswalk_6.23.2026.xlsx
+1365,Extra Help Ancillary App/Fac Wages (ere7,1100,Salaries and Wages,,,snp_crosswalk_6.23.2026.xlsx
+1370,Non Student Ancillary Staff Wages (ere3),1100,Salaries and Wages,,,snp_crosswalk_6.23.2026.xlsx
+1371,Ancillary App/Fac Wages (ere 7),1100,Salaries and Wages,,,snp_crosswalk_6.23.2026.xlsx
+1372,Post Doc Wages,1100,Salaries and Wages,,,snp_crosswalk_6.23.2026.xlsx
+1375,Regular Appointed Wages,1100,Salaries and Wages,,,snp_crosswalk_6.23.2026.xlsx
+1380,Overtime,1100,Salaries and Wages,,,snp_crosswalk_6.23.2026.xlsx
+1381,Summer/Winter Student (ere 1),1100,Salaries and Wages,,,snp_crosswalk_6.23.2026.xlsx
+1382,Overtime Pay - Student,1100,Salaries and Wages,,,snp_crosswalk_6.23.2026.xlsx
+1383,Overtime Pay - Classified Regular,1100,Salaries and Wages,,,snp_crosswalk_6.23.2026.xlsx
+1384,Overtime Pay - Classified Temporary,1100,Salaries and Wages,,,snp_crosswalk_6.23.2026.xlsx
+1385,Overtime Pay - Appointed & Faculty,1100,Salaries and Wages,,,snp_crosswalk_6.23.2026.xlsx
+1490,Adjustments to Wages - FSO Only,1100,Salaries and Wages,,,snp_crosswalk_6.23.2026.xlsx
+2000,Employee Related Expenditures Budget,1200,Benefits,,,snp_crosswalk_6.23.2026.xlsx
+2110,Employee Related Expense (ERE),1200,Benefits,,,snp_crosswalk_6.23.2026.xlsx
+2111,Grad Assistant Tuition Remission (ERE),1200,Benefits,,,snp_crosswalk_6.23.2026.xlsx
+2112,Appointed & Faculty Regular ERE,1200,Benefits,,,snp_crosswalk_6.23.2026.xlsx
+2113,Faculty Clinical ERE,1200,Benefits,,,snp_crosswalk_6.23.2026.xlsx
+2114,Faculty Ancillary ERE,1200,Benefits,,,snp_crosswalk_6.23.2026.xlsx
+2115,Classified Regular ERE,1200,Benefits,,,snp_crosswalk_6.23.2026.xlsx
+2116,Classified Temporary ERE,1200,Benefits,,,snp_crosswalk_6.23.2026.xlsx
+2117,Student Employees ERE,1200,Benefits,,,snp_crosswalk_6.23.2026.xlsx
+2118,Federal Employees ERE,1200,Benefits,,,snp_crosswalk_6.23.2026.xlsx
+2119,Graduate Assistants ERE,1200,Benefits,,,snp_crosswalk_6.23.2026.xlsx
+2120,Graduate Assistants Tuition Remission ER,1200,Benefits,,,snp_crosswalk_6.23.2026.xlsx
+2121,Employee Full-Benefit ERE,1200,Benefits,,,snp_crosswalk_6.23.2026.xlsx
+2130,Graduate Tuition Benefit,1200,Benefits,,,snp_crosswalk_6.23.2026.xlsx
+2210,Instit Subsidy-Grad Asst Tuition Remissi,1200,Benefits,,,snp_crosswalk_6.23.2026.xlsx
+2390,Adjustments to ERE - FSO Only,1200,Benefits,,,snp_crosswalk_6.23.2026.xlsx
+2391,Adjustments to ERE - FSO/SPS Only,1200,Benefits,,,snp_crosswalk_6.23.2026.xlsx
+2395,HRA Expense - Financial Services Only,1200,Benefits,,,snp_crosswalk_6.23.2026.xlsx
+2710,Pension Expense,1200,Benefits,,,snp_crosswalk_6.23.2026.xlsx
+2711,OPEB Expense,1200,Benefits,,,snp_crosswalk_6.23.2026.xlsx
+3000,Other Direct Costs,1400,Services - Including Travel,,,snp_crosswalk_6.23.2026.xlsx
+3100,OPERATIONS-Budget,1400,Services - Including Travel,,,snp_crosswalk_6.23.2026.xlsx
+3110,Collection Agencies,1400,Services - Including Travel,Expense,Outside & Professional Services,snp_crosswalk_6.23.2026.xlsx
+3120,Data Processing (External),1400,Services - Including Travel,Expense,Outside & Professional Services,snp_crosswalk_6.23.2026.xlsx
+3125,Cloud Services,1400,Services - Including Travel,Expense,Outside & Professional Services,snp_crosswalk_6.23.2026.xlsx
+3130,Entertainers & Performers,1400,Services - Including Travel,Expense,Outside & Professional Services,snp_crosswalk_6.23.2026.xlsx
+3140,Financial,1400,Services - Including Travel,Expense,Outside & Professional Services,snp_crosswalk_6.23.2026.xlsx
+3150,Lecturers' Fees & Stipends,1400,Services - Including Travel,Expense,Outside & Professional Services,snp_crosswalk_6.23.2026.xlsx
+3151,Lecturer's Expenses (Pd to Third Party),1400,Services - Including Travel,Expense,Outside & Professional Services,snp_crosswalk_6.23.2026.xlsx
+3152,Lecturer's Reimbursable Exp,1400,Services - Including Travel,Expense,Outside & Professional Services,snp_crosswalk_6.23.2026.xlsx
+3160,Legal,1400,Services - Including Travel,Expense,Outside & Professional Services,snp_crosswalk_6.23.2026.xlsx
+3170,Medical & Hospital Services,1400,Services - Including Travel,Expense,Outside & Professional Services,snp_crosswalk_6.23.2026.xlsx
+3180,Security,1400,Services - Including Travel,Expense,Outside & Professional Services,snp_crosswalk_6.23.2026.xlsx
+3190,Sports Officials,1400,Services - Including Travel,Expense,Outside & Professional Services,snp_crosswalk_6.23.2026.xlsx
+3210,Subject Pay,1400,Services - Including Travel,Expense,Outside & Professional Services,snp_crosswalk_6.23.2026.xlsx
+3220,Supervising Teachers,1400,Services - Including Travel,Expense,Outside & Professional Services,snp_crosswalk_6.23.2026.xlsx
+3230,Technical Consultants,1400,Services - Including Travel,Expense,Outside & Professional Services,snp_crosswalk_6.23.2026.xlsx
+3231,Tech Consult Exp (Pd to Third Party),1400,Services - Including Travel,Expense,Outside & Professional Services,snp_crosswalk_6.23.2026.xlsx
+3232,Technical Consultant Reimbursable Expens,1400,Services - Including Travel,Expense,Outside & Professional Services,snp_crosswalk_6.23.2026.xlsx
+3240,Temporary Labor,1400,Services - Including Travel,Expense,Outside & Professional Services,snp_crosswalk_6.23.2026.xlsx
+3251,Participant Support-Stipend,1400,Services - Including Travel,Expense,Outside & Professional Services,snp_crosswalk_6.23.2026.xlsx
+3252,Participant Support-Supplies,1400,Services - Including Travel,Expense,Outside & Professional Services,snp_crosswalk_6.23.2026.xlsx
+3253,Participant Support-Travel,1400,Services - Including Travel,Expense,Outside & Professional Services,snp_crosswalk_6.23.2026.xlsx
+3254,Participant Support-Other,1400,Services - Including Travel,Expense,Outside & Professional Services,snp_crosswalk_6.23.2026.xlsx
+3310,Consultant Exp - Pd to Third Party,1400,Services - Including Travel,Expense,Outside & Professional Services,snp_crosswalk_6.23.2026.xlsx
+3320,Patient Care Codes (SP Only),1400,Services - Including Travel,Expense,Outside & Professional Services,snp_crosswalk_6.23.2026.xlsx
+3330,Patient Travel Reimbursement-SP ONLY,1400,Services - Including Travel,Expense,Outside & Professional Services,snp_crosswalk_6.23.2026.xlsx
+3340,Subcontracts-Non-OH-SP,1400,Services - Including Travel,Expense,Outside & Professional Services,snp_crosswalk_6.23.2026.xlsx
+3345,Subcontracts-Non_OH ICA only,1400,Services - Including Travel,,,snp_crosswalk_6.23.2026.xlsx
+3350,Subcontracts-OH-SP ONLY,1400,Services - Including Travel,Expense,Outside & Professional Services,snp_crosswalk_6.23.2026.xlsx
+3480,Search Firm Services,1400,Services - Including Travel,Expense,Outside & Professional Services,snp_crosswalk_6.23.2026.xlsx
+3481,Search Firm Travel,1400,Services - Including Travel,Expense,Outside & Professional Services,snp_crosswalk_6.23.2026.xlsx
+3490,Other Professional Services,1400,Services - Including Travel,Expense,Outside & Professional Services,snp_crosswalk_6.23.2026.xlsx
+3491,Other Pro Servi Reim (Pd to Third Party),1400,Services - Including Travel,Expense,Outside & Professional Services,snp_crosswalk_6.23.2026.xlsx
+3492,Other Pro Service Reimbursable Expenses,1400,Services - Including Travel,Expense,Outside & Professional Services,snp_crosswalk_6.23.2026.xlsx
+3510,R/M Services-Buildings,1400,Services - Including Travel,Expense,Repair & Maintenance (R/M) Services,snp_crosswalk_6.23.2026.xlsx
+3511,R/M Services-Chargebacks,1400,Services - Including Travel,,,snp_crosswalk_6.23.2026.xlsx
+3530,R/M Services-Data Processing,1400,Services - Including Travel,Expense,Repair & Maintenance (R/M) Services,snp_crosswalk_6.23.2026.xlsx
+3550,R/M Services-Grounds,1400,Services - Including Travel,Expense,Repair & Maintenance (R/M) Services,snp_crosswalk_6.23.2026.xlsx
+3570,R/M Services-Scientific/Med Equipment,1400,Services - Including Travel,Expense,Repair & Maintenance (R/M) Services,snp_crosswalk_6.23.2026.xlsx
+3590,R/M Services-Office Furniture & Equipmen,1400,Services - Including Travel,Expense,Repair & Maintenance (R/M) Services,snp_crosswalk_6.23.2026.xlsx
+3620,R/M Services-Vehicle,1400,Services - Including Travel,Expense,Repair & Maintenance (R/M) Services,snp_crosswalk_6.23.2026.xlsx
+3780,R/M Services-Other,1400,Services - Including Travel,Expense,Repair & Maintenance (R/M) Services,snp_crosswalk_6.23.2026.xlsx
+3810,Networking,1400,Services - Including Travel,Expense,Communications,snp_crosswalk_6.23.2026.xlsx
+3820,Postage & Mailing,1400,Services - Including Travel,Expense,Communications,snp_crosswalk_6.23.2026.xlsx
+3830,Communications Installation Charges,1400,Services - Including Travel,Expense,Communications,snp_crosswalk_6.23.2026.xlsx
+3840,Communications Equipment Charges,1300,Supplies and Materials,Expense,Communications,snp_crosswalk_6.23.2026.xlsx
+3850,Communication User FTE Charges-UITS Only,1400,Services - Including Travel,,,snp_crosswalk_6.23.2026.xlsx
+3860,Toll Usage Charges,1400,Services - Including Travel,Expense,Communications,snp_crosswalk_6.23.2026.xlsx
+3870,Express Shipping,1400,Services - Including Travel,Expense,Communications,snp_crosswalk_6.23.2026.xlsx
+3880,Shipping & Handling,1400,Services - Including Travel,Expense,Communications,snp_crosswalk_6.23.2026.xlsx
+3950,Mobile Communication Service Plans,1400,Services - Including Travel,Expense,Communications,snp_crosswalk_6.23.2026.xlsx
+3990,Communications - Other,1400,Services - Including Travel,Expense,Communications,snp_crosswalk_6.23.2026.xlsx
+4110,Advertising - Publications,1400,Services - Including Travel,Expense,Other Miscellaneous Services,snp_crosswalk_6.23.2026.xlsx
+4120,Advertising - Other,1400,Services - Including Travel,Expense,Other Miscellaneous Services,snp_crosswalk_6.23.2026.xlsx
+4130,Animal Charges - Internal,1300,Supplies and Materials,Expense,Other Miscellaneous Services,snp_crosswalk_6.23.2026.xlsx
+4140,Data Processing - Internal,1400,Services - Including Travel,Expense,Other Miscellaneous Services,snp_crosswalk_6.23.2026.xlsx
+4150,Educational Training,1400,Services - Including Travel,Expense,Other Miscellaneous Services,snp_crosswalk_6.23.2026.xlsx
+4160,Insurance - State Self-Insurance,1400,Services - Including Travel,Expense,Other Miscellaneous Services,snp_crosswalk_6.23.2026.xlsx
+4170,Insurance - Other,1400,Services - Including Travel,Expense,Other Miscellaneous Services,snp_crosswalk_6.23.2026.xlsx
+4180,Parking Services,1400,Services - Including Travel,Expense,Other Miscellaneous Services,snp_crosswalk_6.23.2026.xlsx
+4190,Security - Internal,1400,Services - Including Travel,Expense,Other Miscellaneous Services,snp_crosswalk_6.23.2026.xlsx
+4210,Miscellaneous Research Services,1400,Services - Including Travel,Expense,Other Miscellaneous Services,snp_crosswalk_6.23.2026.xlsx
+4215,Banner Research Services,1400,Services - Including Travel,Expense,Other Miscellaneous Services,snp_crosswalk_6.23.2026.xlsx
+4218,Service Center Cost,1400,Services - Including Travel,Expense,Other Miscellaneous Services,snp_crosswalk_6.23.2026.xlsx
+4220,Background Checks - Internal,1400,Services - Including Travel,Expense,Other Miscellaneous Services,snp_crosswalk_6.23.2026.xlsx
+4230,Biosphere2 Usage Fee,1400,Services - Including Travel,Expense,Other Miscellaneous Services,snp_crosswalk_6.23.2026.xlsx
+4280,Cancer Ctr Internal Services (SPS Only),1400,Services - Including Travel,Expense,Other Miscellaneous Services,snp_crosswalk_6.23.2026.xlsx
+4290,Misc. Services - Other Internal,1400,Services - Including Travel,Expense,Other Miscellaneous Services,snp_crosswalk_6.23.2026.xlsx
+4510,Utilities - Electrical,1500,Utilities,Expense,Utilities,snp_crosswalk_6.23.2026.xlsx
+4511,Purchased Utility - Electric - FM Only,1500,Utilities,,,snp_crosswalk_6.23.2026.xlsx
+4512,General Power Electricity - FM Only,1500,Utilities,,,snp_crosswalk_6.23.2026.xlsx
+4513,Off-Campus Properties - Electric - FM O,1500,Utilities,,,snp_crosswalk_6.23.2026.xlsx
+4515,Utilities - Solar Electricity,1500,Utilities,Expense,Utilities,snp_crosswalk_6.23.2026.xlsx
+4517,Utilities - Electric - Principal/Depreci,1500,Utilities,Expense,Utilities,snp_crosswalk_6.23.2026.xlsx
+4520,Utilities - Gas,1500,Utilities,Expense,Utilities,snp_crosswalk_6.23.2026.xlsx
+4521,Purchased Utility - Gas - FM Only,1500,Utilities,,,snp_crosswalk_6.23.2026.xlsx
+4523,Off-Campus Properties - Gas - FM Only,1500,Utilities,,,snp_crosswalk_6.23.2026.xlsx
+4526,Turbine Purchased Utility - Gas - FM Onl,1500,Utilities,,,snp_crosswalk_6.23.2026.xlsx
+4530,Utilities - Steam,1500,Utilities,Expense,Utilities,snp_crosswalk_6.23.2026.xlsx
+4534,Boiler Produced - Steam - FM Only,1500,Utilities,,,snp_crosswalk_6.23.2026.xlsx
+4540,Utilities - Refrigeration,1500,Utilities,Expense,Utilities,snp_crosswalk_6.23.2026.xlsx
+4550,Utilities - Water/Sewer,1500,Utilities,Expense,Utilities,snp_crosswalk_6.23.2026.xlsx
+4551,Purchased Utility - Water/Sewer - FM Onl,1500,Utilities,,,snp_crosswalk_6.23.2026.xlsx
+4552,General Use Water/Sewer - FM Only,1500,Utilities,,,snp_crosswalk_6.23.2026.xlsx
+4553,Off-Campus Properties - Water/Sewer - FM,1500,Utilities,,,snp_crosswalk_6.23.2026.xlsx
+4555,Reclaimed Water - FM Only,1500,Utilities,,,snp_crosswalk_6.23.2026.xlsx
+4590,Utilities - Other,1500,Utilities,Expense,Utilities,snp_crosswalk_6.23.2026.xlsx
+4610,Rentals - Data Processing Equipment,1300,Supplies and Materials,Expense,"Licenses, Rentals & Royalties",snp_crosswalk_6.23.2026.xlsx
+4620,Software Licenses/Royalties,1300,Supplies and Materials,Expense,"Licenses, Rentals & Royalties",snp_crosswalk_6.23.2026.xlsx
+4630,Rentals - Facilities/Buildings,1300,Supplies and Materials,Expense,"Licenses, Rentals & Royalties",snp_crosswalk_6.23.2026.xlsx
+4640,Rentals - Office Furniture & Equipment,1300,Supplies and Materials,Expense,"Licenses, Rentals & Royalties",snp_crosswalk_6.23.2026.xlsx
+4650,Rentals - Reproduction Equipment,1300,Supplies and Materials,Expense,"Licenses, Rentals & Royalties",snp_crosswalk_6.23.2026.xlsx
+4660,Royalties/Copyrights,1300,Supplies and Materials,Expense,"Licenses, Rentals & Royalties",snp_crosswalk_6.23.2026.xlsx
+4670,Rentals - Shop/Construction/Maintenance,1300,Supplies and Materials,Expense,"Licenses, Rentals & Royalties",snp_crosswalk_6.23.2026.xlsx
+4680,Rentals - Vehicles,1300,Supplies and Materials,Expense,"Licenses, Rentals & Royalties",snp_crosswalk_6.23.2026.xlsx
+4690,Rentals - Other,1300,Supplies and Materials,Expense,"Licenses, Rentals & Royalties",snp_crosswalk_6.23.2026.xlsx
+4790,Licenses / Rentals / Royalties - Other,1300,Supplies and Materials,Expense,"Licenses, Rentals & Royalties",snp_crosswalk_6.23.2026.xlsx
+4810,Audiovisual/Media & Graphics Services,1400,Services - Including Travel,Expense,"Printing, Photography & Media",snp_crosswalk_6.23.2026.xlsx
+4820,Photography Services,1400,Services - Including Travel,Expense,"Printing, Photography & Media",snp_crosswalk_6.23.2026.xlsx
+4830,Photocopy - Departmental Service Center,1400,Services - Including Travel,Expense,"Printing, Photography & Media",snp_crosswalk_6.23.2026.xlsx
+4840,Printing & Lithography,1400,Services - Including Travel,Expense,"Printing, Photography & Media",snp_crosswalk_6.23.2026.xlsx
+4850,Departmental Copy Cards,1300,Supplies and Materials,Expense,"Printing, Photography & Media",snp_crosswalk_6.23.2026.xlsx
+4860,Manuscript/Journal Printing/Publication,1400,Services - Including Travel,Expense,"Printing, Photography & Media",snp_crosswalk_6.23.2026.xlsx
+4990,Printing & Photography - Other,1300,Supplies and Materials,Expense,"Printing, Photography & Media",snp_crosswalk_6.23.2026.xlsx
+5110,Agriculture Supplies - Feed & Seed,1300,Supplies and Materials,Expense,Operating Supplies,snp_crosswalk_6.23.2026.xlsx
+5120,Supplies - Animals & Poultry,1300,Supplies and Materials,Expense,Operating Supplies,snp_crosswalk_6.23.2026.xlsx
+5130,Agriculture Supplies - Other,1300,Supplies and Materials,Expense,Operating Supplies,snp_crosswalk_6.23.2026.xlsx
+5140,Training Materials,1300,Supplies and Materials,Expense,Operating Supplies,snp_crosswalk_6.23.2026.xlsx
+5150,Data Processing Supplies,1300,Supplies and Materials,Expense,Operating Supplies,snp_crosswalk_6.23.2026.xlsx
+5160,Drugs & Medicines,1300,Supplies and Materials,Expense,Operating Supplies,snp_crosswalk_6.23.2026.xlsx
+5165,Controlled Substances,1300,Supplies and Materials,Expense,Operating Supplies,snp_crosswalk_6.23.2026.xlsx
+5175,Business Meals,1300,Supplies and Materials,Expense,Operating Supplies,snp_crosswalk_6.23.2026.xlsx
+5180,Educational Supplies,1300,Supplies and Materials,Expense,Operating Supplies,snp_crosswalk_6.23.2026.xlsx
+5190,Field Supplies,1300,Supplies and Materials,Expense,Operating Supplies,snp_crosswalk_6.23.2026.xlsx
+5210,Fuel & Lubricants,1300,Supplies and Materials,Expense,Operating Supplies,snp_crosswalk_6.23.2026.xlsx
+5211,Alternative Fuel,1300,Supplies and Materials,Expense,Operating Supplies,snp_crosswalk_6.23.2026.xlsx
+5220,Housekeeping Supplies,1300,Supplies and Materials,Expense,Operating Supplies,snp_crosswalk_6.23.2026.xlsx
+5230,Office Supplies,1300,Supplies and Materials,Expense,Operating Supplies,snp_crosswalk_6.23.2026.xlsx
+5240,Radioactive Materials,1300,Supplies and Materials,Expense,Operating Supplies,snp_crosswalk_6.23.2026.xlsx
+5245,Compressed Gas,1300,Supplies and Materials,Expense,Operating Supplies,snp_crosswalk_6.23.2026.xlsx
+5250,R/M Supplies - Building,1300,Supplies and Materials,Expense,Operating Supplies,snp_crosswalk_6.23.2026.xlsx
+5260,R/M Supplies - Shop,1300,Supplies and Materials,Expense,Operating Supplies,snp_crosswalk_6.23.2026.xlsx
+5270,R/M Supplies - Other,1300,Supplies and Materials,Expense,Operating Supplies,snp_crosswalk_6.23.2026.xlsx
+5280,Regulated Chemicals,1300,Supplies and Materials,Expense,Operating Supplies,snp_crosswalk_6.23.2026.xlsx
+5290,Research Supplies/Medical - Laboratory,1300,Supplies and Materials,Expense,Operating Supplies,snp_crosswalk_6.23.2026.xlsx
+5310,Clothing,1300,Supplies and Materials,Expense,Operating Supplies,snp_crosswalk_6.23.2026.xlsx
+5315,Safety Gear,1300,Supplies and Materials,Expense,Operating Supplies,snp_crosswalk_6.23.2026.xlsx
+5320,Vehicles Supplies,1300,Supplies and Materials,Expense,Operating Supplies,snp_crosswalk_6.23.2026.xlsx
+5330,Genomic Array Supplies-OH,1300,Supplies and Materials,Expense,Operating Supplies,snp_crosswalk_6.23.2026.xlsx
+5340,Genomic Array Supplies-Non OH,1300,Supplies and Materials,Expense,Operating Supplies,snp_crosswalk_6.23.2026.xlsx
+5350,Awards,1300,Supplies and Materials,Expense,Operating Supplies,snp_crosswalk_6.23.2026.xlsx
+5490,Operating Supplies - Other,1300,Supplies and Materials,Expense,Operating Supplies,snp_crosswalk_6.23.2026.xlsx
+5495,Fraud - Concur,1300,Supplies and Materials,Expense,Operating Supplies,snp_crosswalk_6.23.2026.xlsx
+5510,Bad Debt Expense,1400,Services - Including Travel,Expense,Miscellaneous,snp_crosswalk_6.23.2026.xlsx
+5513,Delete-Previous Year Adjustments,0070,Net Capital Addition (Deductions),Expense,Miscellaneous,snp_crosswalk_6.23.2026.xlsx
+5515,Gains/Losses on Disposal of Capital Asse,2200,Non Operating Expenses-Other,,,snp_crosswalk_6.23.2026.xlsx
+5516,Disposal of Plant Facilities,0070,Net Capital Addition (Deductions),,,snp_crosswalk_6.23.2026.xlsx
+5517,Gain/Loss on Impaired Asset,1300,Supplies and Materials,,,snp_crosswalk_6.23.2026.xlsx
+5520,Conference Registration Fees,1300,Supplies and Materials,Expense,Miscellaneous,snp_crosswalk_6.23.2026.xlsx
+5530,UBIT TAX PD-FSO ONLY,1300,Supplies and Materials,,,snp_crosswalk_6.23.2026.xlsx
+5535,Purchasing Transaction Fees,1400,Services - Including Travel,Expense,Miscellaneous,snp_crosswalk_6.23.2026.xlsx
+5540,Dues,1400,Services - Including Travel,Expense,Miscellaneous,snp_crosswalk_6.23.2026.xlsx
+5560,Freight In/Out - (Noncapital related),1300,Supplies and Materials,Expense,Miscellaneous,snp_crosswalk_6.23.2026.xlsx
+5570,Interview and RecruitExpense-In State,1400,Services - Including Travel,Expense,Miscellaneous,snp_crosswalk_6.23.2026.xlsx
+5571,Interview and RecruitExpense-Out State,1400,Services - Including Travel,Expense,Miscellaneous,snp_crosswalk_6.23.2026.xlsx
+5580,Moving Expense - In State,1400,Services - Including Travel,Expense,Miscellaneous,snp_crosswalk_6.23.2026.xlsx
+5581,Moving Expense - Out of State,1400,Services - Including Travel,Expense,Miscellaneous,snp_crosswalk_6.23.2026.xlsx
+5590,Operational Advance,1300,Supplies and Materials,Expense,Miscellaneous,snp_crosswalk_6.23.2026.xlsx
+5610,Subscriptions,1300,Supplies and Materials,Expense,Miscellaneous,snp_crosswalk_6.23.2026.xlsx
+5620,STUDENT RECRUITMENT,1300,Supplies and Materials,Expense,Miscellaneous,snp_crosswalk_6.23.2026.xlsx
+5721,NonCap Inventoried Equip Not-UA Owned,1300,Supplies and Materials,Expense,Miscellaneous,snp_crosswalk_6.23.2026.xlsx
+5722,Non-Cap Sponsor Funded Equip - UA Owned,1300,Supplies and Materials,Expense,Miscellaneous,snp_crosswalk_6.23.2026.xlsx
+5725,Non-Capital Inventoried Vehicle-UA Owned,1300,Supplies and Materials,Expense,Miscellaneous,snp_crosswalk_6.23.2026.xlsx
+5730,Noninventoried Noncapitalized Equipment,1300,Supplies and Materials,Expense,Miscellaneous,snp_crosswalk_6.23.2026.xlsx
+5760,Noncapitalized Equipment - EDP,1300,Supplies and Materials,Expense,Miscellaneous,snp_crosswalk_6.23.2026.xlsx
+5770,Noncapitalized Equipment - Other,1300,Supplies and Materials,Expense,Miscellaneous,snp_crosswalk_6.23.2026.xlsx
+5775,Noncapitalized Furnishings,1300,Supplies and Materials,Expense,Miscellaneous,snp_crosswalk_6.23.2026.xlsx
+5780,Miscellaneous - Other Operating,1300,Supplies and Materials,Expense,Miscellaneous,snp_crosswalk_6.23.2026.xlsx
+5781,Miscellaneous - Other Non Operating,2200,Non Operating Expenses-Other,Expense,Miscellaneous,snp_crosswalk_6.23.2026.xlsx
+5785,Credit Memos - FSO Only,1300,Supplies and Materials,,,snp_crosswalk_6.23.2026.xlsx
+5790,INTEREST EXP-INTERNL,1300,Supplies and Materials,Expense,Miscellaneous,snp_crosswalk_6.23.2026.xlsx
+5791,Depreciation Expense-Capital Assets,1700,Depreciation,,,snp_crosswalk_6.23.2026.xlsx
+5792,Cost of Sales Budget,1300,Supplies and Materials,Expense,Cost of Sales,snp_crosswalk_6.23.2026.xlsx
+5800,Resale Supplies-Tax Paid @ Purchase,1300,Supplies and Materials,Expense,Cost of Sales,snp_crosswalk_6.23.2026.xlsx
+5810,Resale Supplies-Tax Collected @ Sale,1300,Supplies and Materials,Expense,Cost of Sales,snp_crosswalk_6.23.2026.xlsx
+5820,Resale Supplies-Tax Paid @ Purchase,1300,Supplies and Materials,,,snp_crosswalk_6.23.2026.xlsx
+5830,Resale Supplies-Tax Collected @ Sale,1300,Supplies and Materials,,,snp_crosswalk_6.23.2026.xlsx
+5840,Pass-Through Chgs-Tax Pd @ Purch - FSO O,1300,Supplies and Materials,,,snp_crosswalk_6.23.2026.xlsx
+5850,Pass-Through Chgs-Tax Col @ Sale- FSO On,1300,Supplies and Materials,,,snp_crosswalk_6.23.2026.xlsx
+5890,Books - Department,1300,Supplies and Materials,Expense,Cost of Sales,snp_crosswalk_6.23.2026.xlsx
+5899,Net Expenses - FSO Only,1300,Supplies and Materials,,,snp_crosswalk_6.23.2026.xlsx
+5900,Debt Retirement - Principal Payment,0070,Net Capital Addition (Deductions),,,snp_crosswalk_6.23.2026.xlsx
+5901,Debt Retirement - Lease Principal,0070,Net Capital Addition (Deductions),,,snp_crosswalk_6.23.2026.xlsx
+5905,Principal Payment from Refinancing of De,0070,Net Capital Addition (Deductions),,,snp_crosswalk_6.23.2026.xlsx
+5910,Debt Retirement - Interest Paid,2100,Interest Expense on Debt,,,snp_crosswalk_6.23.2026.xlsx
+5911,Debt Retirement - Lease Interest,2100,Interest Expense on Debt,,,snp_crosswalk_6.23.2026.xlsx
+5915,Debt Retirement - Misc. Interest Paid,2100,Interest Expense on Debt,,,snp_crosswalk_6.23.2026.xlsx
+5920,Debt Retirement - Amortization,2100,Interest Expense on Debt,,,snp_crosswalk_6.23.2026.xlsx
+5925,Realized Investment Loss,0050,Investment Income,,,snp_crosswalk_6.23.2026.xlsx
+5930,Unrealized Investment Loss,0050,Investment Income,,,snp_crosswalk_6.23.2026.xlsx
+5935,Expiration of Term Endowment,2200,Non Operating Expenses-Other,,,snp_crosswalk_6.23.2026.xlsx
+6000,TRAVEL- Budget,1400,Services - Including Travel,Expense,Travel,snp_crosswalk_6.23.2026.xlsx
+6100,TRAVEL- In State Budget,1400,Services - Including Travel,Expense,Travel,snp_crosswalk_6.23.2026.xlsx
+6140,TRAVEL-IN STATE,1400,Services - Including Travel,Expense,Travel,snp_crosswalk_6.23.2026.xlsx
+6141,TRAVEL-IN STATE AIRLINES,1400,Services - Including Travel,Expense,Travel,snp_crosswalk_6.23.2026.xlsx
+6142,TRAVEL-IN STATE HOTEL,1400,Services - Including Travel,Expense,Travel,snp_crosswalk_6.23.2026.xlsx
+6200,TRAVEL- Out of State Budget,1400,Services - Including Travel,Expense,Travel,snp_crosswalk_6.23.2026.xlsx
+6240,TRAVEL-OUT STATE,1400,Services - Including Travel,Expense,Travel,snp_crosswalk_6.23.2026.xlsx
+6241,TRAVEL-OUT OF STATE AIRLINES,1400,Services - Including Travel,Expense,Travel,snp_crosswalk_6.23.2026.xlsx
+6242,TRAVEL-OUT STATE HOTEL,1400,Services - Including Travel,Expense,Travel,snp_crosswalk_6.23.2026.xlsx
+6340,FOREIGN TRAVEL,1400,Services - Including Travel,Expense,Travel,snp_crosswalk_6.23.2026.xlsx
+6341,TRAVEL-FOREIGN AIRLINES,1400,Services - Including Travel,Expense,Travel,snp_crosswalk_6.23.2026.xlsx
+6342,TRAVEL-FOREIGN HOTEL,1400,Services - Including Travel,Expense,Travel,snp_crosswalk_6.23.2026.xlsx
+6451,Cancellation - Teaching/Military Prior,1600,Scholarships and Fellowships,,,snp_crosswalk_6.23.2026.xlsx
+6452,Cancellation - Teaching/Prof Practice Af,1600,Scholarships and Fellowships,,,snp_crosswalk_6.23.2026.xlsx
+6453,Cancel-Teach/Sport,1600,Scholarships and Fellowships,,,snp_crosswalk_6.23.2026.xlsx
+6454,Cancellation - Death,1600,Scholarships and Fellowships,,,snp_crosswalk_6.23.2026.xlsx
+6455,Cancellation - Disability,1600,Scholarships and Fellowships,,,snp_crosswalk_6.23.2026.xlsx
+6456,Cancellation - Bankruptcy,1600,Scholarships and Fellowships,,,snp_crosswalk_6.23.2026.xlsx
+6457,Cancellation - Law Enforcement,1600,Scholarships and Fellowships,,,snp_crosswalk_6.23.2026.xlsx
+6458,Cancellation - Volunteer Service,1600,Scholarships and Fellowships,,,snp_crosswalk_6.23.2026.xlsx
+6459,Cancellation - Nursing/Medical Tech,1600,Scholarships and Fellowships,,,snp_crosswalk_6.23.2026.xlsx
+6460,Cancellation - FAME Intervention,1600,Scholarships and Fellowships,,,snp_crosswalk_6.23.2026.xlsx
+6461,Cancellation - Military After,1600,Scholarships and Fellowships,,,snp_crosswalk_6.23.2026.xlsx
+6462,Assigned/Approved W/O,1600,Scholarships and Fellowships,,,snp_crosswalk_6.23.2026.xlsx
+6463,Cancellation - Other,1600,Scholarships and Fellowships,,,snp_crosswalk_6.23.2026.xlsx
+6464,Cancellation- Public Defender,1600,Scholarships and Fellowships,,,snp_crosswalk_6.23.2026.xlsx
+6465,Cancellation - Firefighter,1600,Scholarships and Fellowships,,,snp_crosswalk_6.23.2026.xlsx
+6466,Cancellation - Speech Language Pathology,1600,Scholarships and Fellowships,,,snp_crosswalk_6.23.2026.xlsx
+6800,Student Support - Budget,1600,Scholarships and Fellowships,,,snp_crosswalk_6.23.2026.xlsx
+6810,Academic Scholarships,1600,Scholarships and Fellowships,,,snp_crosswalk_6.23.2026.xlsx
+6820,Athletic Scholarships,1600,Scholarships and Fellowships,,,snp_crosswalk_6.23.2026.xlsx
+6830,Fellowships,1600,Scholarships and Fellowships,,,snp_crosswalk_6.23.2026.xlsx
+6840,Grants-in-Aid,1600,Scholarships and Fellowships,,,snp_crosswalk_6.23.2026.xlsx
+6850,Scholarships - Tuition & Fees,1600,Scholarships and Fellowships,,,snp_crosswalk_6.23.2026.xlsx
+6860,Scholarships - Other,1600,Scholarships and Fellowships,,,snp_crosswalk_6.23.2026.xlsx
+6870,Student Support - Health Insurance - SP,1600,Scholarships and Fellowships,,,snp_crosswalk_6.23.2026.xlsx
+6871,Student Support - Child Care - SP,1600,Scholarships and Fellowships,,,snp_crosswalk_6.23.2026.xlsx
+6880,Student Support - Other,1600,Scholarships and Fellowships,,,snp_crosswalk_6.23.2026.xlsx
+6890,Scholarship Allowance and Discount,1600,Scholarships and Fellowships,,,snp_crosswalk_6.23.2026.xlsx
+6891,Scholarship Allowance and Discount - Aux,1600,Scholarships and Fellowships,,,snp_crosswalk_6.23.2026.xlsx
+7000,CAPITAL- Budget,0070,Net Capital Addition (Deductions),,,snp_crosswalk_6.23.2026.xlsx
+7100,HARD COST Budget,0070,Net Capital Addition (Deductions),,,snp_crosswalk_6.23.2026.xlsx
+7110,Land,0070,Net Capital Addition (Deductions),Expense,"Land, Buildings & Improvements",snp_crosswalk_6.23.2026.xlsx
+7120,Buildings,0070,Net Capital Addition (Deductions),Expense,"Land, Buildings & Improvements",snp_crosswalk_6.23.2026.xlsx
+7130,Leasehold Improvements,0070,Net Capital Addition (Deductions),Expense,"Land, Buildings & Improvements",snp_crosswalk_6.23.2026.xlsx
+7140,Infrastructure,0070,Net Capital Addition (Deductions),Expense,"Land, Buildings & Improvements",snp_crosswalk_6.23.2026.xlsx
+7150,Sports Facilities (excluding buildings),0070,Net Capital Addition (Deductions),Expense,"Land, Buildings & Improvements",snp_crosswalk_6.23.2026.xlsx
+7155,Capital Intangibles,0070,Net Capital Addition (Deductions),,,snp_crosswalk_6.23.2026.xlsx
+7160,Electronics,0070,Net Capital Addition (Deductions),Expense,"Land, Buildings & Improvements",snp_crosswalk_6.23.2026.xlsx
+7161,Internal Wiring,0070,Net Capital Addition (Deductions),Expense,"Land, Buildings & Improvements",snp_crosswalk_6.23.2026.xlsx
+7162,External Wiring,0070,Net Capital Addition (Deductions),Expense,"Land, Buildings & Improvements",snp_crosswalk_6.23.2026.xlsx
+7163,Telephone Switch,0070,Net Capital Addition (Deductions),Expense,"Land, Buildings & Improvements",snp_crosswalk_6.23.2026.xlsx
+7170,Grouped Equipment and Furnishings,0070,Net Capital Addition (Deductions),Expense,"Land, Buildings & Improvements",snp_crosswalk_6.23.2026.xlsx
+7200,SOFT COST Budget,0070,Net Capital Addition (Deductions),,,snp_crosswalk_6.23.2026.xlsx
+7210,Architecture/Engineering Fees,0070,Net Capital Addition (Deductions),,,snp_crosswalk_6.23.2026.xlsx
+7220,Consultant Fees,0070,Net Capital Addition (Deductions),,,snp_crosswalk_6.23.2026.xlsx
+7240,"PDC-Design, Construction & Engineering",0070,Net Capital Addition (Deductions),,,snp_crosswalk_6.23.2026.xlsx
+7250,## Construction,0070,Net Capital Addition (Deductions),,,snp_crosswalk_6.23.2026.xlsx
+7255,Capital Project Audit,0070,Net Capital Addition (Deductions),,,snp_crosswalk_6.23.2026.xlsx
+7260,## Renovation & Remodeling,0070,Net Capital Addition (Deductions),,,snp_crosswalk_6.23.2026.xlsx
+7280,FM Construction Svcs,0070,Net Capital Addition (Deductions),,,snp_crosswalk_6.23.2026.xlsx
+7281,FM Support Services,0070,Net Capital Addition (Deductions),,,snp_crosswalk_6.23.2026.xlsx
+7290,* Survey/Test/Inspect,0070,Net Capital Addition (Deductions),,,snp_crosswalk_6.23.2026.xlsx
+7320,PDC - Construction Management Services,0070,Net Capital Addition (Deductions),,,snp_crosswalk_6.23.2026.xlsx
+7330,CIP Reclass -FSO Only,0070,Net Capital Addition (Deductions),,,snp_crosswalk_6.23.2026.xlsx
+7340,* Outside Moving,0070,Net Capital Addition (Deductions),,,snp_crosswalk_6.23.2026.xlsx
+7370,## Site Clearance,0070,Net Capital Addition (Deductions),,,snp_crosswalk_6.23.2026.xlsx
+7380,## Site Development,0070,Net Capital Addition (Deductions),,,snp_crosswalk_6.23.2026.xlsx
+7390,## Site Parking & Landscaping Developmen,0070,Net Capital Addition (Deductions),,,snp_crosswalk_6.23.2026.xlsx
+7410,## Site Utilities Extensions,0070,Net Capital Addition (Deductions),,,snp_crosswalk_6.23.2026.xlsx
+7420,Construction Manager,0070,Net Capital Addition (Deductions),,,snp_crosswalk_6.23.2026.xlsx
+7430,* Advertising/Printing,0070,Net Capital Addition (Deductions),,,snp_crosswalk_6.23.2026.xlsx
+7440,Other Construction Costs,0070,Net Capital Addition (Deductions),,,snp_crosswalk_6.23.2026.xlsx
+7460,* Telecom Lines,0070,Net Capital Addition (Deductions),,,snp_crosswalk_6.23.2026.xlsx
+7461,Telecom Lines-outside/subcontract labor,0070,Net Capital Addition (Deductions),,,snp_crosswalk_6.23.2026.xlsx
+7470,## Specl Fixed Equip,0070,Net Capital Addition (Deductions),,,snp_crosswalk_6.23.2026.xlsx
+7475,Grouped CIP Equipment and Furnishings,0070,Net Capital Addition (Deductions),,,snp_crosswalk_6.23.2026.xlsx
+7480,State Risk Management Insurance Premium/,0070,Net Capital Addition (Deductions),,,snp_crosswalk_6.23.2026.xlsx
+7490,* Parking Replacement (allocated),0070,Net Capital Addition (Deductions),,,snp_crosswalk_6.23.2026.xlsx
+7510,* Debt Issuance Costs,0070,Net Capital Addition (Deductions),,,snp_crosswalk_6.23.2026.xlsx
+7520,Reimbursable,0070,Net Capital Addition (Deductions),,,snp_crosswalk_6.23.2026.xlsx
+7530,C/M Reimbursable,0070,Net Capital Addition (Deductions),,,snp_crosswalk_6.23.2026.xlsx
+7540,Asbestos Abatement,0070,Net Capital Addition (Deductions),,,snp_crosswalk_6.23.2026.xlsx
+7590,* Contingency,0070,Net Capital Addition (Deductions),,,snp_crosswalk_6.23.2026.xlsx
+7610,Agricultural Machines & Equipment,0070,Net Capital Addition (Deductions),Expense,Capital Equipment Acquisitions,snp_crosswalk_6.23.2026.xlsx
+7620,Data Processing Equipment,0070,Net Capital Addition (Deductions),Expense,Capital Equipment Acquisitions,snp_crosswalk_6.23.2026.xlsx
+7630,Educational Equipment,0070,Net Capital Addition (Deductions),Expense,Capital Equipment Acquisitions,snp_crosswalk_6.23.2026.xlsx
+7640,Fixed Equipment,0070,Net Capital Addition (Deductions),,,snp_crosswalk_6.23.2026.xlsx
+7650,Household & Related,0070,Net Capital Addition (Deductions),Expense,Capital Equipment Acquisitions,snp_crosswalk_6.23.2026.xlsx
+7660,Medical Equipment,0070,Net Capital Addition (Deductions),Expense,Capital Equipment Acquisitions,snp_crosswalk_6.23.2026.xlsx
+7670,Office Equipment & Fixtures,0070,Net Capital Addition (Deductions),Expense,Capital Equipment Acquisitions,snp_crosswalk_6.23.2026.xlsx
+7680,Reproduction Equipment,0070,Net Capital Addition (Deductions),Expense,Capital Equipment Acquisitions,snp_crosswalk_6.23.2026.xlsx
+7690,Scientific Equipment,0070,Net Capital Addition (Deductions),Expense,Capital Equipment Acquisitions,snp_crosswalk_6.23.2026.xlsx
+7710,Shop/Construction/Maintenance - Equipmen,0070,Net Capital Addition (Deductions),Expense,Capital Equipment Acquisitions,snp_crosswalk_6.23.2026.xlsx
+7720,Gasoline Powered Transportation Equipmen,0070,Net Capital Addition (Deductions),Expense,Capital Equipment Acquisitions,snp_crosswalk_6.23.2026.xlsx
+7721,Alternative Fuel Transportation Equipmen,0070,Net Capital Addition (Deductions),Expense,Capital Equipment Acquisitions,snp_crosswalk_6.23.2026.xlsx
+7730,Other Equipment,0070,Net Capital Addition (Deductions),Expense,Capital Equipment Acquisitions,snp_crosswalk_6.23.2026.xlsx
+7750,DELIVERABLE NON-O/H,0070,Net Capital Addition (Deductions),,,snp_crosswalk_6.23.2026.xlsx
+7760,Capital Equipment - Other Owned,1300,Supplies and Materials,Expense,Capital Equipment Acquisitions,snp_crosswalk_6.23.2026.xlsx
+7770,Capital Equipment Trade In,0070,Net Capital Addition (Deductions),Expense,Capital Equipment Acquisitions,snp_crosswalk_6.23.2026.xlsx
+7800,Library Acquisitions Budget,0070,Net Capital Addition (Deductions),Expense,Capital Equipment Acquisitions,snp_crosswalk_6.23.2026.xlsx
+7810,Library Acquisitions - Books,0070,Net Capital Addition (Deductions),Expense,Capital Equipment Acquisitions,snp_crosswalk_6.23.2026.xlsx
+7820,Library Acquisitions - Periodicals,0070,Net Capital Addition (Deductions),Expense,Capital Equipment Acquisitions,snp_crosswalk_6.23.2026.xlsx
+7830,Library Acquisitions - Other,0070,Net Capital Addition (Deductions),Expense,Capital Equipment Acquisitions,snp_crosswalk_6.23.2026.xlsx
+7840,* Art Objects & Displays,0070,Net Capital Addition (Deductions),Expense,Capital Equipment Acquisitions,snp_crosswalk_6.23.2026.xlsx
+7920,Mandatory Transfer Out,0090,Mandatory Transfers,Expense,Transfers,snp_crosswalk_6.23.2026.xlsx
+7930,DO NOT USE - Voluntary Transfer Out,0095,Voluntary Transfers,,,snp_crosswalk_6.23.2026.xlsx
+7932,Cost Share Transfers - Personnel,0095,Voluntary Transfers,Expense,Transfers,snp_crosswalk_6.23.2026.xlsx
+7933,Cost Share Transfers- ERE,0095,Voluntary Transfers,Expense,Transfers,snp_crosswalk_6.23.2026.xlsx
+7934,Cost Share Transfers-Other Expenses,0095,Voluntary Transfers,Expense,Transfers,snp_crosswalk_6.23.2026.xlsx
+7935,Cost Share Transfers In,0095,Voluntary Transfers,Expense,Transfers,snp_crosswalk_6.23.2026.xlsx
+7936,Cost Share Transfers-Travel,0095,Voluntary Transfers,Expense,Transfers,snp_crosswalk_6.23.2026.xlsx
+7937,Cost Share Transfers-Student,0095,Voluntary Transfers,Expense,Transfers,snp_crosswalk_6.23.2026.xlsx
+7940,Cost Share Transfers-Capital,0095,Voluntary Transfers,Expense,Transfers,snp_crosswalk_6.23.2026.xlsx
+7950,Indirect Cost Charge - FSO Only,1800,Indirect Cost / ASC / Gift Adm,,,snp_crosswalk_6.23.2026.xlsx
+7960,Gift Administrative Charge - FSO Only,1800,Indirect Cost / ASC / Gift Adm,,,snp_crosswalk_6.23.2026.xlsx
+7961,Administrative & Collection Costs,1400,Services - Including Travel,,,snp_crosswalk_6.23.2026.xlsx
+7975,Sales & Service Int Cost Allocation,1800,Indirect Cost / ASC / Gift Adm,Expense,Transfers,snp_crosswalk_6.23.2026.xlsx
+7980,Agency Contra Expense,0095,Voluntary Transfers,Expense,Transfers,snp_crosswalk_6.23.2026.xlsx
+8000,CASH IN BANK,8000,Cash in Banks,,,snp_crosswalk_6.23.2026.xlsx
+8100,*Equity in Pooled Cash,8101,Current Cash&Cash Equivalents,,,snp_crosswalk_6.23.2026.xlsx
+8101,CASH - Short Term,8101,Current Cash&Cash Equivalents,,,snp_crosswalk_6.23.2026.xlsx
+8102,CASH - Long Term,8102,Long Term Cash&Cash Equivalents,,,snp_crosswalk_6.23.2026.xlsx
+8110,Cash with State Treasurer,8101,Current Cash&Cash Equivalents,,,snp_crosswalk_6.23.2026.xlsx
+8111,Cash With State -CONTRA,8101,Current Cash&Cash Equivalents,,,snp_crosswalk_6.23.2026.xlsx
+8116,Cash With State-Collections,8101,Current Cash&Cash Equivalents,,,snp_crosswalk_6.23.2026.xlsx
+8117,Cash with State - Land Grant Rev and Inv,8101,Current Cash&Cash Equivalents,,,snp_crosswalk_6.23.2026.xlsx
+8130,Funds with Trustee-CE,8101,Current Cash&Cash Equivalents,,,snp_crosswalk_6.23.2026.xlsx
+8131,Funds with Trustee-ST,8101,Current Cash&Cash Equivalents,,,snp_crosswalk_6.23.2026.xlsx
+8132,Funds Held by Trustee - LT,8132,Restricted Cash with Bond Trustee,,,snp_crosswalk_6.23.2026.xlsx
+8133,Reserve w/Trustee,8132,Restricted Cash with Bond Trustee,,,snp_crosswalk_6.23.2026.xlsx
+8134,Funds with Trustee-CE (Endowments),8297,Endowment Investments,,,snp_crosswalk_6.23.2026.xlsx
+8135,Funds with Trustee-ST (Endowments),8297,Endowment Investments,,,snp_crosswalk_6.23.2026.xlsx
+8136,Funds with Trustee-ST (Plant),8205,Current Investments,,,snp_crosswalk_6.23.2026.xlsx
+8137,Funds Held by Trustee - LT (Endowments),8297,Endowment Investments,,,snp_crosswalk_6.23.2026.xlsx
+8138,Investments Held by Trustee - LT,8296,Restricted Investments with Trustee,,,snp_crosswalk_6.23.2026.xlsx
+8140,Petty Cash,8101,Current Cash&Cash Equivalents,,,snp_crosswalk_6.23.2026.xlsx
+8141,Change Fund,8101,Current Cash&Cash Equivalents,,,snp_crosswalk_6.23.2026.xlsx
+8170,Investment Principal Cash Awaiting Inves,8297,Endowment Investments,,,snp_crosswalk_6.23.2026.xlsx
+8180,Other Cash,8101,Current Cash&Cash Equivalents,,,snp_crosswalk_6.23.2026.xlsx
+8206,Commercial Paper - ST (Non-Endowment),8205,Current Investments,,,snp_crosswalk_6.23.2026.xlsx
+8208,Municipal Bonds - ST (Endowments),8297,Endowment Investments,,,snp_crosswalk_6.23.2026.xlsx
+8209,Treasury Notes - ST (Endowments),8297,Endowment Investments,,,snp_crosswalk_6.23.2026.xlsx
+8210,CD's - ST (Endowments),8297,Endowment Investments,,,snp_crosswalk_6.23.2026.xlsx
+8211,Corporate Bonds - Short Term,8205,Current Investments,,,snp_crosswalk_6.23.2026.xlsx
+8213,US Government Agencies S/T,8205,Current Investments,,,snp_crosswalk_6.23.2026.xlsx
+8215,Money Market/Bond Mutual Fnds(Endowment),8297,Endowment Investments,,,snp_crosswalk_6.23.2026.xlsx
+8217,Equity Mutual Funds,8297,Endowment Investments,,,snp_crosswalk_6.23.2026.xlsx
+8220,Real Estate Investments,8297,Endowment Investments,,,snp_crosswalk_6.23.2026.xlsx
+8223,Real Estate Investments (Non-Endowments),8295,Non Current Investments,,,snp_crosswalk_6.23.2026.xlsx
+8224,Municipal Bonds - ST (Designated),8205,Current Investments,,,snp_crosswalk_6.23.2026.xlsx
+8229,Treasury Notes - ST (Designated),8205,Current Investments,,,snp_crosswalk_6.23.2026.xlsx
+8230,Common Stocks (Endowments),8297,Endowment Investments,,,snp_crosswalk_6.23.2026.xlsx
+8231,Restricted LT Investment,8294,Restricted Long-term investments,,,snp_crosswalk_6.23.2026.xlsx
+8232,CD's -ST (Designated),8205,Current Investments,,,snp_crosswalk_6.23.2026.xlsx
+8233,MoneyMarket/BondMutual Fnds (Non Endowme,8205,Current Investments,,,snp_crosswalk_6.23.2026.xlsx
+8235,INTERNATIONAL EQUITY,8297,Endowment Investments,,,snp_crosswalk_6.23.2026.xlsx
+8237,Equity Mutual Funds (Op Funds),8295,Non Current Investments,,,snp_crosswalk_6.23.2026.xlsx
+8240,Preferred Stocks,8297,Endowment Investments,,,snp_crosswalk_6.23.2026.xlsx
+8241,International Securities S/T,8205,Current Investments,,,snp_crosswalk_6.23.2026.xlsx
+8242,International Securities L/T,8295,Non Current Investments,,,snp_crosswalk_6.23.2026.xlsx
+8245,CDs - LT (Endowments),8297,Endowment Investments,,,snp_crosswalk_6.23.2026.xlsx
+8246,CDs - LT  (Non-Endowments),8295,Non Current Investments,,,snp_crosswalk_6.23.2026.xlsx
+8247,State/Muni/Foreign-Bonds(Non-Endowments),8295,Non Current Investments,,,snp_crosswalk_6.23.2026.xlsx
+8250,Corporate Bonds - Long Term,8295,Non Current Investments,,,snp_crosswalk_6.23.2026.xlsx
+8251,Restricted LT Investment Contra,8295,Non Current Investments,,,snp_crosswalk_6.23.2026.xlsx
+8253,Corporate Bonds - Long Term (Endowments),8297,Endowment Investments,,,snp_crosswalk_6.23.2026.xlsx
+8259,US Government Agencies S/T (Plant),8132,Restricted Cash with Bond Trustee,,,snp_crosswalk_6.23.2026.xlsx
+8260,US Government Agencies,8295,Non Current Investments,,,snp_crosswalk_6.23.2026.xlsx
+8261,US Government Agencies L/T (Plant),8132,Restricted Cash with Bond Trustee,,,snp_crosswalk_6.23.2026.xlsx
+8262,US Government Agencies (Endowments),8297,Endowment Investments,,,snp_crosswalk_6.23.2026.xlsx
+8264,Treasury Bonds and Notes (Designated),8295,Non Current Investments,,,snp_crosswalk_6.23.2026.xlsx
+8265,Treasury Bonds and Notes (Plant),8132,Restricted Cash with Bond Trustee,,,snp_crosswalk_6.23.2026.xlsx
+8266,Treasury Bonds and Notes (Endowments),8297,Endowment Investments,,,snp_crosswalk_6.23.2026.xlsx
+8270,State/Muni/Foreign-Bonds(Endowments),8297,Endowment Investments,,,snp_crosswalk_6.23.2026.xlsx
+8285,ROYALTY-MINE/INT PROPERTY,8297,Endowment Investments,,,snp_crosswalk_6.23.2026.xlsx
+8286,UAF - Investment Pool - LT (Endowments),8297,Endowment Investments,,,snp_crosswalk_6.23.2026.xlsx
+8290,Unrealized Change in Fair Value,8295,Non Current Investments,,,snp_crosswalk_6.23.2026.xlsx
+8291,UNREALIZED CHG-S/T,8205,Current Investments,,,snp_crosswalk_6.23.2026.xlsx
+8292,UNREALIZED CHG-L/T,8295,Non Current Investments,,,snp_crosswalk_6.23.2026.xlsx
+8293,Endow Value App/Dep,8297,Endowment Investments,,,snp_crosswalk_6.23.2026.xlsx
+8294,Unrealized Change in Fair Value (Plant),8132,Restricted Cash with Bond Trustee,,,snp_crosswalk_6.23.2026.xlsx
+8295,Unrealized Change in Fair Value (Endow),8297,Endowment Investments,,,snp_crosswalk_6.23.2026.xlsx
+8296,Unrealized Chg Restricted Investments,8296,Restricted Investments with Trustee,,,snp_crosswalk_6.23.2026.xlsx
+8298,Equity Interest in Joint Venture,8298,Equity Interest in Joint Venture,,,snp_crosswalk_6.23.2026.xlsx
+8310,Short-Term Notes Receivable - Oper Adv,8300,Accounts Receivable - Net,,,snp_crosswalk_6.23.2026.xlsx
+8315,Accounts Receivable - Travel Advances,8300,Accounts Receivable - Net,,,snp_crosswalk_6.23.2026.xlsx
+8320,*Accounts Receivable - Students,8300,Accounts Receivable - Net,,,snp_crosswalk_6.23.2026.xlsx
+8330,Accounts Receivable - General,8300,Accounts Receivable - Net,,,snp_crosswalk_6.23.2026.xlsx
+8331,Accounts Receivable - General,8300,Accounts Receivable - Net,,,snp_crosswalk_6.23.2026.xlsx
+8332,Accounts Receivable - General,8300,Accounts Receivable - Net,,,snp_crosswalk_6.23.2026.xlsx
+8333,Accounts Receivable - General,8300,Accounts Receivable - Net,,,snp_crosswalk_6.23.2026.xlsx
+8334,Accounts Receivable - Endowments,8297,Endowment Investments,,,snp_crosswalk_6.23.2026.xlsx
+8341,Accrued Interest,8300,Accounts Receivable - Net,,,snp_crosswalk_6.23.2026.xlsx
+8342,Purchased Interest,8300,Accounts Receivable - Net,,,snp_crosswalk_6.23.2026.xlsx
+8343,Accrued Interest - Endowments,8297,Endowment Investments,,,snp_crosswalk_6.23.2026.xlsx
+8344,Purchased Interest - Endowments,8297,Endowment Investments,,,snp_crosswalk_6.23.2026.xlsx
+8350,Due from State Treasurer,8350,Accounts Receivable from State of AZ,,,snp_crosswalk_6.23.2026.xlsx
+8360,Letter of Credit Receivable,8380,Grants Receivables,,,snp_crosswalk_6.23.2026.xlsx
+8370,Long Term Receivable,8370,Non Current Receivables,,,snp_crosswalk_6.23.2026.xlsx
+8375,Lease Receivables L/T,8375,Lease Receivables,,,snp_crosswalk_6.23.2026.xlsx
+8380,Awards Receivable,8380,Grants Receivables,,,snp_crosswalk_6.23.2026.xlsx
+8381,Awards Receivable - Contra,8380,Grants Receivables,,,snp_crosswalk_6.23.2026.xlsx
+8382,Awards Receivable-Year End-FSO Only,8380,Grants Receivables,,,snp_crosswalk_6.23.2026.xlsx
+8385,Lease Receivables,8385,Lease Receivables,,,snp_crosswalk_6.23.2026.xlsx
+8399,Allowances for Doubtful Accounts,8300,Accounts Receivable - Net,,,snp_crosswalk_6.23.2026.xlsx
+8401,STUDENT LOAN REC-S/T,8401,Current Student Loans-Net,,,snp_crosswalk_6.23.2026.xlsx
+8402,STUDENT LOAN REC-L/T,8402,Non Current Student Loan Receivables-Net,,,snp_crosswalk_6.23.2026.xlsx
+8410,Perkins/Other Loans Made,8402,Non Current Student Loan Receivables-Net,,,snp_crosswalk_6.23.2026.xlsx
+8420,Health Professions/Other Loans Collected,8402,Non Current Student Loan Receivables-Net,,,snp_crosswalk_6.23.2026.xlsx
+8430,Temporary/Other Loans Canceled,8402,Non Current Student Loan Receivables-Net,,,snp_crosswalk_6.23.2026.xlsx
+8450,Other Loans Receivable,8402,Non Current Student Loan Receivables-Net,,,snp_crosswalk_6.23.2026.xlsx
+8498,CURR-ALL DOUBT LN BL,8401,Current Student Loans-Net,,,snp_crosswalk_6.23.2026.xlsx
+8499,Allowance for Doubtful Loan,8402,Non Current Student Loan Receivables-Net,,,snp_crosswalk_6.23.2026.xlsx
+8510,Inventories,8510,Inventories,,,snp_crosswalk_6.23.2026.xlsx
+8590,Allowance for Obsolete Inventory-FSO Onl,8510,Inventories,,,snp_crosswalk_6.23.2026.xlsx
+8600,*Suspense - General,8640,Current Deferred Expenses,,,snp_crosswalk_6.23.2026.xlsx
+8610,*Suspense - Payroll,8640,Current Deferred Expenses,,,snp_crosswalk_6.23.2026.xlsx
+8619,Payroll Clearing - Hand-drawn Payroll Ch,8640,Current Deferred Expenses,,,snp_crosswalk_6.23.2026.xlsx
+8620,Other Clearings,8640,Current Deferred Expenses,,,snp_crosswalk_6.23.2026.xlsx
+8640,Prepaid Expenses,8640,Current Deferred Expenses,,,snp_crosswalk_6.23.2026.xlsx
+8650,UNDIS. P/R CHGS(HRS),8640,Current Deferred Expenses,,,snp_crosswalk_6.23.2026.xlsx
+8660,Net OPEB Asset,8660,Net OPEB Asset,,,snp_crosswalk_6.23.2026.xlsx
+8710,Land,8700,Capital Assets - Not Depreciated,,,snp_crosswalk_6.23.2026.xlsx
+8720,Land Improvements,8750,Capital Assets - Depreciated Net,,,snp_crosswalk_6.23.2026.xlsx
+8730,Buildings (assignable),8750,Capital Assets - Depreciated Net,,,snp_crosswalk_6.23.2026.xlsx
+8740,Building Improvements,8750,Capital Assets - Depreciated Net,,,snp_crosswalk_6.23.2026.xlsx
+8749,Allowance for Depreciation - Cap Assets,8750,Capital Assets - Depreciated Net,,,snp_crosswalk_6.23.2026.xlsx
+8760,Equipment,8750,Capital Assets - Depreciated Net,,,snp_crosswalk_6.23.2026.xlsx
+8770,Intangible Assets,8750,Capital Assets - Depreciated Net,,,snp_crosswalk_6.23.2026.xlsx
+8780,Library Books,8750,Capital Assets - Depreciated Net,,,snp_crosswalk_6.23.2026.xlsx
+8785,Art Objects,8750,Capital Assets - Depreciated Net,,,snp_crosswalk_6.23.2026.xlsx
+8790,Construction in Progress,8700,Capital Assets - Not Depreciated,,,snp_crosswalk_6.23.2026.xlsx
+8800,Other Assets,8670,Non Current Deferred Expenses,,,snp_crosswalk_6.23.2026.xlsx
+8801,Other Assets - S/T,8640,Current Deferred Expenses,,,snp_crosswalk_6.23.2026.xlsx
+8802,Other Assets - L/T,8670,Non Current Deferred Expenses,,,snp_crosswalk_6.23.2026.xlsx
+8830,Internal Loan,8670,Non Current Deferred Expenses,,,snp_crosswalk_6.23.2026.xlsx
+8910,Due from Other Funds,8910,Due From Others,,,snp_crosswalk_6.23.2026.xlsx
+8911,Due From GI Pool,8910,Due From Others,,,snp_crosswalk_6.23.2026.xlsx
+8970,Deferred Otfl Resources rel to Pension,8970,Deferred Otfl Resources rel to Pension,,,snp_crosswalk_6.23.2026.xlsx
+8975,Deferred Otfl Resources rel to OPEB,8975,Deferred Otfl Resources rel to OPEB,,,snp_crosswalk_6.23.2026.xlsx
+8990,Deferred Loss on Refunding (Plant Funds),8990,Deferred Amounts from Refunding of Debt,,,snp_crosswalk_6.23.2026.xlsx
+9000,Notes Payable-Short Term/One Year orLess,9100,Accounts Payable,,,snp_crosswalk_6.23.2026.xlsx
+9100,*Accounts Payable,9100,Accounts Payable,,,snp_crosswalk_6.23.2026.xlsx
+9150,Sales Taxes Payable,9100,Accounts Payable,,,snp_crosswalk_6.23.2026.xlsx
+9155,Sales Taxes Payable-Out of State,9100,Accounts Payable,,,snp_crosswalk_6.23.2026.xlsx
+9175,*Unapplied Credits,9100,Accounts Payable,,,snp_crosswalk_6.23.2026.xlsx
+9177,Unapplied Credits- Student,9441,Short-Term Deferred Revenue and Deposits,,,snp_crosswalk_6.23.2026.xlsx
+9190,Miscellaneous Payables,9100,Accounts Payable,,,snp_crosswalk_6.23.2026.xlsx
+9191,Miscellaneous Payables - Endowments,8297,Endowment Investments,,,snp_crosswalk_6.23.2026.xlsx
+9210,Withholding Federal Taxes-Financial Aid,9301,Current Funds Held for Others,,,snp_crosswalk_6.23.2026.xlsx
+9211,Withholding Federal Taxes-Consultants,9301,Current Funds Held for Others,,,snp_crosswalk_6.23.2026.xlsx
+9215,RES.(W/H TAXES-FED.),9301,Current Funds Held for Others,,,snp_crosswalk_6.23.2026.xlsx
+9240,Withholding - Optional Retirement Plans,9301,Current Funds Held for Others,,,snp_crosswalk_6.23.2026.xlsx
+9241,W/H-RETIREMENT,9301,Current Funds Held for Others,,,snp_crosswalk_6.23.2026.xlsx
+9244,Withholding - Retirement/Federal Employm,9301,Current Funds Held for Others,,,snp_crosswalk_6.23.2026.xlsx
+9245,Withholding - Tax Sheltered Annuities,9301,Current Funds Held for Others,,,snp_crosswalk_6.23.2026.xlsx
+9246,Withholding - Short Term Disability,9301,Current Funds Held for Others,,,snp_crosswalk_6.23.2026.xlsx
+9247,Withholding -Colonial Life & Disability,9301,Current Funds Held for Others,,,snp_crosswalk_6.23.2026.xlsx
+9248,Withholding - AETNA Life,9301,Current Funds Held for Others,,,snp_crosswalk_6.23.2026.xlsx
+9249,Withholding - Northwestern Nat'l Life,9301,Current Funds Held for Others,,,snp_crosswalk_6.23.2026.xlsx
+9250,Withholding - Federal Employees Health,9301,Current Funds Held for Others,,,snp_crosswalk_6.23.2026.xlsx
+9251,Withholding - Federal Employees Life,9301,Current Funds Held for Others,,,snp_crosswalk_6.23.2026.xlsx
+9252,Withholding - Vision Plan,9301,Current Funds Held for Others,,,snp_crosswalk_6.23.2026.xlsx
+9254,Withholding - Accrual / Vision,9301,Current Funds Held for Others,,,snp_crosswalk_6.23.2026.xlsx
+9256,Withholding - Charity,9301,Current Funds Held for Others,,,snp_crosswalk_6.23.2026.xlsx
+9257,Withholding - Group Auto Insurance,9301,Current Funds Held for Others,,,snp_crosswalk_6.23.2026.xlsx
+9258,Withholding - Court Ordered Deductions,9301,Current Funds Held for Others,,,snp_crosswalk_6.23.2026.xlsx
+9259,Withholding - Garnishments/Levies,9301,Current Funds Held for Others,,,snp_crosswalk_6.23.2026.xlsx
+9261,Withholding - Accrual / Academic Health,9301,Current Funds Held for Others,,,snp_crosswalk_6.23.2026.xlsx
+9262,Withholding - Accrual / Academic AETNA L,9301,Current Funds Held for Others,,,snp_crosswalk_6.23.2026.xlsx
+9263,Withholding - Accrual / Academic Supp'l,9301,Current Funds Held for Others,,,snp_crosswalk_6.23.2026.xlsx
+9264,Withholding - Accrual / Academic Dental,9301,Current Funds Held for Others,,,snp_crosswalk_6.23.2026.xlsx
+9265,Withholding - Federal Thrift Savings,9301,Current Funds Held for Others,,,snp_crosswalk_6.23.2026.xlsx
+9266,Withholding - Spending Account-Health,9301,Current Funds Held for Others,,,snp_crosswalk_6.23.2026.xlsx
+9267,Withholding - Spending Account-Dependent,9301,Current Funds Held for Others,,,snp_crosswalk_6.23.2026.xlsx
+9268,HSA Voluntary,9301,Current Funds Held for Others,,,snp_crosswalk_6.23.2026.xlsx
+9270,Withholding - Other,9301,Current Funds Held for Others,,,snp_crosswalk_6.23.2026.xlsx
+9271,W/H-HEALTH INSURANCE,9301,Current Funds Held for Others,,,snp_crosswalk_6.23.2026.xlsx
+9272,W/H-DENTAL INSURANCE,9301,Current Funds Held for Others,,,snp_crosswalk_6.23.2026.xlsx
+9273,W/H-SUPPL LIFE INSUR,9301,Current Funds Held for Others,,,snp_crosswalk_6.23.2026.xlsx
+9274,W/H-Health Ins OSDP,9301,Current Funds Held for Others,,,snp_crosswalk_6.23.2026.xlsx
+9275,W/H-Acad Health Ins OSDP,9301,Current Funds Held for Others,,,snp_crosswalk_6.23.2026.xlsx
+9276,W/H-Acad Health Ins Pre OSDP,9301,Current Funds Held for Others,,,snp_crosswalk_6.23.2026.xlsx
+9277,W/H Dental OSDP,9301,Current Funds Held for Others,,,snp_crosswalk_6.23.2026.xlsx
+9278,W/H Academic Dental OSDP,9301,Current Funds Held for Others,,,snp_crosswalk_6.23.2026.xlsx
+9279,W/H Academic Dental Pre OSDP,9301,Current Funds Held for Others,,,snp_crosswalk_6.23.2026.xlsx
+9280,W/H Vision OSDP,9301,Current Funds Held for Others,,,snp_crosswalk_6.23.2026.xlsx
+9281,W/H Academic Vision OSDP,9301,Current Funds Held for Others,,,snp_crosswalk_6.23.2026.xlsx
+9282,W/H Academic Vision Pre OSDP,9301,Current Funds Held for Others,,,snp_crosswalk_6.23.2026.xlsx
+9301,FUNDS HELD FR OTH-SHORT TERM,9301,Current Funds Held for Others,,,snp_crosswalk_6.23.2026.xlsx
+9302,FUNDS HELD FR OTH-LONG TERM,9302,Long-Term Funds Held For Others,,,snp_crosswalk_6.23.2026.xlsx
+9311,Flex Spending - ERE Code 3,9301,Current Funds Held for Others,,,snp_crosswalk_6.23.2026.xlsx
+9312,Flex Spending - ERE Code 4,9301,Current Funds Held for Others,,,snp_crosswalk_6.23.2026.xlsx
+9313,Flex Spending - ERE Code 5,9301,Current Funds Held for Others,,,snp_crosswalk_6.23.2026.xlsx
+9314,Flex Spending - ERE Code 7,9301,Current Funds Held for Others,,,snp_crosswalk_6.23.2026.xlsx
+9315,Flex Spending - ERE Code 2,9301,Current Funds Held for Others,,,snp_crosswalk_6.23.2026.xlsx
+9316,Flex Spending - ERE Code 6,9301,Current Funds Held for Others,,,snp_crosswalk_6.23.2026.xlsx
+9330,UA Liability Insurance - ERE Code 1,9301,Current Funds Held for Others,,,snp_crosswalk_6.23.2026.xlsx
+9331,UA Liability Insurance - ERE Code 3,9301,Current Funds Held for Others,,,snp_crosswalk_6.23.2026.xlsx
+9332,UA Liability Insurance - ERE Code 4,9301,Current Funds Held for Others,,,snp_crosswalk_6.23.2026.xlsx
+9333,UA Liability Insurance - ERE Code 5,9301,Current Funds Held for Others,,,snp_crosswalk_6.23.2026.xlsx
+9334,UA Liability Insurance - ERE Code 7,9301,Current Funds Held for Others,,,snp_crosswalk_6.23.2026.xlsx
+9335,UA Liability Insurance - ERE Code 8,9301,Current Funds Held for Others,,,snp_crosswalk_6.23.2026.xlsx
+9336,UA Liability Insurance - ERE Code 2,9301,Current Funds Held for Others,,,snp_crosswalk_6.23.2026.xlsx
+9337,UA Liability Insurance - ERE Code 6,9301,Current Funds Held for Others,,,snp_crosswalk_6.23.2026.xlsx
+9340,FICA,9301,Current Funds Held for Others,,,snp_crosswalk_6.23.2026.xlsx
+9341,Worker's Compensation Insurance,9301,Current Funds Held for Others,,,snp_crosswalk_6.23.2026.xlsx
+9342,Unemployment Insurance,9301,Current Funds Held for Others,,,snp_crosswalk_6.23.2026.xlsx
+9343,Retiree Accumulated Sick Leave Liability,9301,Current Funds Held for Others,,,snp_crosswalk_6.23.2026.xlsx
+9344,Retirement - State,9301,Current Funds Held for Others,,,snp_crosswalk_6.23.2026.xlsx
+9345,Retirement - TIAA / Vested,9301,Current Funds Held for Others,,,snp_crosswalk_6.23.2026.xlsx
+9346,Retirement - TIAA / Nonvested,9709,Current Net Pension Liability,,,snp_crosswalk_6.23.2026.xlsx
+9349,Health Insurance,9301,Current Funds Held for Others,,,snp_crosswalk_6.23.2026.xlsx
+9351,Dental Insurance,9301,Current Funds Held for Others,,,snp_crosswalk_6.23.2026.xlsx
+9352,Life Accidental Death & Disability,9301,Current Funds Held for Others,,,snp_crosswalk_6.23.2026.xlsx
+9353,UA Liability Insurance,9301,Current Funds Held for Others,,,snp_crosswalk_6.23.2026.xlsx
+9356,Federal Thrift Savings -Employer Contrib,9301,Current Funds Held for Others,,,snp_crosswalk_6.23.2026.xlsx
+9357,Federal Retirement - Employer Contributi,9301,Current Funds Held for Others,,,snp_crosswalk_6.23.2026.xlsx
+9358,Federal Health Insurance -Employer Contr,9301,Current Funds Held for Others,,,snp_crosswalk_6.23.2026.xlsx
+9359,Federal Life Ins - Employer Contribution,9301,Current Funds Held for Others,,,snp_crosswalk_6.23.2026.xlsx
+9360,RETIRE FIDELITY VEST,9301,Current Funds Held for Others,,,snp_crosswalk_6.23.2026.xlsx
+9361,RETIRE FIDELITY NONV,9709,Current Net Pension Liability,,,snp_crosswalk_6.23.2026.xlsx
+9364,Retire - Non-Qualify,9301,Current Funds Held for Others,,,snp_crosswalk_6.23.2026.xlsx
+9366,Spending Account - Employer,9301,Current Funds Held for Others,,,snp_crosswalk_6.23.2026.xlsx
+9368,HSA - EMP CNTR,9301,Current Funds Held for Others,,,snp_crosswalk_6.23.2026.xlsx
+9372,Academic Health Precollect - ER,9301,Current Funds Held for Others,,,snp_crosswalk_6.23.2026.xlsx
+9373,ACADEMIC DENTAL PREC,9301,Current Funds Held for Others,,,snp_crosswalk_6.23.2026.xlsx
+9374,Academic Life Precollect - ER,9301,Current Funds Held for Others,,,snp_crosswalk_6.23.2026.xlsx
+9375,Academic Health Savings Account (HSA) Pr,9301,Current Funds Held for Others,,,snp_crosswalk_6.23.2026.xlsx
+9376,Academic Flex PreCollect,9301,Current Funds Held for Others,,,snp_crosswalk_6.23.2026.xlsx
+9377,LifeAccidentalDeath&Disability-ERECode3,9301,Current Funds Held for Others,,,snp_crosswalk_6.23.2026.xlsx
+9378,LifeAccidentalDeath&Disability-ERECode4,9301,Current Funds Held for Others,,,snp_crosswalk_6.23.2026.xlsx
+9379,LifeAccidentalDeath&Disability-ERECode5,9301,Current Funds Held for Others,,,snp_crosswalk_6.23.2026.xlsx
+9380,LifeAccidentalDeath&Disability-ERECode7,9301,Current Funds Held for Others,,,snp_crosswalk_6.23.2026.xlsx
+9383,Academic Life Precollect - ERE Code 4,9301,Current Funds Held for Others,,,snp_crosswalk_6.23.2026.xlsx
+9384,Academic Life Precollect - ERE Code 5,9301,Current Funds Held for Others,,,snp_crosswalk_6.23.2026.xlsx
+9390,Reimbursements,9301,Current Funds Held for Others,,,snp_crosswalk_6.23.2026.xlsx
+9410,Accrued Salaries/Wages Payable,9400,Accrued Payroll and Benefits,,,snp_crosswalk_6.23.2026.xlsx
+9420,Accrued ERE Payable,9400,Accrued Payroll and Benefits,,,snp_crosswalk_6.23.2026.xlsx
+9430,Accrued Vacation Payable,9430,Current Compensated Absences,,,snp_crosswalk_6.23.2026.xlsx
+9431,Accrued Compensated Absences Non-current,9431,Long-Term Compensated Absences,,,snp_crosswalk_6.23.2026.xlsx
+9440,Deferred Revenue,9441,Short-Term Deferred Revenue and Deposits,,,snp_crosswalk_6.23.2026.xlsx
+9441,Deferred Revenue-ST (FSO Only),9601,Current Portion of Long-Term Debt,,,snp_crosswalk_6.23.2026.xlsx
+9443,Discount on Bonds and COPs,9602,Long-Term Debt,,,snp_crosswalk_6.23.2026.xlsx
+9444,DISC BONDS & COPS-ST,9601,Current Portion of Long-Term Debt,,,snp_crosswalk_6.23.2026.xlsx
+9445,DISC BONDS & COPS-LT,9602,Long-Term Debt,,,snp_crosswalk_6.23.2026.xlsx
+9446,Deferred Revenue - Plant,9601,Current Portion of Long-Term Debt,,,snp_crosswalk_6.23.2026.xlsx
+9447,Deferred Revenue-LT (Plant Fund Only),9602,Long-Term Debt,,,snp_crosswalk_6.23.2026.xlsx
+9500,Deposits,9441,Short-Term Deferred Revenue and Deposits,,,snp_crosswalk_6.23.2026.xlsx
+9505,Deposits - Agency,9301,Current Funds Held for Others,,,snp_crosswalk_6.23.2026.xlsx
+9510,ERE Variance - Faculty Regular,9301,Current Funds Held for Others,,,snp_crosswalk_6.23.2026.xlsx
+9511,ERE Variance - Faculty Clinical,9301,Current Funds Held for Others,,,snp_crosswalk_6.23.2026.xlsx
+9512,ERE Variance - Faculty Ancillary,9301,Current Funds Held for Others,,,snp_crosswalk_6.23.2026.xlsx
+9513,ERE Variance - Classified Staff Regular,9301,Current Funds Held for Others,,,snp_crosswalk_6.23.2026.xlsx
+9514,ERE Variance-Ancillary Employee,9301,Current Funds Held for Others,,,snp_crosswalk_6.23.2026.xlsx
+9515,ERE Variance - Student Employees,9301,Current Funds Held for Others,,,snp_crosswalk_6.23.2026.xlsx
+9516,ERE Variance - Federal Employees,9301,Current Funds Held for Others,,,snp_crosswalk_6.23.2026.xlsx
+9517,ERE Variance - Graduate Assistants,9301,Current Funds Held for Others,,,snp_crosswalk_6.23.2026.xlsx
+9519,Graduate Assistant Tuition Remission DB,9301,Current Funds Held for Others,,,snp_crosswalk_6.23.2026.xlsx
+9520,ERE Variance - Employee Full-Benefit,9301,Current Funds Held for Others,,,snp_crosswalk_6.23.2026.xlsx
+9530,LWOP - Retirees Clearing,9301,Current Funds Held for Others,,,snp_crosswalk_6.23.2026.xlsx
+9532,Direct Deposit Clearing,9301,Current Funds Held for Others,,,snp_crosswalk_6.23.2026.xlsx
+9533,Employee Overpay Clearing,9301,Current Funds Held for Others,,,snp_crosswalk_6.23.2026.xlsx
+9534,Worker's Compensation Clearing,9301,Current Funds Held for Others,,,snp_crosswalk_6.23.2026.xlsx
+9535,Undistributed Receipts - Agency,9301,Current Funds Held for Others,,,snp_crosswalk_6.23.2026.xlsx
+9536,Payroll Agency Reserve,9301,Current Funds Held for Others,,,snp_crosswalk_6.23.2026.xlsx
+9537,A/P - Travel Reimbursement,9301,Current Funds Held for Others,,,snp_crosswalk_6.23.2026.xlsx
+9538,PSPRS Clearing,9301,Current Funds Held for Others,,,snp_crosswalk_6.23.2026.xlsx
+9540,Misc. Clearing,9441,Short-Term Deferred Revenue and Deposits,,,snp_crosswalk_6.23.2026.xlsx
+9541,Coin and Currency Clearing,9441,Short-Term Deferred Revenue and Deposits,,,snp_crosswalk_6.23.2026.xlsx
+9542,Undistributed Receipts - Non Agency,9441,Short-Term Deferred Revenue and Deposits,,,snp_crosswalk_6.23.2026.xlsx
+9550,Credit Card Deposits,9441,Short-Term Deferred Revenue and Deposits,,,snp_crosswalk_6.23.2026.xlsx
+9551,Credit Card Deposits- Agency,9301,Current Funds Held for Others,,,snp_crosswalk_6.23.2026.xlsx
+9560,Bank Deposits,9441,Short-Term Deferred Revenue and Deposits,,,snp_crosswalk_6.23.2026.xlsx
+9561,Bank Deposits- Agency,9301,Current Funds Held for Others,,,snp_crosswalk_6.23.2026.xlsx
+9601,LONG TERM DEBT-S/T,9601,Current Portion of Long-Term Debt,,,snp_crosswalk_6.23.2026.xlsx
+9602,LONG TERM DEBT-L/T,9602,Long-Term Debt,,,snp_crosswalk_6.23.2026.xlsx
+9610,Capitalized Leases Payable,9602,Long-Term Debt,,,snp_crosswalk_6.23.2026.xlsx
+9611,Lease Payable,9602,Long-Term Debt,,,snp_crosswalk_6.23.2026.xlsx
+9612,Finance Sale Payable,9602,Long-Term Debt,,,snp_crosswalk_6.23.2026.xlsx
+9620,Bonds Payable,9602,Long-Term Debt,,,snp_crosswalk_6.23.2026.xlsx
+9640,SPEED Bonds Payable,9602,Long-Term Debt,,,snp_crosswalk_6.23.2026.xlsx
+9650,Capital Commitments - S/T,9650,"Capital Commitments, Current Portion",,,snp_crosswalk_6.23.2026.xlsx
+9655,Capital Commitments - L/T,9655,Capital Commitments,,,snp_crosswalk_6.23.2026.xlsx
+9709,Net Pension Liability - Short Term,9709,Current Net Pension Liability,,,snp_crosswalk_6.23.2026.xlsx
+9710,Net Pension Liability - Long Term,9710,Long Term Net Pension Liability,,,snp_crosswalk_6.23.2026.xlsx
+9711,Net OPEB Liability,9711,Net OPEB Liability,,,snp_crosswalk_6.23.2026.xlsx
+9712,"OPEB Liability, cur portion",9712,"OPEB Liability, current portion",,,snp_crosswalk_6.23.2026.xlsx
+9800,Other Liabilities,9441,Short-Term Deferred Revenue and Deposits,,,snp_crosswalk_6.23.2026.xlsx
+9810,Due to Other Funds,9810,Due To Others,,,snp_crosswalk_6.23.2026.xlsx
+9811,Due to Endowment GI Pool,9810,Due To Others,,,snp_crosswalk_6.23.2026.xlsx
+9816,Retirement / PSPRS - ERE Code 2,9301,Current Funds Held for Others,,,snp_crosswalk_6.23.2026.xlsx
+9818,LifeAccidentalDeath&Disability-ERECode2,9301,Current Funds Held for Others,,,snp_crosswalk_6.23.2026.xlsx
+9819,LifeAccidentalDeath&Disability-ERECode6,9301,Current Funds Held for Others,,,snp_crosswalk_6.23.2026.xlsx
+9820,FICA - ERE Code 1,9301,Current Funds Held for Others,,,snp_crosswalk_6.23.2026.xlsx
+9821,FICA - ERE Code 3,9301,Current Funds Held for Others,,,snp_crosswalk_6.23.2026.xlsx
+9822,FICA - ERE Code 4,9301,Current Funds Held for Others,,,snp_crosswalk_6.23.2026.xlsx
+9823,FICA - ERE Code 5,9301,Current Funds Held for Others,,,snp_crosswalk_6.23.2026.xlsx
+9824,FICA - ERE Code 7,9301,Current Funds Held for Others,,,snp_crosswalk_6.23.2026.xlsx
+9825,FICA - ERE Code 8,9301,Current Funds Held for Others,,,snp_crosswalk_6.23.2026.xlsx
+9826,FICA - ERE Code 2,9301,Current Funds Held for Others,,,snp_crosswalk_6.23.2026.xlsx
+9827,FICA - ERE Code 6,9301,Current Funds Held for Others,,,snp_crosswalk_6.23.2026.xlsx
+9828,Worker's Comp - ERE Code 1,9301,Current Funds Held for Others,,,snp_crosswalk_6.23.2026.xlsx
+9829,Worker's Comp - ERE Code 3,9301,Current Funds Held for Others,,,snp_crosswalk_6.23.2026.xlsx
+9830,Worker's Comp - ERE Code 4,9301,Current Funds Held for Others,,,snp_crosswalk_6.23.2026.xlsx
+9831,Worker's Comp - ERE Code 5,9301,Current Funds Held for Others,,,snp_crosswalk_6.23.2026.xlsx
+9832,Worker's Comp - ERE Code 7,9301,Current Funds Held for Others,,,snp_crosswalk_6.23.2026.xlsx
+9833,Worker's Comp - ERE Code 8,9301,Current Funds Held for Others,,,snp_crosswalk_6.23.2026.xlsx
+9834,Worker's Comp - ERE Code 2,9301,Current Funds Held for Others,,,snp_crosswalk_6.23.2026.xlsx
+9835,Worker's Comp - ERE Code 6,9301,Current Funds Held for Others,,,snp_crosswalk_6.23.2026.xlsx
+9836,Unemploy Insur - ERE Code 4,9301,Current Funds Held for Others,,,snp_crosswalk_6.23.2026.xlsx
+9837,Unemploy Insur - ERE Code 5,9301,Current Funds Held for Others,,,snp_crosswalk_6.23.2026.xlsx
+9838,Unemploy Insur - ERE Code 7,9301,Current Funds Held for Others,,,snp_crosswalk_6.23.2026.xlsx
+9839,Unemploy Insur - ERE Code 2,9301,Current Funds Held for Others,,,snp_crosswalk_6.23.2026.xlsx
+9840,Unemploy Insur - ERE Code 6,9301,Current Funds Held for Others,,,snp_crosswalk_6.23.2026.xlsx
+9841,RASL - ERE Code 3,9301,Current Funds Held for Others,,,snp_crosswalk_6.23.2026.xlsx
+9842,RASL - ERE Code 4,9301,Current Funds Held for Others,,,snp_crosswalk_6.23.2026.xlsx
+9843,RASL - ERE Code 5,9301,Current Funds Held for Others,,,snp_crosswalk_6.23.2026.xlsx
+9844,RASL - ERE Code 7,9301,Current Funds Held for Others,,,snp_crosswalk_6.23.2026.xlsx
+9845,RASL - ERE Code 2,9301,Current Funds Held for Others,,,snp_crosswalk_6.23.2026.xlsx
+9846,RASL - ERE Code 6,9301,Current Funds Held for Others,,,snp_crosswalk_6.23.2026.xlsx
+9847,Retirement / State Plans - ERE Code 3,9301,Current Funds Held for Others,,,snp_crosswalk_6.23.2026.xlsx
+9848,Retirement / State Plans - ERE Code 4,9301,Current Funds Held for Others,,,snp_crosswalk_6.23.2026.xlsx
+9849,Retirement / State Plans - ERE Code 5,9301,Current Funds Held for Others,,,snp_crosswalk_6.23.2026.xlsx
+9850,Retirement / State Plans - ERE Code 7,9301,Current Funds Held for Others,,,snp_crosswalk_6.23.2026.xlsx
+9851,Retirement / State Plans - ERE Code 2,9301,Current Funds Held for Others,,,snp_crosswalk_6.23.2026.xlsx
+9852,Retirement / PSPRS - ERE Code 4,9301,Current Funds Held for Others,,,snp_crosswalk_6.23.2026.xlsx
+9853,Retirement / TIAA-Vested - ERE Code 4,9301,Current Funds Held for Others,,,snp_crosswalk_6.23.2026.xlsx
+9854,Retirement / TIAA-Vested - ERE Code 5,9301,Current Funds Held for Others,,,snp_crosswalk_6.23.2026.xlsx
+9855,Retirement / TIAA-Vested - ERE Code 7,9301,Current Funds Held for Others,,,snp_crosswalk_6.23.2026.xlsx
+9856,Retirement / TIAA-Nonvested - ERE Code 4,9709,Current Net Pension Liability,,,snp_crosswalk_6.23.2026.xlsx
+9857,Retirement / TIAA-Nonvested - ERE Code 5,9709,Current Net Pension Liability,,,snp_crosswalk_6.23.2026.xlsx
+9858,Retirement / TIAA-Nonvested - ERE Code 7,9709,Current Net Pension Liability,,,snp_crosswalk_6.23.2026.xlsx
+9865,Retirement Fidelity-Vested - ERE Code 4,9301,Current Funds Held for Others,,,snp_crosswalk_6.23.2026.xlsx
+9866,Retirement Fidelity-Vested - ERE Code 5,9301,Current Funds Held for Others,,,snp_crosswalk_6.23.2026.xlsx
+9867,Retirement Fidelity-Vested - ERE Code 7,9301,Current Funds Held for Others,,,snp_crosswalk_6.23.2026.xlsx
+9868,Retirement Fidelity- Nonvested- ERECode4,9709,Current Net Pension Liability,,,snp_crosswalk_6.23.2026.xlsx
+9869,Retirement Fidelity- Nonvested- ERECode5,9709,Current Net Pension Liability,,,snp_crosswalk_6.23.2026.xlsx
+9870,Retirement Fidelity- Nonvested- ERECode7,9709,Current Net Pension Liability,,,snp_crosswalk_6.23.2026.xlsx
+9871,Retirement / PSPRS - ERE Code 5,9301,Current Funds Held for Others,,,snp_crosswalk_6.23.2026.xlsx
+9872,Retirement / PSPRS - ERE Code 7,9301,Current Funds Held for Others,,,snp_crosswalk_6.23.2026.xlsx
+9873,RetireNon-Qualify(PresDefComp)-ERECode4,9301,Current Funds Held for Others,,,snp_crosswalk_6.23.2026.xlsx
+9874,Health Insurance - ERE Code 3,9301,Current Funds Held for Others,,,snp_crosswalk_6.23.2026.xlsx
+9875,Health Insurance - ERE Code 4,9301,Current Funds Held for Others,,,snp_crosswalk_6.23.2026.xlsx
+9876,Health Insurance - ERE Code 5,9301,Current Funds Held for Others,,,snp_crosswalk_6.23.2026.xlsx
+9877,Health Insurance - ERE Code 7,9301,Current Funds Held for Others,,,snp_crosswalk_6.23.2026.xlsx
+9878,Health Insurance - ERE Code 8,9301,Current Funds Held for Others,,,snp_crosswalk_6.23.2026.xlsx
+9879,Health Insurance - ERE Code 2,9301,Current Funds Held for Others,,,snp_crosswalk_6.23.2026.xlsx
+9880,Health Insurance - ERE Code 6,9301,Current Funds Held for Others,,,snp_crosswalk_6.23.2026.xlsx
+9881,Health Savings Account (HSA) - ERECode 2,9301,Current Funds Held for Others,,,snp_crosswalk_6.23.2026.xlsx
+9882,Academic Health Precollect - ERE Code 4,9301,Current Funds Held for Others,,,snp_crosswalk_6.23.2026.xlsx
+9883,Academic Health Precollect - ERE Code 5,9301,Current Funds Held for Others,,,snp_crosswalk_6.23.2026.xlsx
+9884,Academic Health Precollect - ERE Code 7,9301,Current Funds Held for Others,,,snp_crosswalk_6.23.2026.xlsx
+9885,Health Savings Account (HSA) - ERECode4,9301,Current Funds Held for Others,,,snp_crosswalk_6.23.2026.xlsx
+9886,Health Savings Account (HSA) - ERECode5,9301,Current Funds Held for Others,,,snp_crosswalk_6.23.2026.xlsx
+9887,Health Savings Account (HAS) - ERECode7,9301,Current Funds Held for Others,,,snp_crosswalk_6.23.2026.xlsx
+9889,AcadHealthSavAcct(HAS)Precollct-ERECode5,9301,Current Funds Held for Others,,,snp_crosswalk_6.23.2026.xlsx
+9891,Dental Insurance - ERE Code 3,9301,Current Funds Held for Others,,,snp_crosswalk_6.23.2026.xlsx
+9892,Dental Insurance - ERE Code 4,9301,Current Funds Held for Others,,,snp_crosswalk_6.23.2026.xlsx
+9893,Dental Insurance - ERE Code 5,9301,Current Funds Held for Others,,,snp_crosswalk_6.23.2026.xlsx
+9894,Dental Insurance - ERE Code 7,9301,Current Funds Held for Others,,,snp_crosswalk_6.23.2026.xlsx
+9895,Dental Insurance - ERE Code 2,9301,Current Funds Held for Others,,,snp_crosswalk_6.23.2026.xlsx
+9896,Dental Insurance - ERE Code 6,9301,Current Funds Held for Others,,,snp_crosswalk_6.23.2026.xlsx
+9897,Academic Dental Precollect - ERE Code 4,9301,Current Funds Held for Others,,,snp_crosswalk_6.23.2026.xlsx
+9898,Academic Dental Precollect - ERE Code 5,9301,Current Funds Held for Others,,,snp_crosswalk_6.23.2026.xlsx
+9899,Academic Dental Precollect - ERE Code 7,9301,Current Funds Held for Others,,,snp_crosswalk_6.23.2026.xlsx
+9900,Fund Balance,9900,Fund Balance,,,snp_crosswalk_6.23.2026.xlsx
+9910,Encumbrance - Preliminary,9910,Encumbrances,,,snp_crosswalk_6.23.2026.xlsx
+9920,Encumbrance - External,9910,Encumbrances,,,snp_crosswalk_6.23.2026.xlsx
+9930,Encumbrance - Internal,9910,Encumbrances,,,snp_crosswalk_6.23.2026.xlsx
+9940,Encumbrance - Cost Share,9910,Encumbrances,,,snp_crosswalk_6.23.2026.xlsx
+9950,Auxiliary Voucher Generated Offset,9900,Fund Balance,,,snp_crosswalk_6.23.2026.xlsx
+9970,Deferred Infl Resources rel to Pension,9830,Deferred Infl Resources rel to Pension,,,snp_crosswalk_6.23.2026.xlsx
+9975,Deferred Infl Resources rel to OPEB,9840,Deferred Infl Resources rel to OPEB,,,snp_crosswalk_6.23.2026.xlsx
+9980,Deferred Gain on Refunding (Plant Funds),9850,Deferred Amounts from Refunding of Debt,,,snp_crosswalk_6.23.2026.xlsx
+9981,Def Inflow - Lease Rev,9855,Deferred Inflows of Resources on Leases,,,snp_crosswalk_6.23.2026.xlsx
+9985,Other Deferred Inflows of Resources,9860,Other Deferred Inflows of Resources,,,snp_crosswalk_6.23.2026.xlsx

@@ -1,0 +1,27 @@
+# Plan §9 / §10: never commit raw exports, profiles, or executed outputs
+# The UA workbook pipeline's project inputs: kept with the project's data, never in this public
+# repository (decision P63). Copy them here from the project's data repository to run `finrep build`.
+inputs/seeds/accounts.csv
+inputs/seeds/wbs.csv
+inputs/seeds/splits.csv
+inputs/waivers.csv
+inputs/*.xlsx
+data/
+out/
+!examples/*/data/
+examples/*/data/.salt
+examples/*/out/
+_site/
+.venv*/
+dist/
+*.executed.ipynb
+notebooks/*.html
+.ipynb_checkpoints/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+.venv/
+.coverage
+.coverage.*
+htmlcov/

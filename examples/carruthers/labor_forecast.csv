@@ -1,0 +1,87 @@
+person_id,team,wbs,labor_category,period,fte,note
+P01,Management,4.1,Principal Investigator,1972-01,0.50,test
+P02,Management,1,Project Manager,1972-01,1.00,test
+P03,Management,1,Administrative Officer,1972-01,0.50,test
+P04,Optics,5.1.7.1,Optical Engineer,1972-01,0.80,test
+P05,Optics,5.1.7.1,Optical Technician,1972-01,1.00,test
+P06,Electronics,5.1.6.1,Electronics Engineer,1972-01,1.00,test
+P07,Electronics,5.1.6.1,Electronics Engineer,1972-01,1.00,test
+P08,Electronics,5.1.6.2,Electronics Technician,1972-01,1.00,test
+P09,Mechanical,5.1.2.1,Mechanical Engineer,1972-01,0.70,test
+P10,Mechanical,5.1.2.1,Machinist,1972-01,0.50,test
+P12,Detector,5.1.8.1,Detector Physicist,1972-01,1.00,test
+P13,Detector,5.1.8.2,Vacuum Technician,1972-01,1.00,test
+P14,Detector,5.1.1.4,Integration & Test Technician,1972-01,1.00,test
+P15,Management,2,Systems Engineer,1972-01,1.00,test
+P01,Management,4.1,Principal Investigator,1972-02,0.60,delivery
+P02,Management,1,Project Manager,1972-02,1.00,delivery
+P03,Management,1,Administrative Officer,1972-02,0.50,delivery
+P04,Optics,5.1.7.1,Optical Engineer,1972-02,0.30,delivery
+P05,Optics,5.1.7.1,Optical Technician,1972-02,0.20,delivery
+P06,Electronics,5.1.6.1,Electronics Engineer,1972-02,0.50,delivery
+P07,Electronics,5.1.6.1,Electronics Engineer,1972-02,0.30,delivery
+P08,Electronics,5.1.6.2,Electronics Technician,1972-02,0.30,delivery
+P09,Mechanical,5.1.2.1,Mechanical Engineer,1972-02,0.30,delivery
+P12,Detector,5.1.8.1,Detector Physicist,1972-02,1.00,delivery
+P13,Detector,5.1.8.2,Vacuum Technician,1972-02,0.50,delivery
+P14,Detector,10.1,Integration & Test Technician,1972-02,1.00,delivery
+P15,Management,10.1,Systems Engineer,1972-02,1.00,delivery
+P01,Management,4.1,Principal Investigator,1972-03,0.60,delivery
+P02,Management,1,Project Manager,1972-03,1.00,delivery
+P03,Management,1,Administrative Officer,1972-03,0.50,delivery
+P04,Optics,5.1.7.1,Optical Engineer,1972-03,0.30,delivery
+P05,Optics,5.1.7.1,Optical Technician,1972-03,0.20,delivery
+P06,Electronics,5.1.6.1,Electronics Engineer,1972-03,0.50,delivery
+P07,Electronics,5.1.6.1,Electronics Engineer,1972-03,0.30,delivery
+P08,Electronics,5.1.6.2,Electronics Technician,1972-03,0.30,delivery
+P09,Mechanical,5.1.2.1,Mechanical Engineer,1972-03,0.30,delivery
+P12,Detector,5.1.8.1,Detector Physicist,1972-03,1.00,delivery
+P13,Detector,5.1.8.2,Vacuum Technician,1972-03,0.50,delivery
+P14,Detector,10.1,Integration & Test Technician,1972-03,1.00,delivery
+P15,Management,10.1,Systems Engineer,1972-03,1.00,delivery
+P01,Management,4.1,Principal Investigator,1972-04,0.60,delivery
+P02,Management,1,Project Manager,1972-04,1.00,delivery
+P03,Management,1,Administrative Officer,1972-04,0.50,delivery
+P04,Optics,5.1.7.1,Optical Engineer,1972-04,0.30,delivery
+P06,Electronics,5.1.6.1,Electronics Engineer,1972-04,0.50,delivery
+P07,Electronics,5.1.6.1,Electronics Engineer,1972-04,0.30,delivery
+P08,Electronics,5.1.6.2,Electronics Technician,1972-04,0.30,delivery
+P09,Mechanical,5.1.2.1,Mechanical Engineer,1972-04,0.30,delivery
+P12,Detector,5.1.8.1,Detector Physicist,1972-04,1.00,delivery
+P13,Detector,5.1.8.2,Vacuum Technician,1972-04,0.50,delivery
+P14,Detector,10.1,Integration & Test Technician,1972-04,1.00,delivery
+P15,Management,10.1,Systems Engineer,1972-04,1.00,delivery
+P01,Management,4.2,Principal Investigator,1972-05,0.70,postflight
+P02,Management,4.2,Project Manager,1972-05,0.50,postflight
+P03,Management,1,Administrative Officer,1972-05,0.30,postflight
+P12,Detector,4.2,Detector Physicist,1972-05,1.00,postflight
+P13,Detector,9.1,Vacuum Technician,1972-05,0.50,postflight
+P14,Detector,5.1.1.4,Integration & Test Technician,1972-05,0.50,postflight
+P15,Management,2,Systems Engineer,1972-05,0.40,postflight
+P01,Management,4.2,Principal Investigator,1972-06,0.70,postflight
+P02,Management,4.2,Project Manager,1972-06,0.50,postflight
+P03,Management,1,Administrative Officer,1972-06,0.30,postflight
+P12,Detector,4.2,Detector Physicist,1972-06,1.00,postflight
+P13,Detector,9.1,Vacuum Technician,1972-06,0.50,postflight
+P14,Detector,5.1.1.4,Integration & Test Technician,1972-06,0.50,postflight
+P15,Management,2,Systems Engineer,1972-06,0.40,postflight
+P01,Management,4.2,Principal Investigator,1972-07,0.70,postflight
+P02,Management,4.2,Project Manager,1972-07,0.50,postflight
+P03,Management,1,Administrative Officer,1972-07,0.30,postflight
+P12,Detector,4.2,Detector Physicist,1972-07,1.00,postflight
+P14,Detector,5.1.1.4,Integration & Test Technician,1972-07,0.50,postflight
+P15,Management,2,Systems Engineer,1972-07,0.40,postflight
+P01,Management,4.2,Principal Investigator,1972-08,0.70,postflight
+P02,Management,4.2,Project Manager,1972-08,0.50,postflight
+P03,Management,1,Administrative Officer,1972-08,0.30,postflight
+P12,Detector,4.2,Detector Physicist,1972-08,1.00,postflight
+P14,Detector,5.1.1.4,Integration & Test Technician,1972-08,0.50,postflight
+P15,Management,2,Systems Engineer,1972-08,0.40,postflight
+P01,Management,4.2,Principal Investigator,1972-09,0.70,postflight
+P02,Management,4.2,Project Manager,1972-09,0.50,postflight
+P03,Management,1,Administrative Officer,1972-09,0.30,postflight
+P12,Detector,4.2,Detector Physicist,1972-09,1.00,postflight
+P14,Detector,5.1.1.4,Integration & Test Technician,1972-09,0.50,postflight
+P15,Management,2,Systems Engineer,1972-09,0.40,postflight
+TBH-IT-01,Detector,5.1.1.4,Integration & Test Technician,1972-02,1.00,to be hired: second I&T technician for backup-unit acceptance
+TBH-IT-01,Detector,5.1.1.4,Integration & Test Technician,1972-03,1.00,to be hired: second I&T technician for backup-unit acceptance

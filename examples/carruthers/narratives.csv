@@ -1,0 +1,10 @@
+wbs,variance,cause,impact,corrective_action
+5.1.8,at completion,"Electrographic tube rework after the engineering-model vacuum test (PO-71-0388 change order +$30,000) and the second backup detector option (CR-01). The RFQ-DETECTOR-001 WAG of $120,000 in costs.csv is stale: actuals plus open orders are already $180,000.","Sensor EAC exceeds the current budget by about $30,000; FY1972 funding is short by about $56,000 at the project level (check F16).",Update the detector spec to a quote in the budget repository; request an FY1972 funding increment from MSC with the February report; hold the second backup tube's acceptance test to the shortest schedule.
+5.1.8,month,"December plan carried CR-01 detector labor at $6,000; the team charged about $2,000 less while waiting for the reworked tube.",None at completion: the effort moves to January.,None.
+5.1.7,at completion,"Optical-shop ROM of $85,000 ran to $105,500 (change order for the f/1.0 primary refigure, PO-71-0412 +$8,500) plus the CR-01 backup optics ($12,000).","Optical assembly EAC is $31,400 over budget.",Procurement complete; no further exposure. The overrun is absorbed within the FY1972 increment request.
+5.1.7,cumulative,See the at-completion remark: the optics change order and the second backup optical assembly.,Cumulative optical cost 16.6% over plan.,None; procurement complete.
+5.1.7,month,"The $12,000 backup optical assembly (PO-71-0533) was invoiced in December against a plan that carried it in September.",Timing only.,None.
+5.1.6,month,Electronics plan carried CR-01 build labor in December at a higher level than charged.,Timing only; the build is complete.,None.
+5.1.1,cumulative,"Instrument I&T and GSE ran under plan: the vacuum chamber upgrade cost less than estimated and the I&T technician joined in March 1971, three months later than planned.",Favorable; partly offsets the sensor and optics overruns.,None.
+5.1.1,at completion,As above; the to-be-hired second I&T technician (February-March 1972) is in the forecast.,Favorable.,None.
+9.1,at completion,"The microdensitometer cost $9,600 against a $15,000 allowance and post-flight scanning is now quoted.",Favorable.,None.

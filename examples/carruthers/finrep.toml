@@ -1,0 +1,105 @@
+# finrep project configuration: Carruthers Far Ultraviolet Camera/Spectrograph (Apollo 16, S-201)
+# A complete, SYNTHETIC worked example. The instrument, institutions and milestones are
+# historical; every dollar, person and transaction is invented (see README.md).
+# Paths are relative to this file.
+
+[project]
+name = "Far Ultraviolet Camera/Spectrograph (Apollo 16, experiment S-201)"
+short = "FUVC"
+performer = "Naval Research Laboratory (NRL), Space Science Division"
+customer = "NASA Manned Spacecraft Center (MSC), Houston"
+agreement = "NASA reimbursable order NASA-MSC-S201 (illustrative)"
+as_of = "1971-12"                 # last closed accounting month in the report
+period_start = "1970-07"          # authority to proceed
+period_end = "1972-09"            # project close-out
+fy_start_month = 7                # the federal fiscal year began on 1 July until FY1976
+report_fy_start_month = 7         # FY buckets in the time-phased table (T3)
+currency_note = "USD, then-year dollars (1970-72); illustrative, not historical"
+baseline_date = "1970-07-01"      # the frozen plan (baseline.csv) was cut at authority to proceed
+
+[paths]
+wbs = "wbs.csv"
+object_codes = "object_codes.csv"
+accounts = "accounts.csv"
+team_map = "team_map.csv"
+rates = "rates.csv"
+labor_forecast = "labor_forecast.csv"
+nonlabor_forecast = "nonlabor_forecast.csv"
+baseline = "baseline.csv"
+changes = "changes.csv"
+funding = "funding.csv"
+milestones = "milestones.csv"
+po_map = "po_map.csv"
+waivers = "waivers.csv"
+narratives = "narratives.csv"     # the project manager's variance explanations (T6)
+actuals = "data/actuals.csv"
+payroll = "data/payroll.csv"
+encumbrances = "data/encumbrances.csv"
+control_totals = "data/control_totals.csv"
+out = "out"
+
+[budget]                           # the pdmbomgen budget tables (cost model of record for hardware)
+costs = "budget/costs.csv"
+specs = "budget/specs.csv"
+bom = "budget/fuvc_pdmout.csv"
+bomgen_toml = "budget/bomgen.toml"
+bomgen_log = "budget/bomgen_build.log"   # optional: `bomgen ... 2>&1 | tee` output, for check R6
+
+[checks]
+# Waivers are OFF by default: a failing waivable check (R2 control totals, R6, ...) is listed at the
+# top of the report and of checks.md and does not stop the build. Non-waivable rules (R1, R3, R4,
+# R7, R10; R11 when the report is limited to some accounts) always stop it. Set true to apply
+# waivers.csv and require a documented, approved waiver for every waivable failure (an unapproved
+# one marks the report DRAFT).
+waivers = false
+
+# Labor forecast: "detailed" (the default) prices labor_forecast.csv; "run_rate" assumes the last closed months'
+# average labor holds to period_end (check F32 compares the two). Uncomment to try it.
+# [forecast]
+# labor = "run_rate"
+# run_rate_months = 3
+
+[risk]                             # the cost-risk tab (ledger_risk_report): read when the report runs, not by the build
+labor = "labor_risk.csv"           # wbs, uncertainty, note: 1 sigma on each element's remaining labor (a parent covers its leaves)
+labor_uncertainty = "20%"          # labor elements not covered by labor_risk.csv
+hardware_uncertainty = "20%"       # costs.csv specs with no Uncertainty
+rho = 0.3                          # correlation between every pair of items (pdmbomgen's default)
+trials = 50000
+seed = 0
+
+[thresholds]
+var_pct = 10                      # T6 narrative is required when BOTH thresholds are exceeded
+var_usd = 5000
+require_both = true
+min_cell_headcount = 3            # labor $ published only for groups of at least this many people
+
+[[indirect]]
+object_code = "9100"
+name = "Laboratory overhead"
+rate = 0.60
+base = ["LABOR_DIRECT", "FRINGE"]
+
+[[indirect]]
+object_code = "9200"
+name = "General and administrative"
+rate = 0.06
+base = ["LABOR_DIRECT", "FRINGE", "MATERIALS", "SUBCONTRACT", "TRAVEL", "OTHER_DIRECT"]
+
+[pay_periods]                      # the payroll calendar, for the expense summary's pay-period tables
+end = "1971-12-24"                 # any pay-period end date; periods repeat every `days` before and after it
+days = 14
+count = 4                          # how many recent periods the summary shows
+
+[notebooks]                        # executed by `finrep report -c finrep.toml`; a name is a report shipped with finrep
+report = "ledger_cost_report"        # section A: at a glance (leadership); B-J: NF 533 detail
+budget = "ledger_budget_report"      # the complete budget by WBS element
+expenses = "ledger_expense_summary"  # this month and the last pay periods, with the top expenses
+risk = "ledger_risk_report"         # Monte Carlo cost risk: labor by WBS and hardware by spec
+
+[nav]                              # extra entries on the reports row of every report's navigation bar
+wbs_dictionary = "../#/example/WBS_DICTIONARY?id={code}"   # link template for WBS codes in the budget report (published site)
+links = [
+  { title = "Hardware budget dashboard (pdmbomgen)", href = "budget/dashboard.html" },
+  { title = "Bill of materials (pdmbomgen)", href = "budget/index.html" },
+  { title = "Documentation", href = "../#/", side = "right" },   # the docsify site; side = "right" pushes it to the far end
+]

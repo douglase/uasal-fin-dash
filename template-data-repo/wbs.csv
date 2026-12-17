@@ -1,0 +1,6 @@
+wbs,parent,level,title,nasa_l2,mil881_ref,element_type,chargeable,report_in_t2,active,status,institution,cam,risk,description,hw_deliverables,data_deliverables,basis
+0,,1,Example Instrument Project,,1,summary,N,Y,Y,confirmed,,,,Total project scope. REPLACE this file with the project's work breakdown structure.,,,template
+1,0,2,Project Management,1,1.1 (SEIT/PM),control_account,Y,Y,Y,confirmed,,,,"Planning, cost and schedule control, financial reporting.",,,NASA std L2 (NPR 7120.5 Fig. H-2)
+2,0,2,Systems Engineering,2,1.1 (SEIT/PM),control_account,Y,Y,Y,confirmed,,,,"Requirements, interfaces, technical budgets, verification planning.",,,NASA std L2 (NPR 7120.5 Fig. H-2)
+5,0,2,Payload,5,1.2,summary,N,Y,Y,confirmed,,,,The instrument.,,,NASA std L2 (NPR 7120.5 Fig. H-2)
+5.1,5,3,Instrument,5,1.2,control_account,Y,Y,Y,confirmed,,,,"Design, fabrication, integration and test of the instrument.",,,template

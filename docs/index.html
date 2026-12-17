@@ -1,0 +1,57 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: MIT
+     uasal-fin-dash documentation: a docsify site rendering the repository's Markdown
+     client-side. All assets are vendored (docsify 4.13.1 and Prism 1.29.0, MIT;
+     copied from pdmbomgen's docsify/vendor, see development/docs.md) so the
+     site loads with no CDN. Assembled into the published site by
+     scripts/build_site.sh, which adds the API reference and the compiled example. -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>uasal-fin-dash: cost reports for instrument projects</title>
+  <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="uasal-fin-dash / finrep: NF 533-traceable monthly cost reports and cost-at-completion briefs for instrument projects, from a ledger extract and a pdmbomgen budget">
+  <link rel="stylesheet" href="vendor/vue.css">
+  <style>
+    :root { --theme-color: #1a4d7c; }
+    .sidebar > h1 { font-weight: 700; }
+    .markdown-section code { color: #1a4d7c; }
+    .markdown-section table { display: table; width: 100%; }
+    .audience { border-left: 4px solid #1a4d7c; padding: 8px 14px; background: #f3f6fa; margin: 12px 0; }
+  </style>
+</head>
+<body>
+  <div id="app">Loading…</div>
+  <script>
+    window.$docsify = {
+      name: 'uasal-fin-dash',
+      repo: 'douglase/uasal-fin-dash',
+      loadSidebar: true,
+      alias: { '/.*/_sidebar.md': '/_sidebar.md' },   // one sidebar for every folder (no 404s)
+      subMaxLevel: 2,
+      auto2top: true,
+      relativePath: true,          // links in a page resolve against that page, as on GitHub; the sidebar uses root paths
+      search: {
+        placeholder: 'Search the docs',
+        depth: 3,
+        // Explicit list: 'auto' would also fetch the sidebar's external links (the
+        // compiled example pages) as Markdown routes and 404.
+        paths: ['/', '/howto/reading-the-report', '/howto/monthly-update', '/howto/editing-inputs',
+                '/howto/faq', '/guide/', '/guide/installation', '/guide/getting-started',
+                '/guide/data-model', '/guide/wbs', '/guide/adapters', '/guide/pdmbomgen-bridge',
+                '/guide/forecast-and-eac', '/guide/checks-and-waivers', '/guide/privacy',
+                '/guide/reports', '/guide/configuration', '/guide/deployment', '/guide/example-carruthers',
+                '/api/', '/development/contributing', '/development/testing', '/development/docs',
+                '/development/decisions', '/CHANGES', '/example/checks', '/example/WBS_DICTIONARY'],
+      },
+    };
+  </script>
+  <script src="vendor/docsify.min.js"></script>
+  <script src="vendor/search.min.js"></script>
+  <script src="vendor/prism-bash.min.js"></script>
+  <script src="vendor/prism-python.min.js"></script>
+  <script src="vendor/prism-toml.min.js"></script>
+  <script src="vendor/prism-yaml.min.js"></script>
+</body>
+</html>

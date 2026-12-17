@@ -1,0 +1,13 @@
+# built by CI (finrep build / finrep report); never committed
+out/
+public/
+# clones scripts/build_reports.sh makes when BUDGET_REPO_URL / VAULT_REPO_URL are set
+budget-src/
+vault-src/
+# the hashing salt finrep creates when FINREP_SALT is not set (a local run): never committed
+data/.salt
+# local virtual environments and notebook leftovers
+.venv*/
+*.executed.ipynb
+.ipynb_checkpoints/
+__pycache__/

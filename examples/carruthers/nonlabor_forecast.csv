@@ -1,0 +1,14 @@
+wbs,eoc,period,amount,basis,note
+10.1,TRAVEL,1972-01,2400,trips,Two engineers to MSC for stowage fit check
+10.1,TRAVEL,1972-02,3600,trips,Flight unit delivery escort to MSC
+10.1,TRAVEL,1972-03,2400,trips,KSC pre-flight checks
+10.1,TRAVEL,1972-04,4800,trips,Mission support in Houston (PI + 2)
+10.1,TRAVEL,1972-05,1200,trips,Film pickup at MSC
+10.1,OTHER_DIRECT,1972-02,1800,shipping,Air shipment of flight and backup units to MSC
+5.1.1.4,MATERIALS,1972-01,1500,run-rate,Lab stock during acceptance testing
+5.1.1.4,MATERIALS,1972-02,900,run-rate,
+9.1,OTHER_DIRECT,1972-05,2500,quote,Controlled film development (vendor)
+9.1,OTHER_DIRECT,1972-06,1800,quote,Microdensitometer scanning
+4.2,MATERIALS,1972-06,400,run-rate,Archival copies
+4.2,MATERIALS,1972-07,400,run-rate,
+4.2,MATERIALS,1972-08,400,run-rate,

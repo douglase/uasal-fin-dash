@@ -1,0 +1,77 @@
+# Build this project's monthly reports with finrep (https://github.com/douglase/uasal-fin-dash).
+#
+# The data stays in this repository; the code is installed from GitHub on every run (requirements.txt),
+# the way a pdmbomgen budget repository installs pdmbomgen. The reports are kept as job artifacts that
+# only project members with the Developer role or above can download. A GitLab Pages site is built too,
+# but only once PUBLISH_PAGES is set (README.md).
+#
+# One-time setup (README.md):
+#   1. Set the CI/CD variable FINREP_SALT (masked, protected). Required.
+#   2. Optional: set BUDGET_REPO_URL below (or in Settings > CI/CD > Variables) to the pdmbomgen
+#      budget repository, so the hardware cost model is cloned at build time instead of copied by
+#      hand. For a private repository on the SAME GitLab instance,
+#      https://gitlab-ci-token:${CI_JOB_TOKEN}@<host>/<group>/<budget-repo>.git works once that
+#      project allowlists this one under Settings > CI/CD > Job token permissions. Add VAULT_REPO_URL
+#      and VAULT_BOM_PATH the same way for check R6 against pdmbomgen's own total.
+#   3. Optional: a weekly Pipeline schedule (Build > Pipeline schedules), so finrep fixes and budget
+#      changes reach the reports without anyone pushing here.
+#
+# CI/CD variables (Settings > CI/CD > Variables):
+#   FINREP_SALT    required. Long random text, masked and protected, never changed afterwards: it keys
+#                  people in the outputs, so changing it gives every person a new key.
+#   PUBLISH_PAGES  optional. "1" also publishes the HTML reports with GitLab Pages from the default
+#                  branch. Restrict Pages to project members first (README.md, step 4).
+#   FINREP_TOKEN   optional. Only if finrep's GitHub repository is private: a read-only GitHub token.
+
+variables:
+  GIT_DEPTH: "1"                     # the build records this commit (data_commit); no history is needed
+
+default:
+  image: python:3.12-slim
+
+reports:
+  stage: build
+  variables:
+    BUDGET_REPO_URL: ""              # optional, e.g. https://gitlab.example.edu/group/my-budget.git
+    BUDGET_PATH: ""                  # folder of costs.csv inside it (default: the repository root)
+    VAULT_REPO_URL: ""               # optional, with VAULT_BOM_PATH: the BOM export, for check R6
+    VAULT_BOM_PATH: ""
+  before_script:
+    # python:3.12-slim has no git; pip needs it to install finrep from GitHub
+    - apt-get update -qq && apt-get install -y --no-install-recommends git >/dev/null
+    - |
+      if [ -n "${FINREP_TOKEN:-}" ]; then
+        git config --global url."https://oauth2:${FINREP_TOKEN}@github.com/".insteadOf "https://github.com/"
+      fi
+    - pip install --quiet --root-user-action=ignore -r requirements.txt
+    - test -n "${FINREP_SALT:-}" || { echo "Set the FINREP_SALT CI/CD variable first (README.md, step 2)"; exit 1; }
+  script:
+    - bash scripts/build_reports.sh finrep.toml out   # finrep build (exit 2 on a non-waivable failure), finrep report
+  artifacts:
+    name: "reports-$CI_COMMIT_SHORT_SHA"
+    paths: [out/]
+    exclude: ["out/*.executed.ipynb"]
+    when: always                     # a failed build still leaves out/checks.md to read
+    expire_in: 1 year
+    access: developer                # GitLab older than 16.11 rejects this key: use `public: false` there
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"   # check a month's downloads before they are merged
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+    - if: $CI_PIPELINE_SOURCE == "schedule"              # optional weekly run: finrep fixes reach the reports
+    - if: $CI_PIPELINE_SOURCE == "web"
+    - if: $CI_PIPELINE_SOURCE == "pipeline"              # the budget repository pings us when costs change
+    - if: $CI_PIPELINE_SOURCE == "trigger"
+
+pages:
+  stage: deploy
+  needs: [reports]
+  script:
+    # the HTML reports and the aggregate tables; never fact_cost.csv (person-keyed rows)
+    - mkdir public
+    - cp out/*.html out/checks.md out/meta.json public/
+    - cp -r out/tables public/tables
+    - printf '<meta http-equiv="refresh" content="0; url=ledger_cost_report.html">\n' > public/index.html
+  artifacts:
+    paths: [public]
+  rules:
+    - if: $PUBLISH_PAGES == "1" && $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
