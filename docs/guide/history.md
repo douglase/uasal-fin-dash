@@ -1,0 +1,93 @@
+# Report history and trend (`finrep.history`)
+
+A build overwrites `out/`, so nothing in it remembers what last month's report said. The report history is the
+small record that lets a report compare itself with the ones before it: how the estimate at completion has moved
+(F16), and what moved it since the last report (F17). Decision P81.
+
+## Turning it on
+
+```toml
+[paths]
+history = "history"     # a folder next to finrep.toml
+```
+
+With that key, every successful `finrep build -c` writes one file, `history/<YYYY-MM>.csv`, for the as-of month.
+**The file belongs to the project's data, and has to be committed there**: next month's build runs on a fresh
+checkout and finds only what the repository holds. In a data repository built by GitLab CI, the template's
+`scripts/build_reports.sh` commits it from the default branch when `HISTORY_PUSH_TOKEN` is set; see
+[Public code, private data](deployment.md#keeping-the-report-history).
+
+Without the key, nothing is written outside `out/`, and section A of the cost report says how to turn the history
+on. A build stopped by a non-waivable check writes no snapshot: a report that would be wrong is not remembered.
+
+## What a snapshot holds
+
+One long table, `as_of_ord, table, key, period_ord, kind, amount`:
+
+| `table` | `key` | `kind` | Rows |
+|---|---|---|---|
+| `total` | `budget`, `eac`, `actual`, `open`, `funding` | | 9b, 9a, 7c, 10, and the funding available over the whole project |
+| `wbs` | a work element at the `report_in_t2` depth | `7c`, `9a`, `9b` | T2's three columns per element |
+| `month` | a part of cost (Labor, Hardware, Indirect, Travel, Other direct) | `actual` through the as-of month, `forecast` after | the five curves of F1, month by month |
+
+Everything in it is already in the published reports: T2, and the monthly series behind F1. There is no person
+key, no team and no timestamp. Building the same inputs twice writes the same bytes, so a rebuild of an unchanged
+month leaves the repository clean.
+
+## Which report a snapshot stands for
+
+- The last successful build of a month is that month's snapshot. Rebuilding the as-of month (a corrected forecast,
+  a late upload) rewrites its file; once `as_of` moves on, earlier files are no longer touched.
+- A report reads the files of months **before** its as-of month and makes its own month from `out/`. It never
+  reads the file of its own month, so it cannot compare itself with an older build of itself, and files of later
+  months (left by a build of a later month) are ignored.
+- A month with no file is skipped: the trend has no point there, and the bridge runs from the last report that
+  exists, across however many months closed in between.
+
+## The bridge
+
+From two snapshots, `finrep.history.bridge` splits the change in the estimate at completion into three causes,
+each by part of cost. With `p` the earlier as-of month and `c` this one:
+
+| Cause | Months | Amount |
+|---|---|---|
+| closed months | `p < m ≤ c` | this report's actual − the earlier report's forecast |
+| remaining forecast | `m > c` | this report's forecast − the earlier report's forecast |
+| earlier months restated | `m ≤ p` | this report's actual − the earlier report's actual |
+
+The estimate at completion is the sum of the `month` rows, so the three causes add to the change exactly; there is
+no residual. *Closed months* says the month went differently than forecast. *Remaining forecast* says the plan
+for the future changed: a new quote, a staffing change, a slipped need-by date. *Earlier months restated* is cost
+transferred or corrected in periods the earlier report had already closed.
+
+`bridge(hist, project, small=...)` pools steps under `small` dollars into one *Smaller changes* step; the cost
+report pools anything under $100 or 2% of the change, whichever is larger.
+
+## API
+
+```python
+from finrep.config import load_project
+from finrep.project import read_fact_cost
+from finrep import history as H
+
+project = load_project("examples/carruthers/finrep.toml")
+fact = read_fact_cost(project.out_dir)
+hist = H.read(project, H.snapshot(fact, project))  # earlier months from history/, then this one
+H.trend(hist, project)  # one row per report: budget, eac, actual, open, funding, vac, eac_change
+H.bridge(hist, project)  # the steps from the report before to this one
+H.wbs_change(hist, project)  # each work element's 9a in the two reports, and the change
+```
+
+`out/tables/history.csv` is `trend` as the build saw it.
+
+## What it does not hold
+
+The cost-risk percentiles (P50, P70) are computed when the report runs, not by the build, and are not in the
+snapshot. Milestone dates are not in it either. Both are natural additions to the same file; see the
+[cost-control feature matrix](../development/feature-matrix.md).
+
+## The example
+
+`examples/carruthers/history/` holds six snapshots, July to December 1971. December's is written by the build. The
+five before it come from `make_history.py`, which builds the example as of each earlier month with the forecast a
+project manager would have held then; see [the worked example](example-carruthers.md#files).

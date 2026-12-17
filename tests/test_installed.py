@@ -180,7 +180,7 @@ def test_template_builds_and_reports_with_the_installed_copy(site, tmp_path, mon
 
 
 def test_build_script_clones_the_budget_repository_and_builds(site, tmp_path, monkeypatch):
-    """scripts/build_reports.sh fills budget/ from BUDGET_REPO_URL and runs both steps.
+    """scripts/build_reports.sh fills budget/ from BUDGET_REPO_URL, runs both steps, keeps history.
 
     BUDGET_REPO_URL names a pdmbomgen budget repository.
     """
@@ -210,6 +210,24 @@ def test_build_script_clones_the_budget_repository_and_builds(site, tmp_path, mo
     monkeypatch.setenv("VAULT_BOM_PATH", "fuvc_pdmout.csv")
     monkeypatch.setenv("FINREP", f"{sys.executable} -m finrep.cli")
     monkeypatch.setenv("PYTHONPATH", str(site))
+    # the data repository itself, on its default branch, with December's snapshot not yet kept
+    (proj / "history" / "1971-12.csv").unlink()
+    (proj / ".gitignore").write_text("out/\nbudget/\nbudget-src/\nvault-src/\ndata/.salt\n")
+    remote = tmp_path / "data-repo.git"
+    subprocess.run(["git", "init", "-q", "--bare", "-b", "main", str(remote)], check=True)
+
+    def data_git(*a):
+        return subprocess.run(
+            ["git", "-C", str(proj), *a], capture_output=True, text=True, check=True
+        ).stdout
+
+    data_git("init", "-q", "-b", "main")
+    data_git("add", "-A")
+    data_git("-c", "user.name=t", "-c", "user.email=t@example.com", "commit", "-q", "-m", "data")
+    data_git("push", "-q", str(remote), "main")
+    monkeypatch.setenv("HISTORY_PUSH_URL", str(remote))
+    monkeypatch.setenv("CI_COMMIT_BRANCH", "main")
+    monkeypatch.setenv("CI_DEFAULT_BRANCH", "main")
     r = subprocess.run(
         ["bash", "scripts/build_reports.sh", "finrep.toml", "out"],
         cwd=proj,
@@ -217,6 +235,27 @@ def test_build_script_clones_the_budget_repository_and_builds(site, tmp_path, mo
         text=True,
     )
     assert r.returncode == 0, r.stdout + r.stderr
+    # the month's snapshot, and nothing else, was committed back to the default branch
+    assert "report history: committed history/ to main" in r.stdout
+    log = subprocess.run(
+        ["git", "-C", str(remote), "log", "-1", "--format=%s", "--name-only", "main"],
+        capture_output=True,
+        text=True,
+        check=True,
+    ).stdout.split("\n")
+    assert log[0].startswith("Report history") and "[skip ci]" in log[0]
+    assert [x for x in log[1:] if x] == ["history/1971-12.csv"]
+    assert (proj / "out" / "history" / "1971-12.csv").exists()  # and a copy with the artifacts
+    # a merge-request build (no branch variable) changes nothing and says so
+    monkeypatch.delenv("CI_COMMIT_BRANCH")
+    (proj / "history" / "1971-12.csv").write_text("as_of_ord\n")
+    r2 = subprocess.run(
+        ["bash", "scripts/build_reports.sh", "finrep.toml", "out"],
+        cwd=proj,
+        capture_output=True,
+        text=True,
+    )
+    assert r2.returncode == 0 and "report history: history/ is as committed" in r2.stdout
     assert (
         r.stdout.startswith("compiler: finrep ")
         and "hardware budget:" in r.stdout

@@ -9,6 +9,7 @@ finrep (GitHub, public)                  the code: pip-installable, with the thr
 project data repository (GitLab, private)
   finrep.toml, wbs.csv, accounts.csv, ...  the project's tables
   ua/2026-10/, ua/2026-11/, ...            each month's UA Analytics downloads, unchanged
+  history/2026-10.csv, ...                 each report's headline numbers, written by the build and committed
   requirements.txt                         finrep @ git+https://github.com/douglase/uasal-fin-dash.git@main
   .gitlab-ci.yml                           build + report on every push, merge request and schedule
 ```
@@ -36,11 +37,33 @@ CI/CD variables:
 |---|---|---|
 | `FINREP_SALT` | yes | the hashing salt for person keys ([Privacy](privacy.md)); masked and protected, never changed |
 | `PUBLISH_PAGES` | no | `1` builds the Pages site from the default branch |
+| `HISTORY_PUSH_TOKEN` | no | a project access token that may push to the default branch; lets the pipeline commit each month's history file (next section) |
 | `FINDASH_TOKEN` | no | a read-only GitHub token, only while finrep's repository is private |
 
 Without `FINREP_SALT`, `finrep` would make a random salt in each fresh runner, and every person would get a new key on
 every run; the job stops instead. A person-keyed `labor_forecast.csv` only lines up with the actuals while the salt
 stays the same.
+
+## Keeping the report history
+
+The trend and bridge in the cost report need last month's snapshot ([Report history and trend](history.md)), and a
+pipeline starts from a fresh checkout: whatever is not committed is gone. `scripts/build_reports.sh` therefore ends
+by handling `history/`:
+
+- It copies the folder to `out/history/`, so the month's file is in the job's artifacts.
+- On the default branch, with `HISTORY_PUSH_TOKEN` set, it commits `history/` and pushes that one commit back. The
+  commit message carries `[skip ci]`, so it starts no pipeline. Nothing but `history/` is ever committed.
+- On a merge request, or without the token, it commits nothing and says so. The merge request's report still shows
+  the trend, because it reads the earlier months from the repository and makes its own month from the build.
+
+The token is a project access token with the `write_repository` scope and a role allowed to push to the default
+branch (*Maintainer* when the branch is protected). Stored as a masked, protected variable, it is available only to
+pipelines on protected branches. Without it, someone uploads the month's file from the artifacts by hand; a month
+that is never committed is a gap in the trend, not an error.
+
+A weekly scheduled pipeline rebuilds the current month and may update its file (a finrep fix, a changed budget
+repository). That is intended: a month's snapshot is its last build. Once `as_of` moves on, the file is not
+touched again.
 
 ## Who can see what
 

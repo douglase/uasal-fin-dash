@@ -114,9 +114,26 @@ file is the budget (9b); it is not the estimate (see
 or elements of cost. Moving money between tasks is two rows whose amounts cancel; an award increase is positive rows
 only.
 
-### `funding.csv` and `milestones.csv`
+### `funding.csv`: the money available, and when
 
-`fiscal_year, source, amount_available, note` and `milestone, planned, actual, status, note`.
+`fiscal_year, source, amount_available, available_from, note`. One row per funding increment. `available_from` is
+optional: the month (`2027-01`) the increment can first be spent. Leave it blank, or leave the column out, and the
+increment counts from the first month of its fiscal year. Fill it in when an increment arrives partway through a
+year: the funding runway (F18) then shows the months before it arrives as unfunded if the cost gets there first,
+which the fiscal-year comparison cannot see. Enter only money the sponsor has made available or firmly committed;
+an increment that is requested but not yet obligated belongs in `note` until it is.
+
+### `milestones.csv`
+
+`milestone, planned, actual, status, note`.
+
+### The report history: `history/`
+
+Nobody edits these files. Each build writes one, `history/<year>-<month>.csv`, with the report's headline numbers:
+the totals, the estimate per work element, and the monthly cost by labor, hardware, indirect, travel and other. It
+holds nothing about people. It must be committed with the project's other files, because next month's report reads
+it to show how the estimate moved (F16 and F17). A data repository on GitLab can commit it automatically; its front
+page says how. Deleting a month's file removes that month from the trend and nothing else.
 
 ### `po_map.csv`: purchase orders mapped to hardware specifications
 

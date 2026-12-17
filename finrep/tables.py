@@ -30,7 +30,7 @@ from __future__ import annotations
 
 import pandas as pd
 
-from finrep.config import Project
+from finrep.config import Project, parse_month, period_ord
 from finrep.ledger import open_po_lines
 from finrep.model import columns_533, sort_codes, time_phased, variances
 from finrep.privacy import suppress
@@ -770,3 +770,199 @@ def top_expenses(
     out["date"] = pd.to_datetime(out["date"]).dt.strftime("%Y-%m-%d").fillna("")
     out["eoc"] = out["eoc"].map(lambda e: EOC_LABEL.get(e, e))
     return out
+
+
+def funding_by_month(project: Project) -> pd.DataFrame:
+    """Return the funding available, by the month each ``funding.csv`` row becomes available.
+
+    A row lands in its ``available_from`` month (``YYYY-MM``, an optional column) or, without
+    one, in the first month of its reporting fiscal year. A row available before ``period_start``
+    lands in the first month; one available after ``period_end`` is left out and counted.
+
+    Returns
+    -------
+    pandas.DataFrame
+        ``period_ord, month, funding, cum_funding`` for every month of the project. The frame's
+        ``attrs["later"]`` is the funding that becomes available after ``period_end``.
+    """
+    months = project.months()
+    ords = [fy * 100 + fp for fy, fp in months]
+    first_of_fy: dict[int, int] = {}
+    for (fy, fp), o in zip(months, ords):
+        first_of_fy.setdefault(project.report_fy(fy, fp), o)
+    out = pd.DataFrame(
+        {"period_ord": ords, "month": [project.month_label(fy, fp) for fy, fp in months]}
+    )
+    landed = dict.fromkeys(ords, 0.0)
+    later = 0.0
+    f = project.table("funding")
+    for _, r in f.iterrows():
+        amount = float(pd.to_numeric(r["amount_available"], errors="coerce"))
+        if amount != amount:
+            continue
+        when = str(r.get("available_from", "") or "").strip()
+        if when:
+            y, m = parse_month(when)
+            o = period_ord(*project.cal_to_period(y, m))
+        else:
+            fy = int(r["fiscal_year"])
+            o = first_of_fy.get(fy, ords[0] if fy < min(first_of_fy) else ords[-1] + 1)
+        if o > ords[-1]:
+            later += amount
+        else:
+            landed[max(o, ords[0])] += amount
+    out["funding"] = [round(landed[o], 2) for o in ords]
+    out["cum_funding"] = out["funding"].cumsum().round(2)
+    out.attrs["later"] = round(later, 2)
+    return out
+
+
+def funding_runway(fact: pd.DataFrame, project: Project) -> tuple[pd.DataFrame, dict]:
+    """Set cumulative cost against cumulative funding month by month, and find where it runs out.
+
+    Two cost lines are compared with the funding of :func:`funding_by_month`: the report's own
+    (actual through the as-of month, the forecast after it) and the **run rate**, the average
+    total cost of the last ``[forecast] run_rate_months`` closed months (3 unless set) held every
+    month after the as-of month. Open purchase orders are not cost and are not counted.
+
+    Returns
+    -------
+    monthly : pandas.DataFrame
+        ``period_ord, month, phase, funding, cum_funding, cum_cost, cum_run_rate, gap``;
+        ``cum_run_rate`` is NaN before the as-of month, and ``gap`` is ``cum_cost − cum_funding``
+        where positive, else 0.
+    summary : dict
+        ``funding`` (available within the project's months), ``funding_later`` (after
+        ``period_end``), ``run_rate`` (USD per month) and ``run_rate_months``; for the forecast,
+        ``short_month`` (the first month cumulative cost exceeds cumulative funding, or ``""``),
+        ``short_ord``, ``funded_through`` (the month before it, or the last month of the
+        project), ``max_gap`` and ``max_gap_month``; for the run rate, ``rr_short_month``,
+        ``rr_short_ord`` and ``rr_funded_through``; ``months_left`` is the number of months after
+        the as-of month before the forecast runs out (None when it never does).
+    """
+    asof = project.as_of_ord
+    m = funding_by_month(project)
+    later = m.attrs["later"]
+    cost = fact[
+        (fact["kind"].eq("actual") & (fact["period_ord"] <= asof))
+        | (fact["kind"].eq("forecast") & (fact["period_ord"] > asof))
+    ]
+    monthly = cost.groupby("period_ord")["amount"].sum().reindex(m["period_ord"]).fillna(0.0)
+    m["phase"] = ["history" if o <= asof else "forecast" for o in m["period_ord"]]
+    m["cum_cost"] = monthly.cumsum().round(2).values
+    closed = m[m["period_ord"] <= asof]
+    n = min(project.run_rate_months, len(closed))
+    rate = float(monthly.values[len(closed) - n : len(closed)].mean()) if n else 0.0
+    spent = float(closed["cum_cost"].iloc[-1]) if len(closed) else 0.0
+    ahead = (m["period_ord"] > asof).cumsum()
+    m["cum_run_rate"] = (spent + rate * ahead).round(2)
+    m.loc[m["period_ord"] < asof, "cum_run_rate"] = float("nan")
+    m["gap"] = (m["cum_cost"] - m["cum_funding"]).clip(lower=0).round(2)
+    last = m["month"].iloc[-1]
+
+    def first_short(col):
+        s = m[(m[col] - m["cum_funding"]) > 0.005]
+        if not len(s):
+            return "", 0, last
+        i = s.index[0]
+        return m.loc[i, "month"], int(m.loc[i, "period_ord"]), (m.loc[i - 1, "month"] if i else "")
+
+    short, short_ord, through = first_short("cum_cost")
+    rr_short, rr_ord, rr_through = first_short("cum_run_rate")
+    worst = m.loc[m["gap"].idxmax()]
+    summary = dict(
+        funding=float(m["funding"].sum().round(2)),
+        funding_later=later,
+        run_rate=round(rate, 2),
+        run_rate_months=n,
+        short_month=short,
+        short_ord=short_ord,
+        funded_through=through,
+        max_gap=float(worst["gap"]),
+        max_gap_month=worst["month"] if worst["gap"] > 0 else "",
+        rr_short_month=rr_short,
+        rr_short_ord=rr_ord,
+        rr_funded_through=rr_through,
+        months_left=int(((m["period_ord"] > asof) & (m["period_ord"] < short_ord)).sum())
+        if short_ord
+        else None,
+    )
+    return m[
+        [
+            "period_ord",
+            "month",
+            "phase",
+            "funding",
+            "cum_funding",
+            "cum_cost",
+            "cum_run_rate",
+            "gap",
+        ]
+    ], summary
+
+
+def variance_by_month(fact: pd.DataFrame, project: Project) -> pd.DataFrame:
+    """Cumulative variance against plan per work element (``report_in_t2`` depth) and month.
+
+    The heat map F19's data. Cost is actual through the as-of month and the forecast after it, so
+    the last month's variance is the variance at completion (9b − 9a).
+
+    Returns
+    -------
+    pandas.DataFrame
+        ``wbs, title, label, period_ord, month, phase, cum_plan, cum_cost, variance, budget,
+        variance_pct`` in WBS code order, then month. ``variance`` is ``cum_plan − cum_cost``
+        (negative = over plan, the sign of VAC); ``budget`` is the element's 9b and
+        ``variance_pct`` the variance as a percentage of it, NaN for an element with no budget.
+    """
+    asof = project.as_of_ord
+    months = pd.DataFrame(
+        [(fy * 100 + fp, project.month_label(fy, fp)) for fy, fp in project.months()],
+        columns=["period_ord", "month"],
+    )
+    cost = fact[
+        (fact["kind"].eq("actual") & (fact["period_ord"] <= asof))
+        | (fact["kind"].eq("forecast") & (fact["period_ord"] > asof))
+    ]
+    plan = fact[fact["kind"].eq("plan")]
+    titles = dict(zip(fact["t2_wbs"], fact["t2_title"]))
+    codes = sort_codes(set(cost["t2_wbs"]) | set(plan["t2_wbs"]))
+
+    def cum(df):
+        t = df.groupby(["t2_wbs", "period_ord"])["amount"].sum().unstack(fill_value=0.0)
+        t = t.reindex(index=codes, columns=months["period_ord"], fill_value=0.0)
+        return t.cumsum(axis=1)
+
+    cum_plan, cum_cost = cum(plan), cum(cost)
+    out = []
+    for code in codes:
+        d = months.assign(
+            wbs=code,
+            title=titles.get(code, ""),
+            cum_plan=cum_plan.loc[code].values.round(2),
+            cum_cost=cum_cost.loc[code].values.round(2),
+        )
+        d["budget"] = round(float(cum_plan.loc[code].iloc[-1]), 2)
+        out.append(d)
+    v = pd.concat(out, ignore_index=True)
+    v["label"] = (v["wbs"] + " " + v["title"]).str.strip()
+    v["phase"] = ["history" if o <= asof else "forecast" for o in v["period_ord"]]
+    v["variance"] = (v["cum_plan"] - v["cum_cost"]).round(2)
+    v["variance_pct"] = (100 * v["variance"] / v["budget"].where(v["budget"].abs() > 0.005)).round(
+        2
+    )
+    return v[
+        [
+            "wbs",
+            "title",
+            "label",
+            "period_ord",
+            "month",
+            "phase",
+            "cum_plan",
+            "cum_cost",
+            "variance",
+            "budget",
+            "variance_pct",
+        ]
+    ]

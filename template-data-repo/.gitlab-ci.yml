@@ -21,6 +21,10 @@
 #                  people in the outputs, so changing it gives every person a new key.
 #   PUBLISH_PAGES  optional. "1" also publishes the HTML reports with GitLab Pages from the default
 #                  branch. Restrict Pages to project members first (README.md, step 4).
+#   HISTORY_PUSH_TOKEN  optional. A project access token (scope write_repository) that may push to the
+#                  default branch: the build then commits each month's snapshot in history/ back to
+#                  this repository, which is how next month's report shows the estimate's trend
+#                  (README.md, step 6). Masked and protected.
 #   FINREP_TOKEN   optional. Only if finrep's GitHub repository is private: a read-only GitHub token.
 
 variables:

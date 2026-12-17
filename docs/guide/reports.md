@@ -17,6 +17,9 @@ Pure functions of the assembled `fact_cost` and the project, so they are unit-te
 | `t8` | the data-quality ledger | — |
 | `monthly_series`, `eac_by_fy` | the cumulative series for F1 and the table under F2; the funding table for F6 | — |
 | `wbs_budget`, `top_wbs`, `cum_by_wbs` | budget report: every WBS element rolled up; the leaves carrying ≥ 80% of the EAC; cumulative cost per leaf | — |
+| `funding_by_month`, `funding_runway` | cumulative cost (the forecast, and the run rate of the last closed months) against the funding available by month; the month the funding runs out (F18) | — |
+| `variance_by_month` | cumulative variance against plan per T2 work element and month, in dollars and as a share of the element's budget (F19) | columns 7c, 7d by month |
+| `finrep.history.trend`, `bridge`, `wbs_change` | the headline numbers of every report in the history; the change in 9a since the report before, split by cause and part of cost; the same change by work element ([Report history](history.md)) | — |
 | `parts_month`, `parts_by_pay_period`, `top_expenses` | expense summary: the S-curve's parts as NF 533 columns for the as-of month; the same parts per pay period by transaction date; the largest expense lines of a window with payroll rolled up per team | — |
 
 ## Figures (`finrep.figures`)
@@ -39,6 +42,13 @@ chart, and a table next to every chart in the notebooks.
 | `f9_top_wbs`, `f10_spaghetti` | budget report: cumulative cost of the leaves carrying ≥ 80% of the EAC (click highlights); every leaf as a thin line |
 | `f12_risk_spaghetti` | cost-risk report, drawn twice: cumulative labor and hardware cost in 100 Monte Carlo trials on one chart (F12); the same trials' total with the budget and funding as rules (F13); each with the all-uncertainties-realized curve dashed ([Cost risk](cost-risk.md)) |
 | `f14_eac_distribution`, `f15_risk_ranges` | cost-risk report: the EAC's cumulative probability with the confidence at the point estimate, budget and funding; P16–P84 per labor group and hardware spec |
+
+| `f16_eac_trend`, `f17_eac_bridge` | section A: the estimate at completion, budget and funding report by report; a waterfall from the last report's estimate to this one's, a bar per cause and part of cost ([Report history](history.md)) |
+| `f18_funding_runway` | section E: cumulative cost (forecast, and run rate) against the funding step line by month, with a ring where the funding runs out |
+| `f19_variance_heatmap` | section D: work elements by month, colored on a diverging scale by cumulative variance as a share of the element's budget |
+
+F16 and F17 do not start their value axis at zero: both are read for movement between values that sit close
+together, and F17 marks the two estimates with ticks, not bars, so no bar length misstates a total.
 
 `vega_bundle_html` and `embed_html` render charts offline: the exported HTML inlines the vega-embed bundle once and draws
 every chart as SVG, so the files work with no network.

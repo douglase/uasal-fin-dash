@@ -24,7 +24,8 @@ CFG = EXAMPLE / "finrep.toml"
 def example_toml(out: Path, extra: str = "") -> Path:
     """A copy of the example's finrep.toml in ``out`` (its out/ too), plus ``extra``.
 
-    The copy still reads the example's files.
+    The copy still reads the example's files, but keeps its report history in ``out``, so a
+    test build never rewrites the example's committed snapshots.
     """
     text = CFG.read_text().replace('out = "out"', f'out = "{out.as_posix()}"')
     for key in (
@@ -44,6 +45,7 @@ def example_toml(out: Path, extra: str = "") -> Path:
         "narratives",
     ):
         text = text.replace(f'{key} = "{key}.csv"', f'{key} = "{(EXAMPLE / key).as_posix()}.csv"')
+    text = text.replace('history = "history"', f'history = "{(out / "history").as_posix()}"')
     text = text.replace(
         'labor = "labor_risk.csv"', f'labor = "{(EXAMPLE / "labor_risk.csv").as_posix()}"'
     )

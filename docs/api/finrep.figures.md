@@ -1,6 +1,6 @@
 # `finrep.figures`
 
-Figures F1-F15 as Vega-Altair charts (plan §2.2), following the dataviz method.
+Figures F1-F19 as Vega-Altair charts (plan §2.2), following the dataviz method.
 
 Conventions (from the dataviz skill's reference palette, validated for colour-vision deficiency):
 one axis per chart (never a dual axis); categorical hues assigned in **fixed slots** (an element
@@ -21,6 +21,10 @@ render them offline through `vega_bundle_html` and `embed_html`.
 | [`f12_risk_spaghetti`](#f12_risk_spaghetti) | F12/F13: cumulative cost per Monte Carlo trial, one thin line per trial and curve. |
 | [`f14_eac_distribution`](#f14_eac_distribution) | F14: the estimate at completion over all trials as a cumulative probability. |
 | [`f15_risk_ranges`](#f15_risk_ranges) | F15: each labor WBS group and hardware spec's risk range, ordered by variance share. |
+| [`f16_eac_trend`](#f16_eac_trend) | F16: the estimate at completion, the budget and the funding in every report so far. |
+| [`f17_eac_bridge`](#f17_eac_bridge) | F17: what moved the estimate at completion since the report before, as a waterfall. |
+| [`f18_funding_runway`](#f18_funding_runway) | F18: cumulative cost against cumulative funding by month, and where the funding runs out. |
+| [`f19_variance_heatmap`](#f19_variance_heatmap) | F19: cumulative variance against plan per work element and month, as a heat map. |
 | [`f1_scurve`](#f1_scurve) | F1: cumulative S-curve of the total, with its five parts beneath it. |
 | [`f2_monthly_eoc`](#f2_monthly_eoc) | F2: monthly cost by element of cost. |
 | [`f3_overall`](#f3_overall) | F3: all teams together: FTE-months charged and headcount by month. |
@@ -127,6 +131,77 @@ F15: each labor WBS group and hardware spec's risk range, ordered by variance sh
 
 P16-P84 range (bar), P50 (tick), point estimate (dot) and, when `groups` has a
 `realized` column, the group with every uncertainty realized (hollow diamond).
+
+### f16_eac_trend
+
+```python
+finrep.figures.f16_eac_trend(trend: 'pd.DataFrame')
+```
+
+F16: the estimate at completion, the budget and the funding in every report so far.
+
+One point per report month (`finrep.history.trend`). The scale does not start at zero:
+the chart is read for movement, and the three series sit close together.
+
+**Parameters**
+
+- **trend** (*pandas.DataFrame*): `report, eac, budget, funding` per report, in report order.
+
+### f17_eac_bridge
+
+```python
+finrep.figures.f17_eac_bridge(steps: 'pd.DataFrame')
+```
+
+F17: what moved the estimate at completion since the report before, as a waterfall.
+
+The first and last rows of `finrep.history.bridge` are drawn as ticks (the two
+estimates) and each step between them as a floating bar from `start` to `end`, an
+increase in the overrun colour and a decrease in the underrun colour, with its amount.
+The scale does not start at zero, so the steps stay legible beside the estimates.
+
+**Parameters**
+
+- **steps** (*pandas.DataFrame*): `finrep.history.bridge` output with at least two rows.
+
+### f18_funding_runway
+
+```python
+finrep.figures.f18_funding_runway(runway: 'pd.DataFrame', summary: 'dict', project)
+```
+
+F18: cumulative cost against cumulative funding by month, and where the funding runs out.
+
+Cost is solid through the as-of month and dashed for the forecast; the run rate of the last
+closed months is a second dashed line from the as-of month; the funding is a step line that
+rises in the month each increment becomes available. A ring marks the first month the
+forecast exceeds the funding.
+
+**Parameters**
+
+- **runway** (*pandas.DataFrame*): The monthly frame of `finrep.tables.funding_runway`.
+- **summary** (*dict*): Its summary (`short_ord` places the ring).
+- **project** (*Project*)
+
+### f19_variance_heatmap
+
+```python
+finrep.figures.f19_variance_heatmap(variance: 'pd.DataFrame', project, cap: 'float' = 25.0)
+```
+
+F19: cumulative variance against plan per work element and month, as a heat map.
+
+One cell per element and month, coloured on a diverging scale by the variance as a percentage
+of the element's budget: the overrun colour below zero, the underrun colour above, neutral
+at zero. The scale is symmetric and stops at `cap` percent (larger values take the end
+colour), so one extreme element does not wash out the rest. Cells of an element with no
+budget are grey. Months right of the as-of rule use the forecast.
+
+**Parameters**
+
+- **variance** (*pandas.DataFrame*): `finrep.tables.variance_by_month` output.
+- **project** (*Project*)
+- **cap** (*float, optional*): The percentage at which the colour scale saturates.
 
 ### f1_scurve
 

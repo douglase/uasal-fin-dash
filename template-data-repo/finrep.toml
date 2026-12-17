@@ -32,6 +32,8 @@ funding = "funding.csv"
 milestones = "milestones.csv"
 waivers = "waivers.csv"
 narratives = "narratives.csv"
+history = "history"                 # one small snapshot per report month, written by the build and committed:
+                                    # how the report knows what last month's estimate was (README.md, step 6)
 out = "out"                         # built by CI; never committed (.gitignore)
 
 # [budget]                          # optional: the pdmbomgen budget tables (hardware cost model of record).

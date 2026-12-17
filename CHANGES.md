@@ -7,6 +7,32 @@ Dates are ISO; decision ids (`P<n>`) refer to the [decision log](docs/developmen
 
 ### New Features
 
+- **The report remembers** (decision P81; additions 1, 6 and 7 of the cost-control feature matrix). Four new charts in
+  the monthly cost report:
+  - **F16, the estimate at completion report by report**, with the budget and the funding, and **F17, what moved it
+    since the last report**: a waterfall that splits the change exactly into the months closed since then against
+    what the last report forecast for them, the forecast for the months ahead, and earlier months restated, each by
+    part of cost; the change by work element is in a table under it. Section A gains the question *Is the estimate
+    moving?* and a tile with the change. This needs the new **report history**: with `history = "history"` under
+    `[paths]`, each successful `finrep build -c` writes one small snapshot, `history/<YYYY-MM>.csv`, into the
+    project, to be committed with its data (aggregates the reports already publish; no people). Without the key
+    nothing is written outside `out/` and the report says how to turn it on (`finrep.history`; guide page *Report
+    history and trend*).
+  - **F18, the funding runway** (section E): cumulative cost by month, at the forecast and at the run rate of the
+    last closed months, against a step line of the funding available, with the month the funding runs out marked,
+    on a new *Funded through* tile and under *Decisions requested*. `funding.csv` takes an optional
+    `available_from` column (`YYYY-MM`) for an increment that arrives partway through a fiscal year
+    (`finrep.tables.funding_by_month`, `funding_runway`).
+  - **F19, the variance heat map** (section D): work elements by month, colored by cumulative variance against plan
+    as a share of the element's budget (`finrep.tables.variance_by_month`).
+
+  `out/tables/` gains `history.csv`, `runway.csv` and `variance_by_month.csv`. The data-repository template sets
+  `[paths] history`, and its `scripts/build_reports.sh` copies `history/` into the artifacts and, from the default
+  branch with the new optional `HISTORY_PUSH_TOKEN`, commits the month's snapshot back. The example ships six months
+  of history (`examples/carruthers/history/`, `make_history.py`). An existing data repository gets the charts that
+  need no history at once; for the trend, add the `history` key and refresh the machinery with
+  `scripts/update_from_template.sh`.
+
 - The documentation has a **cost-control feature matrix** (`docs/development/feature-matrix.md`): each cost-control and
   reporting practice from the NASA, GAO, NSF and Uniform Guidance sources, whether finrep implements it and which chart
   shows it, and a ranked proposal of fifteen additions by effect on cost control and complexity added, with a chart

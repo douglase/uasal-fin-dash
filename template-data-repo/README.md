@@ -64,12 +64,20 @@ The finrep documentation's how-to pages explain the report, the inputs and every
    to project members (**Settings → General → Visibility → Pages: Only project members**; your GitLab administrator
    must have Pages access control enabled), then add the CI/CD variable `PUBLISH_PAGES` = `1`. The site carries the
    HTML reports, `checks.md` and the summary tables, never the person-keyed `fact_cost.csv`.
-6. **Optional: a weekly schedule** (**Build → Pipeline schedules**), so fixes made to finrep reach the reports even in
+6. **Recommended: keep the report history.** Each build writes one small file, `history/<year>-<month>.csv`, with
+   the month's headline numbers (no people, no pay). Next month's report reads it to show how the estimate at
+   completion moved and why. The file has to be committed to this repository to be there next month. Create a
+   project access token (**Settings → Access tokens**; role *Maintainer*, or any role allowed to push to the default
+   branch; scope `write_repository`) and add it as the CI/CD variable `HISTORY_PUSH_TOKEN`, *Masked* and
+   *Protected*. Every pipeline on the default branch then commits the month's file itself, with a commit that starts
+   no new pipeline. Without the token, download `out/history/` from the `reports` job's artifacts once the month is
+   merged and upload the month's file into `history/` by hand.
+7. **Optional: a weekly schedule** (**Build → Pipeline schedules**), so fixes made to finrep reach the reports even in
    a week when nobody uploads anything.
-7. **Optional: freeze the code.** `requirements.txt` follows finrep's main branch. Replace `main` with a commit or
+8. **Optional: freeze the code.** `requirements.txt` follows finrep's main branch. Replace `main` with a commit or
    release tag to hold the code still, for example while a month-end is being reviewed. Every report names the finrep
    version and commit that built it, and this repository's commit.
-8. **Later: refresh the machinery.** `bash scripts/update_from_template.sh` overwrites the CI file, the scripts,
+9. **Later: refresh the machinery.** `bash scripts/update_from_template.sh` overwrites the CI file, the scripts,
    `requirements.txt` and `.gitignore` from the latest finrep template, keeps your `BUDGET_REPO_URL` and `VAULT_*`
    settings, and never touches `finrep.toml`, the tables or `ua/`. Review `git diff --cached`, then commit.
 

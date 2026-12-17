@@ -36,6 +36,7 @@ actuals = "data/actuals.csv"
 payroll = "data/payroll.csv"
 encumbrances = "data/encumbrances.csv"
 control_totals = "data/control_totals.csv"
+history = "history"               # one snapshot per report month, written by the build and committed (EAC trend)
 out = "out"
 
 [budget]                           # the pdmbomgen budget tables (cost model of record for hardware)

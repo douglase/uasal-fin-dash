@@ -17,9 +17,15 @@ Outputs under ``<project>/out/`` (git-ignored by default)
     The report tables as CSV, for people who want the numbers without the notebook.
 ``checks.md`` / ``checks.json``
     Every check with its numbers (the receipts); safe to share (aggregates only).
+``tables/history.csv``, ``tables/runway.csv``, ``tables/variance_by_month.csv``
+    The headline numbers of every report in the history, cost against funding by month, and the
+    cumulative variance per work element and month (F16, F18, F19).
 ``meta.json``
     Provenance: input hashes, as-of, finrep's version and commit (:func:`code_version`), the
     project repository's commit (:func:`data_commit`), pdmbomgen upstream commit, build time.
+
+With ``[paths] history``, :func:`build` also writes the as-of month's snapshot into the project's
+history folder, outside ``out/``, to be committed with the project's data (:mod:`finrep.history`).
 """
 
 from __future__ import annotations
@@ -37,6 +43,7 @@ import pandas as pd
 from finrep import controls as C
 from finrep import diagnose as D
 from finrep import forecast as F
+from finrep import history as H
 from finrep import pdmbom as B
 from finrep import tables as T
 from finrep.actuals import _salt, person_key
@@ -445,7 +452,11 @@ def _write_outputs(
     meta: dict,
     trace: D.Trace,
 ) -> None:
-    """Write ``fact_cost.csv``, ``hardware.csv``, ``tables/``, the checks and ``meta.json``."""
+    """Write ``fact_cost.csv``, ``hardware.csv``, ``tables/``, the checks and ``meta.json``.
+
+    With ``[paths] history``, also write this month's snapshot into the project's history folder
+    (:mod:`finrep.history`), unless a non-waivable check failed.
+    """
     out = project.out_dir
     fact.to_csv(out / "fact_cost.csv", index=False)
     if open_pos is not None:
@@ -468,6 +479,15 @@ def _write_outputs(
             out / "tables" / f"{name}.csv",
             index=name not in ("T6", "T7", "T7_changes", "workforce", "monthly", "eac_by_fy"),
         )
+    runway, _ = T.funding_runway(fact, project)
+    runway.to_csv(out / "tables" / "runway.csv", index=False)
+    T.variance_by_month(fact, project).to_csv(
+        out / "tables" / "variance_by_month.csv", index=False
+    )
+    snap = H.snapshot(fact, project)
+    if not meta["failed"]:  # a report that would be wrong is not remembered
+        H.write(project, snap)
+    H.trend(H.read(project, snap), project).to_csv(out / "tables" / "history.csv", index=False)
     C.write_checks(results, meta, out)
     (out / "meta.json").write_text(json.dumps(meta, indent=1, default=str))
     trace.step(f"wrote {out}", [])

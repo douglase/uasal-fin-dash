@@ -23,6 +23,7 @@
   - [pdmbomgen bridge](/guide/pdmbomgen-bridge.md)
   - [Forecast and estimate at completion](/guide/forecast-and-eac.md)
   - [Cost risk (Monte Carlo)](/guide/cost-risk.md)
+  - [Report history and trend](/guide/history.md)
   - [Checks and waivers](/guide/checks-and-waivers.md)
   - [Privacy](/guide/privacy.md)
   - [Reports and notebooks](/guide/reports.md)

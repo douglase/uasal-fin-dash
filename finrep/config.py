@@ -691,14 +691,15 @@ def _load_tables(p: Project) -> None:
 
 
 def _check_enumerations(p: Project) -> None:
-    """Check ``object_codes.eoc``, ``changes.status`` and ``team_map`` shares (rule R7).
+    """Check ``object_codes.eoc``, ``changes.status``, ``team_map`` shares and funding months (R7).
 
     Parameters
     ----------
     p : Project
         Its loaded tables are checked; issues go to :attr:`Project.issues`. ``eoc`` must be in
         :data:`EOC_ENUM`, ``status`` in :data:`CHANGE_STATUSES`, and a person split across
-        ``team_map`` rows needs ``alloc_pct`` (see :func:`team_map_shares`).
+        ``team_map`` rows needs ``alloc_pct`` (see :func:`team_map_shares`). The optional
+        ``funding.available_from`` is ``YYYY-MM`` or blank.
     """
     oc = p.tables.get("object_codes")
     if oc is not None:
@@ -713,6 +714,17 @@ def _check_enumerations(p: Project) -> None:
     tm = p.tables.get("team_map")
     if tm is not None and len(tm):
         p.issues.extend(team_map_shares(tm)[1])
+    fu = p.tables.get("funding")
+    if fu is not None and "available_from" in fu.columns:
+        bad = []
+        for v in fu["available_from"]:
+            try:
+                if str(v).strip() and not 1 <= parse_month(str(v).strip())[1] <= 12:
+                    bad.append(v)
+            except (ValueError, ConfigError):
+                bad.append(v)
+        if bad:
+            p.issues.append(Issue("R7", "funding", f"available_from is not YYYY-MM: {bad}"))
 
 
 def _check_chargeable(p: Project, wbs: pd.DataFrame) -> None:

@@ -11,8 +11,9 @@ _Generated from the numpydoc docstrings by `tools/build_api_docs.py`; do not edi
 | [`finrep.config`](finrep.config.md) | Project configuration (`finrep.toml`) and fiscal-period helpers for the generic pipeline. |
 | [`finrep.controls`](finrep.controls.md) | Checks with receipts for the generic (ledger) pipeline. |
 | [`finrep.diagnose`](finrep.diagnose.md) | Step-by-step diagnostics for `finrep build -c ... --verbose` (P67). |
-| [`finrep.figures`](finrep.figures.md) | Figures F1-F15 as Vega-Altair charts (plan §2.2), following the dataviz method. |
+| [`finrep.figures`](finrep.figures.md) | Figures F1-F19 as Vega-Altair charts (plan §2.2), following the dataviz method. |
 | [`finrep.forecast`](finrep.forecast.md) | Estimate-to-complete and plan rows (plan §6.1, §6.3, §3.11; milestones M5-M6). |
+| [`finrep.history`](finrep.history.md) | The report history: what each month's report said, kept so the next one can compare. |
 | [`finrep.ingest_ua_raw`](finrep.ingest_ua_raw.md) | Direct UA Analytics export loader: PLACEHOLDER (decision P10). |
 | [`finrep.init_inputs`](finrep.init_inputs.md) | `finrep init-inputs`: build the UA workbook pipeline's control workbook from its seed tables. |
 | [`finrep.ledger`](finrep.ledger.md) | Generic ledger adapter: long-format CSV extracts -> `fact_cost` actuals and encumbrances. |

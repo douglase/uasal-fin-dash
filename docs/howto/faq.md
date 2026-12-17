@@ -25,6 +25,19 @@ A team with fewer than three people (the `min_cell_headcount` setting) would rev
 hides those dollars and, if needed, the next-smallest team's too, so that nobody can recover the hidden figure by
 subtracting from the total. Full-time equivalents (FTE) are still shown, and a headcount under three prints as `<3`.
 
+## How does the report know what last month's estimate was?
+
+From the report history: one small file per monthly report, `history/<year>-<month>.csv`, that the build writes and
+the project keeps with its other files. This month's report reads the earlier files to draw the trend (F16) and to
+explain the change since the last report (F17). If the files are not kept, the report still builds; it shows no
+trend and says why.
+
+## The project is funded for the year. Why does the report say the funding runs out?
+
+The funding runway (F18) compares cost with funding month by month. If an increment is entered with the month it
+arrives, and the cost gets there first, the months in between are unfunded even though the year as a whole is
+covered. If the report is wrong about when the money arrives, correct `available_from` in `funding.csv`.
+
 ## Why are open purchase orders not part of the cost?
 
 Because they are not cost yet. NASA's reporting rules call them unfilled orders and ask for them as management

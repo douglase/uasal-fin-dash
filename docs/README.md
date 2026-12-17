@@ -16,7 +16,7 @@ One [**monthly cost report**](example/ledger_cost_report.html ':ignore') in two 
 
 | Part | Who reads it | What it answers |
 |---|---|---|
-| **A. At a glance** (one page) | performer and customer management | Will it cost more than planned? Where is the variance, and why? Is it funded? What decisions are needed this month? |
+| **A. At a glance** (one page) | performer and customer management | Will it cost more than planned? Has the estimate moved since last month, and what moved it? Where is the variance, and why? Is it funded, and through which month? What decisions are needed this month? |
 | **B–J. The detail** | the customer's financial management office and the project office | What did the project spend this month and to date, by element of cost and by work element? What will the rest cost, and when? Every variance with its explanation, the hardware by specification, the workforce, and the data-quality ledger. |
 
 A second page, [**Budget by WBS**](example/ledger_budget_report.html ':ignore'), lists the complete budget by work

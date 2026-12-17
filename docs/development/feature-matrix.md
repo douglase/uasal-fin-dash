@@ -1,8 +1,8 @@
 # Design: cost-control feature matrix
 
 _What project cost control and reporting practice asks for, what finrep does about each practice today, and which
-additions are proposed next. The matrix describes the code as of decision P80; the ranking is a proposal, not a
-commitment, and nothing in it is implemented until a decision-log row says so._
+additions are proposed next. The matrix describes the code as of decision P81; the ranking is a proposal, not a
+commitment, and an addition is implemented only once a decision-log row says so. Additions 1, 6 and 7 are (P81)._
 
 ## Scope of the review
 
@@ -61,7 +61,7 @@ practice today, or `—` where the report gives a table or a check only. Table, 
 | Documented exceptions, approved by management | GAO Green Book | **Yes** | optional waivers, with the report marked `DRAFT` until approved | — |
 | Open commitments shown apart from cost | NPR 9501.2E (column 10) | **Yes** | encumbrance rows, the open purchase order list, check PO1 | F7 |
 | Protect personal pay in shared reports | FCSM Working Paper 22 | **Yes** | salted person keys, complementary small-cell suppression | — |
-| Prior-period adjustments and cost transfers reported | 2 CFR 200; NPR 9501.2E | Partly | UA2 lists changes to closed periods between downloads (UA Analytics adapter only); no view of transfers in the report | — |
+| Prior-period adjustments and cost transfers reported | 2 CFR 200; NPR 9501.2E | Partly | UA2 lists changes to closed periods between downloads (UA Analytics adapter only); the bridge (F17) shows their total since the last report as *restated*; no list of the transfers | F17 |
 | Accrue cost incurred but not yet posted | NPR 9501.2E (accrual basis, section 3.3.2.1); EIA-748 | No | actuals are what the ledger has posted; a subaward that invoices a quarter late understates cost until then | — |
 
 ### Baseline, budget and change control
@@ -83,7 +83,7 @@ practice today, or `—` where the report gives a table or a check only. Table, 
 | Cumulative plan against actual | NPR 9501.2E; EIA-748 | **Yes** | columns 7a to 7d; the S-curve with its five parts | F1 |
 | Variance thresholds, each breach explained | NPR 9501.2E; EIA-748 | **Yes** | month, cumulative and at-completion variances; T6 with cause, impact and corrective action | F8 |
 | Variance by work element | EIA-748 | **Yes** | T2 and the budget-by-WBS page | F11, F9, F10 |
-| Variance by work element over time | EIA-748 (trend analysis) | Partly | cumulative cost per element is drawn; the variance against plan per element and month is not | — |
+| Variance by work element over time | EIA-748 (trend analysis) | **Yes** | cumulative variance against plan per element and month, as a share of the element's budget (`variance_by_month`) | F19 |
 | Progress measured independently of spending (earned value, CPI, SPI) | EIA-748; GAO-20-195G | No | percent complete is cost spent over estimate at completion, which reads 100% for any project that has spent its estimate | — |
 | To-complete performance index; an independent estimate from performance to date | EIA-748; GAO-20-195G | No | — | — |
 | Milestones, planned against actual | NPR 7120.5; GAO-16-89G | Partly | `milestones.csv` printed as a table in section I; no baseline date kept apart from the current date, no link to cost | — |
@@ -97,10 +97,10 @@ practice today, or `—` where the report gives a table or a check only. Table, 
 | Bottom-up estimate to complete | NPR 9501.2E; GAO-20-195G | **Yes** | labor in FTE at each person's trailing rate, non-labor as entered, hardware from pdmbomgen with a floor at spent plus on order, indirect by rate | F1, F2 |
 | Time-phased estimate to complete | NF 533Q | **Yes** | T3: three months, three quarters, fiscal years | F2 |
 | Estimate maturity by item | NASA Cost Estimating Handbook | **Yes** | Quote, ROM or WAG per specification; stale estimates flagged (F23) | F5 |
-| Cross-check the estimate by a second method | GAO-20-195G | Partly | the labor run rate (F32) against the detailed labor forecast; nothing for the whole project | — |
+| Cross-check the estimate by a second method | GAO-20-195G | Partly | the labor run rate (F32) against the detailed labor forecast; the whole project at its run rate on the funding runway, but no second estimate at completion | F18 |
 | Staffing plan against actual | NASA Project Planning and Control Handbook; NPR 9501.2E (workforce lines) | Partly | FTE by team, history then forecast; the baseline holds dollars only, so there is no planned FTE to compare with | F3, F4 |
-| History of the estimate at completion, report over report | NASA Project Planning and Control Handbook; GAO-20-195G | No | every build overwrites `out/`; no report can say what last month's estimate was | — |
-| Explain what moved the estimate since the last report | NPR 9501.2E (remarks) | No | narratives explain the variance against budget, not the change since last month | — |
+| History of the estimate at completion, report over report | NASA Project Planning and Control Handbook; GAO-20-195G | **Yes** | one snapshot per report month, committed with the project's data (`[paths] history`); the estimate, budget and funding in every report | F16 |
+| Explain what moved the estimate since the last report | NPR 9501.2E (remarks) | **Yes** | the change since the report before, split exactly into the closed months against their forecast, the forecast for the months ahead, and earlier months restated, by part of cost and by work element | F17 |
 | Rates that change by year (fringe, indirect, escalation) | 2 CFR 200; institutional rate agreements | Partly | `rates.csv` is by fiscal year but prices only people without recent pay; each `[[indirect]]` rate is one number for the whole project | — |
 | Forecast accuracy (was last month's 8a right?) | GAO-20-195G | No | — | — |
 | What-if scenarios (a slip, a staffing change) | NASA Cost Estimating Handbook | No | editing the forecast files and rebuilding | — |
@@ -114,7 +114,7 @@ practice today, or `—` where the report gives a table or a check only. Table, 
 | A bound to read the spread against | — | **Yes** | the all-uncertainties-realized curve | F12 to F15 |
 | Discrete risks: likelihood, cost and schedule consequence, owner | NPR 8000.4; NASA Risk Management Handbook | No | uncertainty is a range on each item; an event that either happens or does not has no place to go | — |
 | Risk exposure set against the reserve | NPR 7120.5; NSF Research Infrastructure Guide | No | the confidence of finishing within budget and within funding is given; there is no reserve to compare with | — |
-| Confidence level tracked over time | NASA Cost Estimating Handbook | No | needs the report history | — |
+| Confidence level tracked over time | NASA Cost Estimating Handbook | No | the report history does not hold the cost-risk percentiles yet: they are computed when the report runs, not by the build | — |
 | Joint cost and schedule confidence level | NPR 7120.5 (large projects only) | No | no schedule model | — |
 
 ### Funding, commitments and procurement
@@ -125,7 +125,7 @@ practice today, or `—` where the report gives a table or a check only. Table, 
 | Open purchase orders, tied to the ledger | institutional policy | **Yes** | the largest open orders with the balance available on each; PO1 | F7 |
 | Hardware status by procurement | NPR 9501.2E | **Yes** | T5: estimate, invoiced, on order and remaining per specification | F5 |
 | Procurement schedule: need date, quote, order, delivery | GAO-16-89G | Partly | `Need By` phases the money; dates of quote, order and receipt are in the data but are not shown as a schedule | — |
-| Burn rate and the month the funding runs out | grant practice | Partly | the shortfall is found by fiscal year, not by month; no runway figure | — |
+| Burn rate and the month the funding runs out | grant practice | **Yes** | cumulative cost against funding by month, at the forecast and at the run rate of the last closed months; an increment can carry the month it arrives (`available_from`) | F18 |
 | Cost and obligations against the funding plan; unspent funding carried over | NASA Project Planning and Control Handbook | No | — | — |
 | Cost share, effort commitments, the period of performance | 2 CFR 200 | No | `period_end` bounds the forecast and nothing else | — |
 
@@ -146,15 +146,16 @@ practice today, or `—` where the report gives a table or a check only. Table, 
 |---|---|---|---|
 | Cost collection and data integrity | 7 | 1 | 1 |
 | Baseline, budget and change control | 3 | 2 | 2 |
-| Performance measurement | 3 | 2 | 4 |
-| Forecasting | 3 | 3 | 4 |
+| Performance measurement | 4 | 1 | 4 |
+| Forecasting | 5 | 3 | 2 |
 | Risk | 3 | 0 | 4 |
-| Funding, commitments and procurement | 3 | 2 | 2 |
+| Funding, commitments and procurement | 4 | 1 | 2 |
 | Reporting | 5 | 1 | 0 |
 
-finrep is strongest where the form is prescriptive: collecting cost, checking it, and laying it out. The gaps cluster
-in three places: nothing is remembered from one report to the next, there is no reserve, and the schedule is a table
-of dates with no connection to the money.
+finrep is strongest where the form is prescriptive: collecting cost, checking it, and laying it out. Before P81 the
+gaps clustered in three places: nothing was remembered from one report to the next, there was no reserve, and the
+schedule was a table of dates with no connection to the money. P81 closed the first. The reserve and the schedule
+remain.
 
 ## Proposed additions, ranked
 
@@ -181,13 +182,13 @@ more heavily than new code.
 
 | Rank | Addition | Effect | Complexity | New inputs | What the reader sees |
 |---|---|---|---|---|---|
-| 1 | **History of the estimate, and a bridge from last month** | 5 | 2 | none | A line chart of budget, estimate at completion, P50 and P70 by report month. A waterfall from last month's estimate to this month's: actuals against what was forecast for the month, hardware estimate changes, staffing changes, rate changes. |
+| 1 | **History of the estimate, and a bridge from last month** (implemented, P81) | 5 | 2 | none | F16: budget, estimate at completion and funding by report month. F17: a waterfall from last month's estimate to this month's, by cause and part of cost. Not yet: P50 and P70 on the trend, and the bridge's forecast step split into hardware estimates, staffing and rates. |
 | 2 | **Reserve burn-down, with liens and threats** | 5 | 3 | a reserve line; `liens.csv` | Reserve remaining as a share of the cost to go, by month, against a guideline line. Under it, bars for liens (expected draws) and threats (possible draws) against what is left. |
 | 3 | **Milestone trend, and the cost of a month of slip** | 4.5 | 2.5 | a baseline date per milestone | A milestone trend chart: each milestone's forecast date at each report month, so a slipping milestone is a rising line. A tile: what one more month before delivery costs at the current burn rate. |
 | 4 | **Staffing against plan** | 4 | 2 | planned FTE in the baseline | The planned FTE line on F3 and F4. Labor variance split into *more or fewer people* and *a different rate*. |
 | 5 | **Procurement timeline** | 4 | 2.5 | quote and delivery dates in `costs.csv` (optional) | One row per specification on a time axis: needed, quoted, ordered, delivered, invoiced, with late items marked and the dollars still at ROM or WAG maturity shaded. |
-| 6 | **Funding runway** | 3 | 1 | optional month on `funding.csv` rows | A funding step line on the S-curve and a tile: the month the money runs out at the forecast and at the run rate. |
-| 7 | **Variance heat map** | 3 | 1.5 | none | Work elements by month, colored by cumulative variance against plan on a diverging scale: where an overrun started and whether it is growing. |
+| 6 | **Funding runway** (implemented, P81) | 3 | 1 | optional month on `funding.csv` rows | F18: the funding step line against cumulative cost at the forecast and at the run rate, and a tile: the month the project is funded through. |
+| 7 | **Variance heat map** (implemented, P81) | 3 | 1.5 | none | F19: work elements by month, colored by cumulative variance against plan on a diverging scale: where an overrun started and whether it is growing. |
 | 8 | **Milestone-weighted earned value** | 4 | 4 | a work element and a budget weight per milestone | An earned line on the S-curve; cost and schedule performance indices by month; an estimate at completion from performance to date beside the bottom-up one. |
 | 9 | **Discrete risks in the Monte Carlo** | 3.5 | 3.5 | `risks.csv` | A likelihood-by-consequence grid; expected exposure against the reserve; risks drawn as events in the cost-risk trials. |
 | 10 | **Rates by fiscal year** | 3 | 2 | dated rates in `finrep.toml` | A table. The estimate changes; no chart. |
@@ -199,11 +200,11 @@ more heavily than new code.
 
 ### Why this order
 
-**1. History of the estimate, and a bridge from last month.** This is the cheapest addition and the one everything
-else leans on. Today each build overwrites the last, so the report cannot say that the estimate rose $40,000 since
-October, which is the first thing a manager asks. The addition keeps the headline numbers of each report
-(estimate, budget, funding, confidence, by work element and part of cost) in a small table that the data
-repository commits, or rebuilds from its own git history. The trend line and the waterfall are then ordinary charts.
+**1. History of the estimate, and a bridge from last month.** *Implemented (P81).* This is the cheapest addition
+and the one everything else leans on. Before it, each build overwrote the last, so the report could not say that
+the estimate rose $40,000 since October, which is the first thing a manager asks. The addition keeps the headline
+numbers of each report (estimate, budget, funding, by work element and part of cost) in a small file per month
+that the data repository commits. The trend line and the waterfall are then ordinary charts.
 The waterfall matters as much as the line: it separates *we spent more than we said we would this month* from *we
 changed our minds about the future*, which call for different actions. Complexity is in the persistence, which is
 new for finrep, and in the rule for a rebuilt month. Items 2, 3, 9 and 11 reuse the same store.
@@ -268,9 +269,10 @@ with several new inputs to maintain.
 
 | Step | Additions | What it gives |
 |---|---|---|
-| A | 1, 6, 7 | the report remembers; three new charts; no new input files |
+| A (done, P81) | 1, 6, 7 | the report remembers; four new charts; no new input files |
 | B | 3, 4, 5 | schedule and staffing in the same picture as cost; a few optional columns |
 | C | 2, 9 | a reserve, and what threatens it; two new tables for the manager to keep |
 | D | 8, 10, 11 | independent progress measurement, for a project ready to maintain it |
 
-Step A is useful alone. Each later step assumes the report history of step A.
+Step A is useful alone and is in place. Each later step builds on its report history
+([Report history and trend](../guide/history.md)).

@@ -19,9 +19,15 @@ Outputs under `<project>/out/` (git-ignored by default)
     The report tables as CSV, for people who want the numbers without the notebook.
 `checks.md` / `checks.json`
     Every check with its numbers (the receipts); safe to share (aggregates only).
+`tables/history.csv`, `tables/runway.csv`, `tables/variance_by_month.csv`
+    The headline numbers of every report in the history, cost against funding by month, and the
+    cumulative variance per work element and month (F16, F18, F19).
 `meta.json`
     Provenance: input hashes, as-of, finrep's version and commit (`code_version`), the
     project repository's commit (`data_commit`), pdmbomgen upstream commit, build time.
+
+With `[paths] history`, `build` also writes the as-of month's snapshot into the project's
+history folder, outside `out/`, to be committed with the project's data (`finrep.history`).
 
 ## Functions
 

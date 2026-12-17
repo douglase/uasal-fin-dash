@@ -78,13 +78,25 @@ report will not flag it.
 
 The report opens with one page for leadership.
 
-- **Six tiles**: budget (9b), EAC (9a), VAC (9b − 9a), percent complete, funding gap, and open commitments (10).
+- **Eight tiles**: budget (9b), EAC (9a), VAC (9b − 9a), percent complete, funding gap, open commitments (10),
+  the change in the EAC since the last report, and the month the project is funded through.
 - **F1, the S-curve.** The chart shows cumulative plan (gray), cumulative actual (blue), and the projected EAC
   (dashed) against the budget line. If the dashed total ends above the budget line, the project is projecting an
   overrun. Five more curves sit under the total and add up to it: **labor** (direct labor and fringe), **hardware**
   (subcontracts, materials, and equipment), **indirect** (overhead and general and administrative cost, G&A),
   **travel**, and **other direct** costs. Each is solid to the as-of month and dashed for the forecast, so a reader
   sees which part is driving the shape.
+- **Is the estimate moving? F16 and F17.** F16 draws the estimate at completion, the budget and the funding as each
+  monthly report gave them, one point per report. A single report can look healthy with the estimate just under
+  the budget; the same estimate after four months of rising is a different message, and this is the chart that
+  shows it. F17 then explains the change since the last report as a waterfall, from that report's estimate at the
+  top to this one's at the bottom. Each bar is one cause, red for an increase and blue for a decrease, and there
+  are two kinds. *Spent in the month, against its forecast* means the month that just closed cost more or less than
+  the last report expected. *Forecast for the months ahead* means the plan for the future changed: a new quote, a
+  staffing change, a later need-by date. The first asks what happened; the second asks who decided. A third kind,
+  *restated*, appears when cost was transferred or corrected in a month the last report had already closed. The
+  bars add up to the change exactly. Under the chart, collapsed, are the change per work element and the figures of
+  every report in the history. A project's first report has nothing to compare with and says so.
 - **F8, variance drivers**, with the project manager's remark on each at-completion variance that breached the
   thresholds.
 - **Decisions requested.** The software writes this list from the checks: funding to ask for, findings to resolve,
@@ -109,10 +121,21 @@ The report opens with one page for leadership.
    its tick is projected to overrun. Hover a bar for its figures. Below the chart, collapsed, the same elements are laid
    out exactly as NASA Form 533M, columns 6 to 10, with the form's headings, in whole dollars. The
    project chooses the depth per element, so a reader sees the level the project manages at, not every leaf.
-3. **D. T6, variances and remarks.** Every threshold breach, with the project manager's *cause, impact, and corrective
+3. **D. T6, variances and remarks.** The section opens with **F19**, a heat map: one row per work element, one
+   column per month, each cell colored by how far the element's cost to date stands from its plan to date, as a
+   share of the element's budget. Red is over plan, blue is under, gray is on plan. Read along a row to see when an
+   overrun started and whether it is growing or was a one-time step; read down the as-of column (the dotted line)
+   for where the project stands today. Right of the line the cost is the forecast, so the last column is the
+   variance at completion. Hover a cell for its dollars. Then the table: every threshold breach, with the project manager's *cause, impact, and corrective
    action*. A blank remark means an explanation is still owed.
 4. **E. T3, time-phased estimate to complete** (modeled on the quarterly form, NF 533Q, with finrep's own periods): the next three months, the next three
-   quarters, then fiscal years. **F6** and its table set the EAC in each fiscal year against the funding available,
+   quarters, then fiscal years. **F18**, the funding runway, sets cumulative cost against the funding available
+   month by month. The black step line is the funding, rising in the month each increment arrives; the blue line
+   is cost, solid to the as-of month and dashed for the forecast; the orange dashed line is the *run rate*, what
+   the project would spend if every coming month cost the average of the last three. Where the blue line crosses
+   above the black one, marked with a ring, the money runs out: the month is on the *Funded through* tile and
+   under **Decisions requested**. If the orange line crosses earlier than the blue one, the forecast is counting on
+   spending slowing down, which is worth a second look. **F6** and its table set the EAC in each fiscal year against the funding available,
    cumulatively. A *shortfall* means the project will run out of money before it runs out of work unless funding is
    added.
 5. **F. T5, hardware by specification.** Straight from the engineering budget (pdmbomgen): what each procurement was
@@ -194,6 +217,10 @@ the `Uncertainty` column of engineering's `costs.csv`. Labor is shown only for g
 - **Element of cost**: the accountant's categories (labor, materials, and so on). **Work element (WBS)**: the project's
   categories, what the money built. Every dollar has both, which is why the two views always add to the same total.
 - **FTE-month**: one person working full time for one month (173.33 hours).
+- **Report history**: one small file per monthly report, kept with the project's files, holding that report's
+  headline numbers. It is how this month's report knows what last month's said.
+- **Run rate**: the average monthly cost of the last three closed months, assumed to continue.
+- **Runway**: how long the funding available lasts at the forecast or at the run rate.
 - **Waivable and non-waivable**: a waivable failure is a disagreement with an outside reference (the ledger's control
   total, the hardware budget's total); it is listed and the report goes out. A non-waivable failure is an internal
   inconsistency; nothing goes out until it is fixed.

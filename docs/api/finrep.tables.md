@@ -31,6 +31,8 @@ columns 7 to 10 with the form's definitions (decision P73; each column's trace i
 |---|---|
 | [`cum_by_wbs`](#cum_by_wbs) | Cumulative cost per leaf WBS element and month. |
 | [`eac_by_fy`](#eac_by_fy) | Actuals through the as-of month plus forecast beyond it, per reporting fiscal year. |
+| [`funding_by_month`](#funding_by_month) | Return the funding available, by the month each `funding.csv` row becomes available. |
+| [`funding_runway`](#funding_runway) | Set cumulative cost against cumulative funding month by month, and find where it runs out. |
 | [`monthly_series`](#monthly_series) | Per-month actual, forecast and plan totals with cumulative columns (F1 and F2 inputs). |
 | [`nf533m`](#nf533m) | T2 laid out as NASA Form 533M (SEP 11), columns 6 to 10, in whole dollars. |
 | [`open_encumbrances`](#open_encumbrances) | Σ encumbrance transactions through the as-of month = open commitments (T1 footer, F7). |
@@ -48,6 +50,7 @@ columns 7 to 10 with the form's definitions (decision P73; each column's trace i
 | [`t8`](#t8) | T8: the data-quality ledger from `checks.json`. |
 | [`top_expenses`](#top_expenses) | Return the `n` largest expense lines in a window, with payroll rolled up per team. |
 | [`top_wbs`](#top_wbs) | Leaf WBS codes that together make up at least `share` of the EAC, largest first. |
+| [`variance_by_month`](#variance_by_month) | Cumulative variance against plan per work element (`report_in_t2` depth) and month. |
 | [`wbs_budget`](#wbs_budget) | Return the budget by WBS: every element of `wbs.csv`, leaf costs rolled up to ancestors. |
 | [`workforce`](#workforce) | Long workforce table by team and month: headcount, FTE-months and labor $. |
 
@@ -85,6 +88,40 @@ finrep.tables.eac_by_fy(fact: 'pd.DataFrame', project: 'Project') -> 'pd.Series'
 ```
 
 Actuals through the as-of month plus forecast beyond it, per reporting fiscal year.
+
+### funding_by_month
+
+```python
+finrep.tables.funding_by_month(project: 'Project') -> 'pd.DataFrame'
+```
+
+Return the funding available, by the month each `funding.csv` row becomes available.
+
+A row lands in its `available_from` month (`YYYY-MM`, an optional column) or, without
+one, in the first month of its reporting fiscal year. A row available before `period_start`
+lands in the first month; one available after `period_end` is left out and counted.
+
+**Returns**
+
+- **pandas.DataFrame**: `period_ord, month, funding, cum_funding` for every month of the project. The frame's `attrs["later"]` is the funding that becomes available after `period_end`.
+
+### funding_runway
+
+```python
+finrep.tables.funding_runway(fact: 'pd.DataFrame', project: 'Project') -> 'tuple[pd.DataFrame, dict]'
+```
+
+Set cumulative cost against cumulative funding month by month, and find where it runs out.
+
+Two cost lines are compared with the funding of `funding_by_month`: the report's own
+(actual through the as-of month, the forecast after it) and the **run rate**, the average
+total cost of the last `[forecast] run_rate_months` closed months (3 unless set) held every
+month after the as-of month. Open purchase orders are not cost and are not counted.
+
+**Returns**
+
+- **monthly** (*pandas.DataFrame*): `period_ord, month, phase, funding, cum_funding, cum_cost, cum_run_rate, gap`; `cum_run_rate` is NaN before the as-of month, and `gap` is `cum_cost − cum_funding` where positive, else 0.
+- **summary** (*dict*): `funding` (available within the project's months), `funding_later` (after `period_end`), `run_rate` (USD per month) and `run_rate_months`; for the forecast, `short_month` (the first month cumulative cost exceeds cumulative funding, or `""`), `short_ord`, `funded_through` (the month before it, or the last month of the project), `max_gap` and `max_gap_month`; for the run rate, `rr_short_month`, `rr_short_ord` and `rr_funded_through`; `months_left` is the number of months after the as-of month before the forecast runs out (None when it never does).
 
 ### monthly_series
 
@@ -293,6 +330,21 @@ finrep.tables.top_wbs(budget: 'pd.DataFrame', share: 'float' = 0.8, cap: 'int' =
 Leaf WBS codes that together make up at least `share` of the EAC, largest first.
 
 At most `cap` codes.
+
+### variance_by_month
+
+```python
+finrep.tables.variance_by_month(fact: 'pd.DataFrame', project: 'Project') -> 'pd.DataFrame'
+```
+
+Cumulative variance against plan per work element (`report_in_t2` depth) and month.
+
+The heat map F19's data. Cost is actual through the as-of month and the forecast after it, so
+the last month's variance is the variance at completion (9b − 9a).
+
+**Returns**
+
+- **pandas.DataFrame**: `wbs, title, label, period_ord, month, phase, cum_plan, cum_cost, variance, budget, variance_pct` in WBS code order, then month. `variance` is `cum_plan − cum_cost` (negative = over plan, the sign of VAC); `budget` is the element's 9b and `variance_pct` the variance as a percentage of it, NaN for an element with no budget.
 
 ### wbs_budget
 
