@@ -34,5 +34,6 @@
   - [Contributing](/development/contributing.md)
   - [Testing](/development/testing.md)
   - [Documentation](/development/docs.md)
+  - [Design: cost-control feature matrix](/development/feature-matrix.md)
   - [Decision log](/development/decisions.md)
   - [Changelog](/CHANGES.md)

@@ -10,7 +10,7 @@ file you read on GitHub. The published site adds generated content.
 | `docs/README.md`, `docs/howto/` | the landing page and how-to pages for managers and analysts | hand-written |
 | `docs/guide/` | the user guide (narrative, astropy-style) | hand-written |
 | `docs/api/` | the API reference, one page per module | **generated** by `tools/build_api_docs.py` from numpydoc docstrings (committed so GitHub renders it too) |
-| `docs/development/` | these pages | hand-written |
+| `docs/development/` | these pages | hand-written; `img/feature-ranking.svg` is **generated** by `tools/make_feature_chart.py` (committed) |
 | `docs/vendor/` | docsify 4.13.1 and Prism 1.29.0, MIT, copied from pdmbomgen's vendored set (no CDN, no fonts) | vendored |
 | `_site/example/` | the compiled Carruthers reports, checks, WBS dictionary and pdmbomgen pages | **generated** by `scripts/build_site.sh` |
 | `_site/CHANGES.md` | the changelog | copied |

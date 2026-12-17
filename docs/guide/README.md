@@ -25,6 +25,9 @@ in order of importance:
    isolated in an adapter that produces `fact_cost` columns. Three ship: the University of Arizona monthly financial workbook
    (the original), a generic ledger-CSV adapter, and the raw UA Analytics reports feeding the generic pipeline.
 
+What these rules cover, set against wider cost-control practice, and what is proposed next, is in the
+[cost-control feature matrix](../development/feature-matrix.md).
+
 ## Package layout
 
 | Module | Role |

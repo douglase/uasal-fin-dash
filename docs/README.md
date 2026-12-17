@@ -74,4 +74,6 @@ structure works whether the funding is federal, private, or internal.
 The work breakdown structure uses the NASA standard Level 2 elements (NPR 7120.5) with MIL-STD-881 payload elements
 beneath them. Data-reliability practice follows GAO-20-283G. The controls follow the GAO Green Book. Published labor
 figures use small-cell suppression (FCSM Statistical Policy Working Paper 22) so that no individual's pay can be
-inferred. The design decisions are in the [decision log](development/decisions.md).
+inferred. The design decisions are in the [decision log](development/decisions.md). The
+[cost-control feature matrix](development/feature-matrix.md) sets the report against wider cost-control practice and
+ranks the additions proposed next.

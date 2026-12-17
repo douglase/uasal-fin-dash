@@ -7,6 +7,10 @@ Dates are ISO; decision ids (`P<n>`) refer to the [decision log](docs/developmen
 
 ### New Features
 
+- The documentation has a **cost-control feature matrix** (`docs/development/feature-matrix.md`): each cost-control and
+  reporting practice from the NASA, GAO, NSF and Uniform Guidance sources, whether finrep implements it and which chart
+  shows it, and a ranked proposal of fifteen additions by effect on cost control and complexity added, with a chart
+  (`tools/make_feature_chart.py`). Documentation only; no behavior changes (decision P80).
 - The code is published at `douglase/uasal-fin-dash`, formatted and linted with ruff (PEP 8 at 99 columns,
   numpydoc docstrings), with a `lint` job and a 90% coverage floor in CI (decision P79).
 - Every cost-risk chart carries the **all uncertainties realized** curve: each item at its point estimate plus its
