@@ -31,7 +31,7 @@ chart, and a table next to every chart in the notebooks.
 
 | Function | Figure |
 |---|---|
-| `f1_scurve` | cumulative plan, total actual then EAC, and its five parts: labor, hardware, indirect, travel, other direct (solid history, dashed forecast), budget rule, as-of rule |
+| `f1_scurve` | cumulative plan, total actual then EAC, and its five parts: labor, hardware, indirect, travel, other direct (solid history, dashed forecast), budget rule, as-of rule; with `initial=` (`finrep.history.initial_projection`), the first report's cumulative curve as a dotted line |
 | `f2_monthly_eoc` | monthly cost by element of cost; forecast lighter |
 | `f4_teams`, `f3_overall` | every team's FTE-months on one full-width chart (fixed color and dash per team; forecast lighter; click highlights a team); all teams summed: FTE-months and headcount |
 | `f5_hardware` | remaining by spec, colored by estimate maturity |

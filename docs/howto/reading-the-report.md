@@ -85,7 +85,10 @@ The report opens with one page for leadership.
   overrun. Five more curves sit under the total and add up to it: **labor** (direct labor and fringe), **hardware**
   (subcontracts, materials, and equipment), **indirect** (overhead and general and administrative cost, G&A),
   **travel**, and **other direct** costs. Each is solid to the as-of month and dashed for the forecast, so a reader
-  sees which part is driving the shape.
+  sees which part is driving the shape. Once the project has a report history, a black dotted line gives the
+  **initial projection**: the cumulative cost the first report in the history held for every month, ending at that
+  report's estimate at completion. The gap between it and the blue line is how far the project has moved from where
+  it first expected to go, and the month the two part is when that started.
 - **Is the estimate moving? F16 and F17.** F16 draws the estimate at completion, the budget and the funding as each
   monthly report gave them, one point per report. A single report can look healthy with the estimate just under
   the budget; the same estimate after four months of rising is a different message, and this is the chart that
@@ -191,7 +194,9 @@ stated uncertainty, and adds what is already spent. Read it in this order:
 - **Labor and hardware** (F12): one faint line per trial, the estimate in bold. The lines agree up to the as-of
   month, because that money is spent, and fan out after it. A wide fan is an uncertain forecast.
 - **Total project** (F13 and F14): the same trials with everything added. F14 reads off the confidence of finishing
-  at or below the estimate, the budget and the funding.
+  at or below the estimate, the budget and the funding. With a report history it also marks the initial
+  projection, the first report's estimate at completion: the share of trials at or below it is the chance, as
+  things stand now, of still finishing where the project first said it would.
 - **Where the spread comes from** (F15): each work element's labor and each hardware item, longest bar first. The
   longest bars are where better estimates (a quote in place of a rough estimate, a firmer staffing plan) narrow the
   range most.

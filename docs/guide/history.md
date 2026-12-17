@@ -76,9 +76,21 @@ hist = H.read(project, H.snapshot(fact, project))  # earlier months from history
 H.trend(hist, project)  # one row per report: budget, eac, actual, open, funding, vac, eac_change
 H.bridge(hist, project)  # the steps from the report before to this one
 H.wbs_change(hist, project)  # each work element's 9a in the two reports, and the change
+H.initial_projection(hist, project)  # the first report's cumulative cost curve, month by month
 ```
 
 `out/tables/history.csv` is `trend` as the build saw it.
+
+## The initial projection
+
+`initial_projection` returns the cumulative cost curve of the **first** report in the history: that report's
+actuals through its own as-of month, then its forecast, summed over the parts of cost. F1 draws it as a dotted
+line beside the current curve, and F14 (the cost-risk page) marks its last value, that report's estimate at
+completion, with the share of trials at or below it. The first report in the history is whichever month has the
+earliest snapshot, so the line is only as early as the history: a project that turns the history on at its
+baseline gets its original projection, and one that turns it on later gets the projection of that month. With a
+single report there is nothing to draw. To pin the line to a particular report, keep that month's snapshot and
+remove any earlier ones.
 
 ## What it does not hold
 

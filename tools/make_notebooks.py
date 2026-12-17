@@ -136,7 +136,11 @@ display(HTML('<div style="display:flex;gap:10px;flex-wrap:wrap;margin:8px 0">' +
     md("### Will it cost more than planned?")
     code("""
 monthly = T.monthly_series(fact, project)
-show(G.f1_scurve(monthly, project, budget=float(tot["9b"]), title="F1. Cumulative cost: plan (gray), total actual then EAC (blue), and its parts: labor, hardware, indirect, travel, other direct; dashed = forecast"), "f1")
+first = H.initial_projection(hist, project)       # the first report in the history; empty when this is the first
+show(G.f1_scurve(monthly, project, budget=float(tot["9b"]), initial=first, title="F1. Cumulative cost: plan (gray), total actual then EAC (blue), and its parts: labor, hardware, indirect, travel, other direct; dashed = forecast"), "f1")
+if len(first):
+    display(Markdown(f"The dotted line is the **initial projection**: the cumulative cost the {first.attrs['report']} report, the first in the history, held for every month, "
+                     f"ending at its estimate at completion of ${first.attrs['eac']:,.0f}. The estimate is now ${abs(tot['9a'] - first.attrs['eac']):,.0f} {'above' if tot['9a'] > first.attrs['eac'] else 'below'} it."))
 """)
     md("### Is the estimate moving?")
     code("""
@@ -634,7 +638,9 @@ budget or the funding.
 rules = {"budget (9b)": r.budget} | ({"funding": r.funding} if r.funding else {})
 show(G.f12_risk_spaghetti(spag[spag.curve.eq("Total")], {"Total": bands["Total"]}, r.months, r.as_of_month, rules,
                           title="Total project: cumulative cost in the same 100 trials", number="F13"), "f13")
-show(G.f14_eac_distribution(r.eac, r.eac_point, r.budget, r.funding, realized=r.eac_realized), "f14")
+first = H.initial_projection(H.read(project, H.snapshot(fact, project)), project)   # the first report in the history, if any
+show(G.f14_eac_distribution(r.eac, r.eac_point, r.budget, r.funding, realized=r.eac_realized,
+                            initial=(first.attrs["report"], first.attrs["eac"]) if len(first) else None), "f14")
 display(summ.style.format("{:,.0f}").set_caption("Estimate to complete and at completion: point and percentiles (USD)"))
 """)
 

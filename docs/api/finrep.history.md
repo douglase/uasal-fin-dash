@@ -30,6 +30,7 @@ into three causes per part of cost:
 |---|---|
 | [`bridge`](#bridge) | Split the change in the estimate at completion since the report before, by cause and part. |
 | [`history_dir`](#history_dir) | Return the folder `[paths] history` names, or None when the project keeps no history. |
+| [`initial_projection`](#initial_projection) | Return the cumulative cost curve of the first report in the history. |
 | [`read`](#read) | Return every snapshot of a month before the as-of month, then `current`. |
 | [`snapshot`](#snapshot) | Return this report's snapshot: totals, 7c/9a/9b per work element, monthly cost by part. |
 | [`trend`](#trend) | Return the headline numbers of every report in `hist`, one row per report month. |
@@ -69,6 +70,22 @@ finrep.history.history_dir(project: 'Project') -> 'Path | None'
 ```
 
 Return the folder `[paths] history` names, or None when the project keeps no history.
+
+### initial_projection
+
+```python
+finrep.history.initial_projection(hist: 'pd.DataFrame', project: 'Project') -> 'pd.DataFrame'
+```
+
+Return the cumulative cost curve of the first report in the history.
+
+What that report held for every month of the project: its actuals through its own as-of
+month, then its forecast. Drawn on F1 beside the current curve, it shows how far the project
+has moved from where it first expected to go.
+
+**Returns**
+
+- **pandas.DataFrame**: `period_ord, month, cum` for every month of the project, with `attrs` `as_of_ord`, `report` (`Mon YYYY`) and `eac` (the curve's last value, that report's 9a). Empty when the history holds fewer than two reports: the first one is then this report.
 
 ### read
 

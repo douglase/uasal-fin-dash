@@ -26,6 +26,11 @@ Dates are ISO; decision ids (`P<n>`) refer to the [decision log](docs/developmen
   - **F19, the variance heat map** (section D): work elements by month, colored by cumulative variance against plan
     as a share of the element's budget (`finrep.tables.variance_by_month`).
 
+  - **The initial projection.** With a history of two or more reports, F1 draws the cumulative cost curve of the
+    first report in the history as a dotted line ending at that report's estimate at completion, and F14 on the
+    cost-risk page marks that estimate with the share of trials at or below it
+    (`finrep.history.initial_projection`; `initial=` on `f1_scurve` and `f14_eac_distribution`; decision P82).
+
   `out/tables/` gains `history.csv`, `runway.csv` and `variance_by_month.csv`. The data-repository template sets
   `[paths] history`, and its `scripts/build_reports.sh` copies `history/` into the artifacts and, from the default
   branch with the new optional `HISTORY_PUSH_TOKEN`, commits the month's snapshot back. The example ships six months

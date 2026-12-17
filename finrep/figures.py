@@ -102,7 +102,11 @@ def _eoc_scale(present: list[str]):
 
 
 def f1_scurve(
-    monthly: pd.DataFrame, project, budget: float | None = None, title: str | None = None
+    monthly: pd.DataFrame,
+    project,
+    budget: float | None = None,
+    title: str | None = None,
+    initial: pd.DataFrame | None = None,
 ):
     """F1: cumulative S-curve of the total, with its five parts beneath it.
 
@@ -121,6 +125,10 @@ def f1_scurve(
     budget : float, optional
         Current budget (planned at completion), drawn as a dashed rule.
     title : str, optional
+    initial : pandas.DataFrame, optional
+        :func:`finrep.history.initial_projection` output: the cumulative cost curve of the first
+        report in the history, drawn as a dotted line with its estimate at completion at the end.
+        Left out when None or empty.
     """
     alt = _alt()
     order = monthly["month"].tolist()
@@ -171,6 +179,17 @@ def f1_scurve(
             .rename(columns={col: "usd"})
             .assign(series=name, phase="forecast")
         )
+    phases, dashes = ["history", "forecast"], [[1, 0], [6, 4]]
+    if initial is not None and len(initial):
+        SERIES.append(f"Initial projection ({initial.attrs.get('report', 'first')} report)")
+        COLORS.append(INK)
+        phases.append("initial")
+        dashes.append([2, 3])
+        frames.append(
+            initial[initial["period_ord"].isin(monthly["period_ord"])]
+            .rename(columns={"cum": "usd"})[["period_ord", "month", "usd"]]
+            .assign(series=SERIES[-1], phase="initial")
+        )
     long = pd.concat(frames).dropna(subset=["usd"])
     color = alt.Color(
         "series:N",
@@ -181,7 +200,7 @@ def f1_scurve(
     dash = alt.StrokeDash(
         "phase:N",
         title=None,
-        scale=alt.Scale(domain=["history", "forecast"], range=[[1, 0], [6, 4]]),
+        scale=alt.Scale(domain=phases, range=dashes),
     )
     base = alt.Chart(long).encode(
         x=month_axis(order),
@@ -1012,6 +1031,7 @@ def f14_eac_distribution(
     budget: float,
     funding: float | None = None,
     realized: float | None = None,
+    initial: tuple[str, float] | None = None,
 ):
     """F14: the estimate at completion over all trials as a cumulative probability.
 
@@ -1020,6 +1040,8 @@ def f14_eac_distribution(
     Each vertical rule (point estimate, budget, funding, and the EAC with every uncertainty
     realized at its stated upside when ``realized`` is given) is labelled with the share of
     trials at or below it: the confidence that the project finishes within that amount.
+    ``initial`` is ``(report, eac)``, the first report in the history and its estimate at
+    completion (:func:`finrep.history.initial_projection`), drawn as one more rule.
     """
     import numpy as np
 
@@ -1052,6 +1074,8 @@ def f14_eac_distribution(
     marks = [("9a", "point estimate (9a)", point), ("9b", "budget (9b)", budget)]
     marks += [("funding", "funding", funding)] if funding else []
     marks += [("all realized", "all uncertainties realized", realized)] if realized else []
+    if initial:
+        marks.append(("initial", f"initial projection ({initial[0]} report)", initial[1]))
     r = pd.DataFrame(
         {
             "eac": [v for *_, v in marks],
@@ -1060,7 +1084,7 @@ def f14_eac_distribution(
                 f"{n} ${v:,.0f}: {float((eac <= v + 0.005).mean()):.0%} of trials at or below"
                 for _, n, v in marks
             ],
-            "y": [0.30 - 0.09 * i for i in range(len(marks))],
+            "y": [max(0.30, 0.03 + 0.09 * (len(marks) - 1)) - 0.09 * i for i in range(len(marks))],
             "x": float(eac.max()),
             "ty": [0.99 - 0.07 * i for i in range(len(marks))],
         }

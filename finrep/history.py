@@ -163,6 +163,37 @@ def trend(hist: pd.DataFrame, project: Project) -> pd.DataFrame:
     return t
 
 
+def initial_projection(hist: pd.DataFrame, project: Project) -> pd.DataFrame:
+    """Return the cumulative cost curve of the first report in the history.
+
+    What that report held for every month of the project: its actuals through its own as-of
+    month, then its forecast. Drawn on F1 beside the current curve, it shows how far the project
+    has moved from where it first expected to go.
+
+    Returns
+    -------
+    pandas.DataFrame
+        ``period_ord, month, cum`` for every month of the project, with ``attrs`` ``as_of_ord``,
+        ``report`` (``Mon YYYY``) and ``eac`` (the curve's last value, that report's 9a). Empty
+        when the history holds fewer than two reports: the first one is then this report.
+    """
+    reports = sorted(hist["as_of_ord"].unique())
+    if len(reports) < 2:
+        return pd.DataFrame(columns=["period_ord", "month", "cum"])
+    first = int(reports[0])
+    by = _months(hist, first).groupby("period_ord")["amount"].sum()
+    months = project.months()
+    out = pd.DataFrame(
+        {
+            "period_ord": [fy * 100 + fp for fy, fp in months],
+            "month": [project.month_label(fy, fp) for fy, fp in months],
+        }
+    )
+    out["cum"] = by.reindex(out["period_ord"]).fillna(0.0).cumsum().round(2).values
+    out.attrs.update(as_of_ord=first, report=_label(project, first), eac=float(by.sum().round(2)))
+    return out
+
+
 def _months(hist: pd.DataFrame, as_of_ord: int) -> pd.DataFrame:
     m = hist[hist["table"].eq("month") & hist["as_of_ord"].eq(as_of_ord)]
     return m.groupby(["key", "period_ord"])["amount"].sum().rename("amount").reset_index()

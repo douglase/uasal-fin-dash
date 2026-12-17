@@ -110,7 +110,7 @@ the budget and funding as dashed rules (F13).
 ### f14_eac_distribution
 
 ```python
-finrep.figures.f14_eac_distribution(eac, point: 'float', budget: 'float', funding: 'float | None' = None, realized: 'float | None' = None)
+finrep.figures.f14_eac_distribution(eac, point: 'float', budget: 'float', funding: 'float | None' = None, realized: 'float | None' = None, initial: 'tuple[str, float] | None' = None)
 ```
 
 F14: the estimate at completion over all trials as a cumulative probability.
@@ -120,6 +120,8 @@ The S-curve of confidence.
 Each vertical rule (point estimate, budget, funding, and the EAC with every uncertainty
 realized at its stated upside when `realized` is given) is labelled with the share of
 trials at or below it: the confidence that the project finishes within that amount.
+`initial` is `(report, eac)`, the first report in the history and its estimate at
+completion (`finrep.history.initial_projection`), drawn as one more rule.
 
 ### f15_risk_ranges
 
@@ -206,7 +208,7 @@ budget are grey. Months right of the as-of rule use the forecast.
 ### f1_scurve
 
 ```python
-finrep.figures.f1_scurve(monthly: 'pd.DataFrame', project, budget: 'float | None' = None, title: 'str | None' = None)
+finrep.figures.f1_scurve(monthly: 'pd.DataFrame', project, budget: 'float | None' = None, title: 'str | None' = None, initial: 'pd.DataFrame | None' = None)
 ```
 
 F1: cumulative S-curve of the total, with its five parts beneath it.
@@ -224,6 +226,7 @@ completion.
 - **project** (*Project*)
 - **budget** (*float, optional*): Current budget (planned at completion), drawn as a dashed rule.
 - **title** (*str, optional*)
+- **initial** (*pandas.DataFrame, optional*): `finrep.history.initial_projection` output: the cumulative cost curve of the first report in the history, drawn as a dotted line with its estimate at completion at the end. Left out when None or empty.
 
 ### f2_monthly_eoc
 

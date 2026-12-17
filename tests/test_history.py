@@ -1,5 +1,6 @@
 """The report history, the funding runway and the variance heat map, on the Carruthers example."""
 
+import json
 import shutil
 import subprocess
 import sys
@@ -135,6 +136,24 @@ def test_trend_and_bridge(ex):
     assert wc.wbs.iloc[-1] == "TOTAL"
     assert wc.change.iloc[-1] == pytest.approx(move, abs=0.05)
     assert wc.change.iloc[:-1].sum() == pytest.approx(move, abs=0.05)
+
+
+def test_initial_projection_is_the_first_reports_curve(ex):
+    project = ex["project"]
+    hist = H.read(project, H.snapshot(ex["fact"], project))
+    first = H.initial_projection(hist, project)
+    trend = H.trend(hist, project)
+    assert first.attrs["report"] == "Jul 1971" and first.attrs["as_of_ord"] == 197201
+    assert first.attrs["eac"] == pytest.approx(trend.eac.iloc[0], abs=0.011)
+    assert first.cum.iloc[-1] == pytest.approx(trend.eac.iloc[0], abs=0.011)  # ends at its 9a
+    assert len(first) == len(project.months()) and first.cum.is_monotonic_increasing
+    # through July 1971 it is what was spent then, which is what this report has for July too
+    now = T.monthly_series(ex["fact"], project).set_index("month")
+    at = first.set_index("month")
+    assert at.loc["Jul 1971", "cum"] == pytest.approx(now.loc["Jul 1971", "cum_actual"], abs=0.05)
+    assert at.loc["Jul 1971", "cum"] == pytest.approx(trend.actual.iloc[0], abs=0.011)
+    # a history of one report has no initial projection: the first report is this one
+    assert H.initial_projection(hist[hist.as_of_ord.eq(197206)], project).empty
 
 
 def test_bridge_spans_a_skipped_month(ex):
@@ -289,6 +308,21 @@ def test_history_runway_and_heat_map_figures(ex):
 
     project, fact = ex["project"], ex["fact"]
     hist = H.read(project, H.snapshot(fact, project))
+    first = H.initial_projection(hist, project)
+    monthly = T.monthly_series(fact, project)
+    plain = json.dumps(spec(G.f1_scurve(monthly, project)))
+    drawn = json.dumps(spec(G.f1_scurve(monthly, project, initial=first)))
+    assert "Initial projection (Jul 1971 report)" in drawn and "Initial projection" not in plain
+    assert f"Initial ${first.attrs['eac']:,.0f}" in drawn  # its end label
+    assert json.dumps(spec(G.f1_scurve(monthly, project, initial=first.iloc[:0]))) == plain
+    rule = json.dumps(
+        spec(
+            G.f14_eac_distribution(
+                [1.0e6, 1.2e6, 1.3e6], 1.2e6, 1.1e6, initial=("Jul 1971", 1.1e6)
+            )
+        )
+    )
+    assert "initial projection (Jul 1971 report) $1,100,000: 33% of trials at or below" in rule
     d = spec(G.f16_eac_trend(H.trend(hist, project)))
     assert len(d["layer"]) == 3
     steps = H.bridge(hist, project, small=100.0)
