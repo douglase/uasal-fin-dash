@@ -303,7 +303,9 @@ def test_fa_checks_flag_excluded_base():
     asm = type("A", (), {"nonlabor": nl})()
     res = {r.check_id: r for r in C.check_fa(asm, oc, 0.1111)}
     assert res["FA1"].status == "PASS"  # reversal (negative) still recomputes
-    assert res["F24"].status == "WARN" and res["F24"].table["fa"].sum() == pytest.approx(111.10)
+    assert res["CHK24"].status == "WARN" and res["CHK24"].table["fa"].sum() == pytest.approx(
+        111.10
+    )
 
 
 def test_waivers_turn_fail_into_draft_or_waived():

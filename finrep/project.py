@@ -199,7 +199,7 @@ def _place_actuals(
     )
     placed = fact_act.pop(
         "wbs_rule"
-    )  # how each row got its WBS: F33 and --explain-wbs, not fact_cost.csv
+    )  # how each row got its WBS: CHK33 and --explain-wbs, not fact_cost.csv
     trace.step("actuals placed on the WBS", lambda: D.fact_lines(fact_act))
     return fact_act, placed, warn
 
@@ -219,7 +219,7 @@ def _hardware_rows(
 def _labor_rows(
     project: Project, fact_act: pd.DataFrame, salt: bytes
 ) -> tuple[pd.DataFrame, dict, list]:
-    """Make the labor forecast rows: detailed (``labor_forecast.csv``) or the run rate (F32)."""
+    """Make the labor forecast rows: detailed (``labor_forecast.csv``) or the run rate (CHK32)."""
 
     def salt_fn(pid):
         return person_key(pid, salt)
@@ -228,7 +228,7 @@ def _labor_rows(
         project.labor_forecast_method == "run_rate"
     ):  # [forecast] labor: labor_forecast.csv is not read
         labor_rows, receipt = F.labor_run_rate(project, fact_act)
-        try:  # the detailed forecast's total, for comparison in F32
+        try:  # the detailed forecast's total, for comparison in CHK32
             detailed = float(F.labor_etc(project, fact_act, salt_fn=salt_fn)[0]["amount"].sum())
         except (
             KeyError,
@@ -302,15 +302,15 @@ def _assemble_fact(
 def _collect_warnings(
     warn: dict, forecast_warnings: dict, hw_status: pd.DataFrame, fact: pd.DataFrame
 ) -> dict:
-    """Add the forecast's and the hardware model's warnings (F14, F15, F23, F17) to ``warn``."""
+    """Add the forecast's and the hardware model's warnings (CHK14, 15, 17, 23) to ``warn``."""
     warn.update(forecast_warnings)
-    warn["F14"] = hw_status[hw_status["maturity"].eq("uncosted")][["spec", "wbs", "note"]]
-    warn["F15"] = hw_status[hw_status["wbs"].eq("")][["spec", "maturity", "best"]]
-    warn["F23"] = hw_status[hw_status["over_best"]][
+    warn["CHK14"] = hw_status[hw_status["maturity"].eq("uncosted")][["spec", "wbs", "note"]]
+    warn["CHK15"] = hw_status[hw_status["wbs"].eq("")][["spec", "maturity", "best"]]
+    warn["CHK23"] = hw_status[hw_status["over_best"]][
         ["spec", "maturity", "best", "actual", "encumbered"]
     ]
     neg = fact[fact["kind"].eq("actual") & (fact["amount"] < 0)]
-    warn["F17"] = neg.groupby("wbs")["amount"].agg(["count", "sum"]).reset_index()
+    warn["CHK17"] = neg.groupby("wbs")["amount"].agg(["count", "sum"]).reset_index()
     return warn
 
 

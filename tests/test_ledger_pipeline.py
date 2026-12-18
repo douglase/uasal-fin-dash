@@ -249,7 +249,7 @@ def test_hardware_bridge_rules(built):
     assert (
         det.remaining == max(det.best - det.actual, det.encumbered) == 45000.0
     )  # never below open orders
-    assert bool(det.over_best)  # F23: WAG is stale
+    assert bool(det.over_best)  # CHK23: WAG is stale
 
 
 def test_plan_is_baseline_plus_authorized_changes_only(built):
@@ -400,7 +400,7 @@ def test_f4_draws_a_single_team(built):
 
 
 def test_f11_draws_t2_as_bars(built):
-    """F11: one bar per T2 element with cost or budget.
+    """CHK11: one bar per T2 element with cost or budget.
 
     Spent and to-go stacked, EAC labels, budget ticks.
     """
@@ -472,7 +472,7 @@ def test_no_filter_adds_no_check(built):
     _, out, _ = built
     chk = json.load(open(out / "checks.json"))
     assert (
-        not {"F28", "R11"} & {c["rule"] for c in chk["checks"]}
+        not {"CHK28", "R11"} & {c["rule"] for c in chk["checks"]}
         and chk["meta"]["filter_accounts"] == []
     )
 
@@ -485,7 +485,7 @@ def test_filter_keeps_only_the_listed_accounts(tmp_path):
     by = {c["check_id"]: c for c in chk["checks"]}
     for cid in ("R1", "R4", "R11"):
         assert by[cid]["status"] == "PASS", (cid, by[cid]["summary"])
-    assert by["F28"]["status"] == "WARN" and by["F28"]["summary"].startswith(
+    assert by["CHK28"]["status"] == "WARN" and by["CHK28"]["summary"].startswith(
         "2 other account(s) left out: JO-7120-03 ("
     )
     assert not [
@@ -505,7 +505,7 @@ def test_filter_keeps_only_the_listed_accounts(tmp_path):
         )
         row = next(
             line for line in md.splitlines() if line.startswith(f"| {acct} | ")
-        )  # its row of the F28 table
+        )  # its row of the CHK28 table
         assert f"| {a:,.2f} | {pay:,.2f} |" in row
 
 
@@ -550,17 +550,17 @@ def test_report_refuses_a_build_from_other_settings(tmp_path, capsys):
 
 
 def test_f29_names_a_misspelt_table(tmp_path, built):
-    """[filters] (a typo) is not read: F29 says so and suggests [filter].
+    """[filters] (a typo) is not read: CHK29 says so and suggests [filter].
 
-    A project without one gets no F29.
+    A project without one gets no CHK29.
     """
-    assert "F29" not in {
+    assert "CHK29" not in {
         c["check_id"] for c in json.load(open(built[1] / "checks.json"))["checks"]
     }
     toml = example_toml(tmp_path, '\n[filters]\naccounts = ["JO-7120-01"]\n')
     assert load_project(toml).unknown_tables == ["filters"]
     assert build(toml, quiet=True) == 0
-    f29 = {c["check_id"]: c for c in json.load(open(tmp_path / "checks.json"))["checks"]}["F29"]
+    f29 = {c["check_id"]: c for c in json.load(open(tmp_path / "checks.json"))["checks"]}["CHK29"]
     assert f29["status"] == "WARN" and f29["summary"].startswith(
         "1 ignored: [filters] (did you mean [filter]?); "
     )
@@ -590,7 +590,7 @@ def test_filter_with_three_accounts(tmp_path):
         "summary"
     ] == "3 of 3 account(s) have data: " + ", ".join(three)
     assert [r["account"] for r in by["R11"]["table"]] == three
-    assert by["F28"]["status"] == "WARN" and [r["account"] for r in by["F28"]["table"]] == [
+    assert by["CHK28"]["status"] == "WARN" and [r["account"] for r in by["CHK28"]["table"]] == [
         "JO-7120-03"
     ]
     fact = read_fact_cost(tmp_path)
@@ -601,7 +601,7 @@ def test_filter_with_three_accounts(tmp_path):
 
 
 # ---------------------------------------------------------------- where a WBS element's money
-# comes from (F33, --explain-wbs)
+# comes from (CHK33, --explain-wbs)
 
 
 def unplaced_example(tmp_path: Path) -> tuple[Path, float]:
@@ -618,13 +618,13 @@ def unplaced_example(tmp_path: Path) -> tuple[Path, float]:
     a.loc[m, "wbs"] = ""
     a.to_csv(f, index=False)
     ords = pd.to_numeric(a["fiscal_year"]) * 100 + pd.to_numeric(a["fiscal_period"])
-    closed = m & ords.le(load_project(CFG).as_of_ord)  # later rows are dropped (F19)
+    closed = m & ords.le(load_project(CFG).as_of_ord)  # later rows are dropped (CHK19)
     return work / "finrep.toml", round(pd.to_numeric(a.loc[closed, "amount"]).sum(), 2)
 
 
 def test_f33_passes_when_every_cost_has_a_budget(built):
     f33 = {c["check_id"]: c for c in json.loads((built[1] / "checks.json").read_text())["checks"]}[
-        "F33"
+        "CHK33"
     ]
     assert f33["status"] == "PASS"
 
@@ -634,7 +634,7 @@ def test_f33_names_unbudgeted_cost_and_how_it_got_there(tmp_path):
     assert build(toml, quiet=True) == 0
     out = toml.parent / "out"
     f33 = {c["check_id"]: c for c in json.loads((out / "checks.json").read_text())["checks"]}[
-        "F33"
+        "CHK33"
     ]
     assert f33["status"] == "WARN" and f33["summary"].startswith(
         f"1 element(s) with no budget carry ${moved:,.2f} actual"
@@ -757,7 +757,7 @@ def test_run_rate_is_the_average_of_the_last_three_months(run_rate):
 def test_run_rate_is_reported_as_f32(run_rate, built):
     out, p = run_rate
     chk = json.loads((out / "checks.json").read_text())
-    f32 = {c["check_id"]: c for c in chk["checks"]}["F32"]
+    f32 = {c["check_id"]: c for c in chk["checks"]}["CHK32"]
     total = read_fact_cost(out).query("source == 'labor_fcst'")["amount"].sum()
     assert f32["status"] == "INFO" and f32["summary"].startswith("average of 3 month(s) ")
     assert f"= ${total:,.0f} before indirect (the detailed forecast would be $" in f32["summary"]
@@ -767,9 +767,9 @@ def test_run_rate_is_reported_as_f32(run_rate, built):
     assert chk["meta"]["labor_forecast"] == "run_rate"
     default = json.loads(
         (built[1] / "checks.json").read_text()
-    )  # the default build: no F32, no key
+    )  # the default build: no CHK32, no key
     assert (
-        "F32" not in {c["check_id"] for c in default["checks"]}
+        "CHK32" not in {c["check_id"] for c in default["checks"]}
         and "labor_forecast" not in default["meta"]
     )
 
@@ -777,7 +777,7 @@ def test_run_rate_is_reported_as_f32(run_rate, built):
 def test_run_rate_does_not_read_labor_forecast(tmp_path):
     """A labor_forecast.csv the detailed forecast cannot rate is not used.
 
-    The build runs and F32 has no comparison.
+    The build runs and CHK32 has no comparison.
     """
     bad = tmp_path / "labor_forecast.csv"
     bad.write_text(
@@ -789,7 +789,7 @@ def test_run_rate_does_not_read_labor_forecast(tmp_path):
     )
     assert build(toml, quiet=True) == 0
     f32 = {c["check_id"]: c for c in json.loads((tmp_path / "checks.json").read_text())["checks"]}[
-        "F32"
+        "CHK32"
     ]
     assert f32["status"] == "INFO" and "detailed forecast" not in f32["summary"]
     toml.write_text(toml.read_text().replace(RUN_RATE, ""))

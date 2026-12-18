@@ -31,18 +31,18 @@ The rules:
 * **Columns in** `finrep.workbook.NOT_READ` (names, supervisors, pay rates, position
   numbers) are dropped at read time, before any value is stored (plan §9).
 * **Cross-file duplicates** (D4): within a month, a row of one stream that also appears in another
-  export is kept once and reported (F25).
+  export is kept once and reported (CHK25).
 * **Copies inside one export** (P71): a sheet made by pasting reports one after another (the data
   dump) starts its order again at each report: the fiscal period, or the date within one period,
   goes
-  back. A row repeated after such a restart is a copy and is dropped (F31); a row repeated inside
+  back. A row repeated after such a restart is a copy and is dropped (CHK31); a row repeated inside
   one stretch is kept, as separate transactions.
 * **As-of** (D5) comes from the balances file's `Fiscal Year` / `Period Number`; it must agree
   with every `ME<MM><YY>` code in the file names and with `finrep.toml` `as_of` (UA1).
 * **Labor** (D6): general-ledger lines whose consolidation is in `LABOR_CONSOLIDATIONS` are
   left out of `actuals`; labor comes from the payroll reports, and R9 checks the two agree.
 * **Crosswalks** (`BALANCE_TYPES`): a label outside them, or a fiscal period that is not
-  1-13, keeps the row out of the ledger and is reported with its dollars (F26).
+  1-13, keeps the row out of the ledger and is reported with its dollars (CHK26).
 
 **Notes**
 
@@ -60,12 +60,12 @@ per export.
 | [`canon_payroll`](#canon_payroll) | Payroll report -> canonical columns. |
 | [`canon_po`](#canon_po) | PO report -> canonical columns; `status` is `open`/`closed` from `Encumbrance Flag`. |
 | [`check_bal1`](#check_bal1) | BAL1, per month: Budget − Expense − Encumbrances = Balance Available; Percent Used ties. |
-| [`check_f25`](#check_f25) | F25: rows dropped because another export of the same stream already holds them (D4). |
-| [`check_f26`](#check_f26) | F26: rows outside the crosswalks (balance type, fiscal period), kept out of the ledger. |
-| [`check_f27`](#check_f27) | F27: `Category Description` other than EXPENSES (kept in the ledger). |
-| [`check_f30`](#check_f30) | F30: rows that look like data (an all-digit `Account Number`) below a table, not read. |
-| [`check_f31`](#check_f31) | F31: rows dropped as copies inside one export (P71), with dollars, per stream and export. |
-| [`check_fa`](#check_fa) | FA1 and F24 on the F&A lines (object 7950), only when the GL has a line description (Q2). |
+| [`check_f25`](#check_f25) | CHK25: rows dropped because another export of the same stream already holds them (D4). |
+| [`check_f26`](#check_f26) | CHK26: rows outside the crosswalks (balance type, fiscal period), kept out of the ledger. |
+| [`check_f27`](#check_f27) | CHK27: `Category Description` other than EXPENSES (kept in the ledger). |
+| [`check_f30`](#check_f30) | CHK30: rows that look like data (an all-digit `Account Number`) below a table, not read. |
+| [`check_f31`](#check_f31) | CHK31: rows dropped as copies inside one export (P71), with dollars, per stream and export. |
+| [`check_fa`](#check_fa) | FA1 and CHK24 on the F&A lines (object 7950), when the GL has a line description (Q2). |
 | [`check_po1`](#check_po1) | PO1: open purchase orders (`Encumbrance Flag`) = GL external encumbrances, per account. |
 | [`check_priv`](#check_priv) | PRIV: names, supervisors, pay rates and position numbers dropped at read time (plan §9). |
 | [`check_r9`](#check_r9) | R9: payroll reports = GL labor lines (`AC`, labor consolidation), per account-period. |
@@ -151,8 +151,8 @@ finrep.ua_analytics.canon_po(e: 'Export') -> 'pd.DataFrame'
 
 PO report -> canonical columns; `status` is `open`/`closed` from `Encumbrance Flag`.
 
-`status` is `""` for a flag outside `ENCUMBRANCE_FLAGS` (F26) and `"n/a"` when the
-report has no flag column (the older PO History), whose rows are listed but never used.
+`status` is `""` for a flag outside `ENCUMBRANCE_FLAGS` (CHK26) and `"n/a"` when
+the report has no flag column (the older PO History), whose rows are listed but never used.
 
 ### check_bal1
 
@@ -170,7 +170,7 @@ Percent Used must equal used ÷ Budget to its printed decimals.
 finrep.ua_analytics.check_f25(months: 'list[Month]') -> 'CheckResult'
 ```
 
-F25: rows dropped because another export of the same stream already holds them (D4).
+CHK25: rows dropped because another export of the same stream already holds them (D4).
 
 WARN when some export overlaps another in part. An export none of whose rows is new (wholly
 contained in the others, such as a monthly sheet beside an inception-to-date one) is only
@@ -182,7 +182,7 @@ information: it is listed, with its rows and dollars, and read once.
 finrep.ua_analytics.check_f26(months: 'list[Month]') -> 'CheckResult'
 ```
 
-F26: rows outside the crosswalks (balance type, fiscal period), kept out of the ledger.
+CHK26: rows outside the crosswalks (balance type, fiscal period), kept out of the ledger.
 
 ### check_f27
 
@@ -190,7 +190,7 @@ F26: rows outside the crosswalks (balance type, fiscal period), kept out of the 
 finrep.ua_analytics.check_f27(months: 'list[Month]') -> 'CheckResult'
 ```
 
-F27: `Category Description` other than EXPENSES (kept in the ledger).
+CHK27: `Category Description` other than EXPENSES (kept in the ledger).
 
 Reported so transfers or revenue show.
 
@@ -200,7 +200,7 @@ Reported so transfers or revenue show.
 finrep.ua_analytics.check_f30(months: 'list[Month]') -> 'CheckResult'
 ```
 
-F30: rows that look like data (an all-digit `Account Number`) below a table, not read.
+CHK30: rows that look like data (an all-digit `Account Number`) below a table, not read.
 
 A table ends at a blank row unless the header appears again below it. Rows after the end are
 usually pasted pivots or notes; ones with an account number may be data cut off by a stray
@@ -212,7 +212,7 @@ blank row, so they are listed with their dollars (`RAW_DOLLARS`).
 finrep.ua_analytics.check_f31(months: 'list[Month]') -> 'CheckResult'
 ```
 
-F31: rows dropped as copies inside one export (P71), with dollars, per stream and export.
+CHK31: rows dropped as copies inside one export (P71), with dollars, per stream and export.
 
 WARN when any row is dropped: the export repeats transactions (reports pasted one after
 another),
@@ -226,7 +226,7 @@ counted here.
 finrep.ua_analytics.check_fa(month: 'Month', project: 'Project | None' = None) -> 'list[CheckResult]'
 ```
 
-FA1 and F24 on the F&A lines (object 7950), only when the GL has a line description (Q2).
+FA1 and CHK24 on the F&A lines (object 7950), when the GL has a line description (Q2).
 
 ### check_po1
 
@@ -265,7 +265,7 @@ R9: payroll reports = GL labor lines (`AC`, labor consolidation), per account-pe
 
 Only periods up to the as-of are compared.
 
-Periods after the as-of are left out, as they are from the ledger (F19). When the
+Periods after the as-of are left out, as they are from the ledger (CHK19). When the
 general-ledger
 detail starts after the payroll, the summary says so: the GL export is then not
 inception-to-date
@@ -316,12 +316,12 @@ Every UA-specific check on the raw reports.
 **Parameters**
 
 - **months** (*list of Month*): From `read_months`.
-- **project** (*Project, optional*): Supplies `as_of` (UA1), the F&A rate (`[[indirect]]` entry for object 7950; FA1) and `object_codes.fa_base` (F24). Without it those comparisons are skipped.
+- **project** (*Project, optional*): Supplies `as_of` (UA1), the F&A rate (`[[indirect]]` entry for object 7950; FA1) and `object_codes.fa_base` (CHK24). Without it those comparisons are skipped.
 - **loose** (*list of Export, optional*): From `loose_files`, listed in UA0.
 
 **Returns**
 
-- **list of CheckResult**: UA0, UA1, BAL1 (per month), R9 and PO1 (newest month), UA2 (per pair of consecutive months), F25, F31, F26, F27, F30, FA1 (+ F24), PRIV. The generic R2 then reconciles detail to every balances file.
+- **list of CheckResult**: UA0, UA1, BAL1 (per month), R9 and PO1 (newest month), UA2 (per pair of consecutive months), CHK25, CHK31, CHK26, CHK27, CHK30, FA1 (+ CHK24), PRIV. The generic R2 then reconciles detail to every balances file.
 
 ### loose_files
 
@@ -455,7 +455,7 @@ One table read from one report: a CSV file, or one sheet of a workbook.
 - **dropped_cols** (*list of str*): `NOT_READ_HERE` columns present in the file and never read.
 - **frame** (*pandas.DataFrame or None*): The data rows with `_src_row`, the row number in the file: raw values of the role's `READ_COLUMNS` only.
 - **ignored** (*int*): Rows that are neither data nor a header: totals, filter footers, titles, pasted pivots.
-- **after_end** (*pandas.DataFrame or None*): Rows after the table's end (a blank row not followed by the header again) whose `Account Number` looks like data: not read, reported with their dollars (F30).
+- **after_end** (*pandas.DataFrame or None*): Rows after the table's end (a blank row not followed by the header again) whose `Account Number` looks like data: not read, reported with their dollars (CHK30).
 - **header_repeats** (*list of int*): Rows where the header appears again; reading goes on below each (a second block).
 - **periods** (*str*): First and last fiscal period of the rows (`FY2026 P07 – FY2027 P05`); blank for `other`.
 - **note** (*str*): Why an `other` export is not used, or how many merged cells were filled.
@@ -479,17 +479,17 @@ Every export of one month-end folder, canonical and de-duplicated.
 - **name** (*str*): Folder name (any name; months are ordered by as-of, then name).
 - **exports** (*list of Export*)
 - **gl, payroll, control** (*pandas.DataFrame*): Canonical rows after D4. `gl` and `payroll` hold only rows inside the crosswalks.
-- **duplicates** (*pandas.DataFrame*): Rows dropped as cross-export duplicates (F25), with `stream` and `kept_in`.
-- **unknown** (*pandas.DataFrame*): Rows kept out of the ledger: unknown balance type or fiscal period (F26).
+- **duplicates** (*pandas.DataFrame*): Rows dropped as cross-export duplicates (CHK25), with `stream` and `kept_in`.
+- **unknown** (*pandas.DataFrame*): Rows kept out of the ledger: unknown balance type or fiscal period (CHK26).
 - **as_of** (*tuple of int or None*): `(fiscal_year, fiscal_period)`: the balances file's period, else the file names' code.
 - **as_of_source** (*str*): `"balances file"`, `"file names"` or `""` (unknown).
 - **control_periods** (*list of tuple*): Distinct periods in the balances file(s); UA1 requires exactly one.
 - **me_codes** (*list of tuple*): `(file name, (fiscal_year, fiscal_period))` for every `ME<MM><YY>` code in a file name.
-- **has_description** (*bool*): Whether any GL export carries a line-description column (FA1, F24; question Q2).
+- **has_description** (*bool*): Whether any GL export carries a line-description column (FA1, CHK24; question Q2).
 - **last_post_date** (*str*): Latest `Post Date` in the month's GL and payroll rows (ISO), a proxy for when the reports were pulled; `""` when there is none.
 - **key** (*str*): Unique label used in check ids (see `read_months`).
-- **po** (*pandas.DataFrame*): Purchase-order report rows after D4 (`canon_po`), less unknown flags (F26).
-- **copies** (*pandas.DataFrame*): Rows dropped as copies inside one export (P71, F31), with `stream` and `stretches`.
+- **po** (*pandas.DataFrame*): Purchase-order report rows after D4 (`canon_po`), less unknown flags (CHK26).
+- **copies** (*pandas.DataFrame*): Rows dropped as copies inside one export (P71, CHK31), with `stream` and `stretches`.
 
 #### Properties of Month
 

@@ -55,7 +55,7 @@ $10,000:
 - The money lands in the specification's *need-by* month, which decides whether it shows in 8a, 8b or 8c.
 - An estimate never drops below what is already spent plus on order for that specification: lowering it further
   brings the estimate at completion down only to that floor. The report flags a specification whose spending and
-  open orders already exceed its estimate as a stale estimate (check F23).
+  open orders already exceed its estimate as a stale estimate (check CHK23).
 
 **What a budget change does.** The routed budget is never edited. A change the customer approves is a row in the
 change log with the status *authorized*:

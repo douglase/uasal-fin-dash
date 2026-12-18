@@ -10,7 +10,7 @@ Sources, in order of authority (receipts: the project's verification log, kept w
    sheet are superseded (the replay check R8 proves the ITD sheet contains them).
 3. Accounts with no ITD GL sheet anywhere (admin-support accounts, SOBO sheets only) have no
    detail before their first window. Their pre-window non-labor history is DERIVED from a
-   verified control total only if it matches F&A at `fa_rate` on pre-window payroll (F22);
+   verified control total only if it matches F&A at `fa_rate` on pre-window payroll (CHK22);
    otherwise it is emitted as UNRESOLVED and R4 fails.
 GL rows with Consolidation Code PERS are labor summary lines: labor comes from the payroll
 stream (R9 proves GL PERS = payroll per window and account).
@@ -52,7 +52,8 @@ finrep.actuals.assemble(snapshots: 'list[Snapshot]', fa_rate: 'float' = 0.1111) 
 Combine monthly snapshots into one set of rows per kind.
 
 The latest snapshot wins; inception-to-date sheets supersede monthly windows, rows posted
-after the as-of are dropped (F19) and pre-window history is derived only with evidence (F22).
+after the as-of are dropped (CHK19) and pre-window history is derived only with evidence
+(CHK22).
 
 ### canon_control
 

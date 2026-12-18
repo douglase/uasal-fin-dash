@@ -11,7 +11,7 @@ only source for every report view (decision P2):
   (`change`). `planned = baseline + authorized changes`, never the forecast
   (NPR 9501.2 §3.5.1(7)).
 
-Forecast rows at or before the as-of period are dropped with warning F13: actuals win.
+Forecast rows at or before the as-of period are dropped with warning CHK13: actuals win.
 
 ## Functions
 
@@ -63,7 +63,7 @@ finrep.forecast.labor_etc(project: 'Project', fact_actuals: 'pd.DataFrame', salt
 
 Labor ETC: `cost = fte x monthly rate` per `labor_forecast` row after the as-of month.
 
-Named people use their trailing three-month actual rate when they have one (warning F11
+Named people use their trailing three-month actual rate when they have one (warning CHK11
 lists those that fell back to the `rates` table); to-be-hired IDs (`TBH-*`) always use
 `rates` by `labor_category` and fiscal year. Fringe is added as separate `FRINGE`
 rows at the matching fringe rate.
@@ -77,7 +77,7 @@ rows at the matching fringe rate.
 **Returns**
 
 - **rows** (*pandas.DataFrame*): Forecast rows (`source='labor_fcst'`) with `fte` on salary rows.
-- **warnings** (*dict*): `F11` (rate fallback) and `F13` (forecast rows in closed periods, ignored).
+- **warnings** (*dict*): `CHK11` (rate fallback) and `CHK13` (forecast rows in closed periods, ignored).
 
 ### labor_run_rate
 
@@ -89,7 +89,7 @@ Labor ETC as the run rate: the last closed months' average labor, monthly to `pe
 
 Used instead of `labor_etc` when `[forecast] labor = "run_rate"`;
 `labor_forecast.csv`
-and `rates.csv` are then not used for the forecast (check F32 gives the detailed total for
+and `rates.csv` are then not used for the forecast (check CHK32 gives the detailed total for
 comparison when they rate). Every payroll line in the window (salary and ERE, each
 on the account, WBS, team and labor category it was booked to, split people included) is
 summed and divided by the number of months in the window, so a month with no charges counts as
@@ -106,7 +106,7 @@ applied afterwards by `indirect_etc`, as for the detailed forecast.
 **Returns**
 
 - **rows** (*pandas.DataFrame*): Forecast rows (`source='labor_fcst'`), one per person, account, WBS, element of cost and month to come, with the run rate's `amount`, `fte` and `hours`.
-- **window** (*pandas.DataFrame*): The averaged months: `month`, `labor` (`LABOR_DIRECT`), `fringe` (`FRINGE` and any other element of cost on payroll lines), `fte`: the receipt for check F32.
+- **window** (*pandas.DataFrame*): The averaged months: `month`, `labor` (`LABOR_DIRECT`), `fringe` (`FRINGE` and any other element of cost on payroll lines), `fte`: the receipt for check CHK32.
 
 ### nonlabor_etc
 

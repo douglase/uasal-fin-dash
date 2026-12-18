@@ -97,7 +97,7 @@ CHANGE_STATUSES = {"authorized", "negotiated", "under_consideration"}
 #: (:mod:`finrep.ledger`, the default) or the raw UA Analytics reports
 #: (:mod:`finrep.ua_analytics`).
 ADAPTERS = ("ledger", "ua_analytics")
-#: The top-level tables ``finrep.toml`` may hold; check F29 names any other key, which finrep
+#: The top-level tables ``finrep.toml`` may hold; check CHK29 names any other key, which finrep
 #: ignores.
 TABLES = (
     "project",
@@ -243,7 +243,7 @@ class Project:
     def unknown_tables(self) -> list[str]:
         """Top-level keys of ``finrep.toml`` that are not in :data:`TABLES`.
 
-        finrep ignores them; check F29 names them.
+        finrep ignores them; check CHK29 names them.
         """
         return [k for k in self.cfg if k not in TABLES]
 

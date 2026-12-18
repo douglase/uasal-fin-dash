@@ -16,7 +16,7 @@ The report is meant to be shared, inside and outside the performer. Per-person p
   is shown as a count of people, and a group of fewer than `min_cell_headcount` people shows no dollars of its own.
 - `tools/fill_staff_ids.py` and `tools/staff_to_wbs.py` read names to draft `team_map.csv` (P68). They run locally,
   refuse to write a file git would track, and `team_map.csv` itself carries Employee Ids, not names.
-- `tools/unmapped_staff.py` prints the name and Employee Id of each person F04 counts, to the terminal (P74). It
+- `tools/unmapped_staff.py` prints the name and Employee Id of each person CHK04 counts, to the terminal (P74). It
   never shows a person's dollars, its draft `team_map` rows carry no names, and `--out` refuses a file git would track.
   The package function behind it, `finrep.ledger.unmapped_people`, returns Employee Ids but no names and is never
   called by the build.

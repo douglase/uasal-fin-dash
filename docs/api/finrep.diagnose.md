@@ -47,8 +47,8 @@ finrep.diagnose.duplicate_lines(ledger: 'Ledger', limit: 'int' = 10) -> 'list[st
 
 Rows identical to another row of the same frame in every column but their source row.
 
-The UA Analytics adapter has already dropped copies across exports (D4, F25) and copies from
-reports pasted one after another into one sheet (P71, F31); what is left here is kept, as
+The UA Analytics adapter has already dropped copies across exports (D4, CHK25) and copies from
+reports pasted one after another into one sheet (P71, CHK31); what is left here is kept, as
 separate transactions. These lines count them with their
 dollars and, for the general ledger, list the documents involved so they can be looked up.
 

@@ -61,7 +61,7 @@ def test_build_writes_fact_cost_checks_and_meta(pair, inputs, sandbox, tmp_path)
     assert "NAME" not in (out / "fact_cost.csv").read_text()
     chk = json.load(open(out / "checks.json"))
     ids = {c["check_id"] for c in chk["checks"]}
-    assert {"RAW", "PRIV", "F08"} <= ids
+    assert {"RAW", "PRIV", "CHK08"} <= ids
     meta = chk["meta"]
     assert meta["hard_fail"] == (rc == 2) and meta["waivers_enabled"] is False
     assert (out / "checks.md").exists() and (out / "controls.csv").exists()

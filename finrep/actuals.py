@@ -8,7 +8,7 @@ Sources, in order of authority (receipts: the project's verification log, kept w
    sheet are superseded (the replay check R8 proves the ITD sheet contains them).
 3. Accounts with no ITD GL sheet anywhere (admin-support accounts, SOBO sheets only) have no
    detail before their first window. Their pre-window non-labor history is DERIVED from a
-   verified control total only if it matches F&A at `fa_rate` on pre-window payroll (F22);
+   verified control total only if it matches F&A at `fa_rate` on pre-window payroll (CHK22);
    otherwise it is emitted as UNRESOLVED and R4 fails.
 GL rows with Consolidation Code PERS are labor summary lines: labor comes from the payroll
 stream (R9 proves GL PERS = payroll per window and account).
@@ -286,10 +286,10 @@ class Assembly:
     labor: pd.DataFrame  # chosen payroll rows (person level, local only)
     nonlabor: pd.DataFrame  # chosen GL AC non-PERS rows (+ derived)
     encumbrance: pd.DataFrame  # GL EX/IE rows (ITD-covered accounts)
-    dropped_post_asof: pd.DataFrame  # F19
+    dropped_post_asof: pd.DataFrame  # CHK19
     superseded: pd.DataFrame  # window rows replaced by ITD sheets (info)
-    adjustments: pd.DataFrame  # F09
-    derived: pd.DataFrame  # F22 evidence table
+    adjustments: pd.DataFrame  # CHK09
+    derived: pd.DataFrame  # CHK22 evidence table
     itd_accounts: set[str]
     notes: list[str] = field(default_factory=list)
 
@@ -298,7 +298,8 @@ def assemble(snapshots: list[Snapshot], fa_rate: float = 0.1111) -> Assembly:
     """Combine monthly snapshots into one set of rows per kind.
 
     The latest snapshot wins; inception-to-date sheets supersede monthly windows, rows posted
-    after the as-of are dropped (F19) and pre-window history is derived only with evidence (F22).
+    after the as-of are dropped (CHK19) and pre-window history is derived only with evidence
+    (CHK22).
     """
     snaps = sorted(snapshots, key=lambda s: (s.asof_ord, s.snapshot_id))
     final = snaps[-1]
@@ -341,7 +342,7 @@ def assemble(snapshots: list[Snapshot], fa_rate: float = 0.1111) -> Assembly:
     win_late = win[win["period_ord"] > asof]
     win = win[win["period_ord"] <= asof]
 
-    # 4. derived pre-window history for accounts without ITD GL detail (F22)
+    # 4. derived pre-window history for accounts without ITD GL detail (CHK22)
     derived_rows, evidence = _derive_prewindow(snaps, labor, fa_rate, itd_accounts)
 
     gl_all = _concat([gl_itd, win, derived_rows])
@@ -444,7 +445,7 @@ def _derive_prewindow(snaps, labor, fa_rate, itd_accounts):
                         "account": a,
                         "sub_account": "",
                         "object_code": "7950" if ok else "",
-                        "object_name": "F&A derived from control (F22)" if ok else UNRESOLVED,
+                        "object_name": "F&A derived from control (CHK22)" if ok else UNRESOLVED,
                         "consolidation": "IDEX" if ok else "",
                         "fiscal_year": int(fy),
                         "fiscal_period": int(fp),
@@ -502,7 +503,7 @@ def map_fact_cost(
     unmapped = lab["wbs"].isna() | lab["wbs"].eq("")
     lab.loc[unmapped, "wbs"] = lab.loc[unmapped, "account"].map(ac["default_wbs"])
     lab.loc[unmapped, "team"] = "(unmapped)"
-    warn["F04"] = (
+    warn["CHK04"] = (
         lab.loc[unmapped].groupby("account")["person_key"].nunique().rename("people").reset_index()
     )
 
@@ -571,13 +572,13 @@ def map_fact_cost(
     fc["in_scope"] = fc["account"].map(ac["in_scope"]).astype(str).eq("True")
     fc["amount"] = fc["amount"].round(2)
 
-    warn["F01"] = (
+    warn["CHK01"] = (
         fc[fc["eoc"].isna()]
         .groupby(["account", "object_code"])["amount"]
         .agg(["count", "sum"])
         .reset_index()
     )
-    warn["F02"] = (
+    warn["CHK02"] = (
         fc[fc["contract"].isna()].groupby("account")["amount"].agg(["count", "sum"]).reset_index()
     )
     return fc, warn

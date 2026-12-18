@@ -189,7 +189,7 @@ Each F&A line states its base (`CHG 11.110% ON <object> (<n>) <base>`). The tabl
 agreed exclusions (capital, tuition) say should carry **no** F&A.
 """)
 code("""
-f24 = next(c for c in chk["checks"] if c["check_id"] == "F24")
+f24 = next(c for c in chk["checks"] if c["check_id"] == "CHK24")
 fa1 = next(c for c in chk["checks"] if c["check_id"] == "FA1")
 display(Markdown(f"**{fa1['status']}**: {fa1['summary']}"))
 display(Markdown(f"**{f24['status']}**: {f24['summary']}"))
@@ -207,7 +207,7 @@ t2 = act.groupby(["wbs", "product"]).agg(**{"7a month actual": ("amount", lambda
 t2.loc[("TOTAL", ""), :] = t2.sum()
 display(t2.style.format("{:,.2f}"))
 display(Markdown("Until `team_map` (people → WBS) and `po_map` (purchase orders → pdmbomgen specs) are filled, every "
-                 "line falls back to its account's default WBS (5.1.1.1 ESC, 5.2.1.1 WCC): see F04 in Data quality."))
+                 "line falls back to its account's default WBS (5.1.1.1 ESC, 5.2.1.1 WCC): see CHK04 in Data quality."))
 """)
 md("## T8: Data quality ledger (every check, with its numbers in `out/checks.md`)")
 code("""

@@ -27,8 +27,8 @@ Input files (paths from `[paths]` in `finrep.toml`; all columns read as text):
 
 WBS assignment, in order of precedence: an explicit `wbs` on the row; the purchase order's
 pdmbomgen spec (`po_map` -> `costs.csv` `WBS`); the person's `team_map` row (labor);
-the account's `default_wbs`. Unmapped rows are warnings F01/F02/F04 and fail R4 when the
-account is in scope. Rows posted after the as-of month are dropped with warning F19 (the extract
+the account's `default_wbs`. Unmapped rows are warnings CHK01/CHK02/CHK04 and fail R4 when the
+account is in scope. Rows posted after the as-of month are dropped with warning CHK19 (the extract
 may run past the last closed month; actuals for open months are never reported).
 
 ## Functions
@@ -71,12 +71,12 @@ Map the ledger to `fact_cost` rows of kind `actual` and `encumbrance`.
 - **ledger** (*Ledger*): From `read_ledger`.
 - **hardware** (*pandas.DataFrame, optional*): `finrep.pdmbom.hardware_model` output; gives each spec its WBS and EOC so purchase orders mapped in `po_map` land on the hardware element.
 - **salt_file** (*pathlib.Path, optional*): Where the per-project hashing salt lives (default `<project>/data/.salt`, git-ignored).
-- **explain** (*bool, optional*): Add a `wbs_rule` column saying how each row got its WBS (see `WBS_RULES`); used by `finrep build --explain-wbs` and check F33. Off by default, so `fact_cost.csv` is unchanged.
+- **explain** (*bool, optional*): Add a `wbs_rule` column saying how each row got its WBS (see `WBS_RULES`); used by `finrep build --explain-wbs` and check CHK33. Off by default, so `fact_cost.csv` is unchanged.
 
 **Returns**
 
 - **fact** (*pandas.DataFrame*): Columns `FACT_COLUMNS` (plus `wbs_rule` with `explain`). Labor rows are person-keyed (salted hash) and must stay local; every published view aggregates them.
-- **warnings** (*dict of str to pandas.DataFrame*): `F01` unmapped object codes, `F02` unmapped accounts, `F04` people not in `team_map`, `F18` hardware-WBS encumbrances with no `po_map` spec.
+- **warnings** (*dict of str to pandas.DataFrame*): `CHK01` unmapped object codes, `CHK02` unmapped accounts, `CHK04` people not in `team_map`, `CHK18` hardware-WBS encumbrances with no `po_map` spec.
 
 **Notes**
 
@@ -101,7 +101,7 @@ Keep only the listed accounts' rows (`[filter] accounts`) in every frame of a le
 **Returns**
 
 - **ledger** (*Ledger*): A copy whose four frames (and `purchase_orders`) hold only the listed accounts' rows; `files` is unchanged.
-- **left_out** (*pandas.DataFrame*): One row per other account found (check F28): `account`, `rows`, and the dollars left out: `actuals`, `payroll` and `encumbrances` (sums of `amount`) and `control` (the account's latest cumulative expense in `control_totals`).
+- **left_out** (*pandas.DataFrame*): One row per other account found (check CHK28): `account`, `rows`, and the dollars left out: `actuals`, `payroll` and `encumbrances` (sums of `amount`) and `control` (the account's latest cumulative expense in `control_totals`).
 
 ### open_po_lines
 
@@ -171,7 +171,7 @@ to the cent, with any rounding cent on the largest share so every line still sum
 original
 amount; `hours` and `fte` in proportion. A person with one row keeps the line whole; a
 person
-with none gets empty `team`/`wbs` (the account's default WBS follows, check F04).
+with none gets empty `team`/`wbs` (the account's default WBS follows, check CHK04).
 
 **Parameters**
 
@@ -190,12 +190,12 @@ finrep.ledger.unmapped_people(payroll: 'pd.DataFrame', team_map: 'pd.DataFrame')
 
 List the people whose payroll falls back to their account's `default_wbs`, one row each.
 
-These are the subjects of warning F04.
+These are the subjects of warning CHK04.
 
 The join is `build_fact_actuals`'s, through `split_labor`, so the people listed are
-exactly the ones F04 counts: a `person_id` absent from `team_map`, or present only on rows
-with no `wbs`. The table holds raw Employee Ids and is for fixing `team_map` locally: never
-write it to `out/` or anywhere git tracks. It holds no names (finrep never reads them, plan
+exactly the ones CHK04 counts: a `person_id` absent from `team_map`, or present only on
+rows with no `wbs`. The table holds raw Employee Ids and is for fixing `team_map` locally:
+never write it to `out/` or anywhere git tracks. It holds no names (finrep never reads them, plan
 §9).
 
 **Parameters**

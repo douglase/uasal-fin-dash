@@ -1,7 +1,7 @@
 # Configuration reference (`finrep.toml`)
 
 All paths are relative to the file. Loaded by `finrep.config.load_project`, which applies rule R7. finrep reads only
-the tables below; any other top-level table or key (a misspelt `[filters]`, say) has no effect, and warning F29 names
+the tables below; any other top-level table or key (a misspelt `[filters]`, say) has no effect, and warning CHK29 names
 it in the build.
 
 `finrep report -c` renders what the last `finrep build -c` wrote to `out/`. After any edit to `finrep.toml` other than
@@ -49,7 +49,7 @@ installed), `bomgen_log` (a saved build log as a fallback for R6).
 
 Optional. `accounts` lists the Account Numbers the report covers, as text or numbers
 (`accounts = ["1000001", "1000003"]`). Every other account's rows are left out right after the accounting data is
-read, so every table, figure and check (R2 included) sees only these accounts. Warning F28 names each account left out,
+read, so every table, figure and check (R2 included) sees only these accounts. Warning CHK28 names each account left out,
 with its rows and dollars; R11 stops the build when a listed account has no data at all. The report banner and
 `checks.md` say which accounts the report covers. With `adapter = "ua_analytics"` the UA checks see only these
 accounts too, except UA0, UA1 and PRIV, which are about the files. After adding or changing `[filter]`, run
@@ -69,7 +69,7 @@ Optional. How the labor estimate to complete is made.
 | `labor` | `"detailed"` | `"detailed"`: `labor_forecast.csv` (FTE per person and month) at each person's trailing rate. `"run_rate"`: the average labor of the last closed months is assumed to hold every month to `period_end`; `labor_forecast.csv` is not used for the forecast |
 | `run_rate_months` | 3 | how many closed months, ending at `as_of`, the run rate averages; a month with no labor counts as zero |
 
-With `labor = "run_rate"`, check F32 (information) gives the months averaged, the monthly labor and fringe, the FTE,
+With `labor = "run_rate"`, check CHK32 (information) gives the months averaged, the monthly labor and fringe, the FTE,
 the total to the end, and the detailed forecast's total for comparison; the report banner says the run rate is in use.
 Indirect cost is applied to the run rate as to the detailed forecast. Any other value is an R7 error. See
 [Forecast and estimate at completion](forecast-and-eac.md#labor-run-rate-labor_run_rate).

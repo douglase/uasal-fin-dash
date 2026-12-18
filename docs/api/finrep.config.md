@@ -305,5 +305,5 @@ Return an input table; an absent optional table is an empty frame with its colum
 - `run_rate_months`: `[forecast] run_rate_months`: closed months the run rate averages (default 3).
 - `short`: `[project] short`, the name used in labels (default: `name`).
 - `thresholds`: `[thresholds]` over the defaults.  Variance percent and dollars, whether both are needed, and the minimum cell headcount.
-- `unknown_tables`: Top-level keys of `finrep.toml` that are not in `TABLES`.  finrep ignores them; check F29 names them.
+- `unknown_tables`: Top-level keys of `finrep.toml` that are not in `TABLES`.  finrep ignores them; check CHK29 names them.
 - `waivers_enabled`: `[checks] waivers` (default False): whether waivers are applied.  When True, waivers.csv is applied and uncovered waivable failures block the build.

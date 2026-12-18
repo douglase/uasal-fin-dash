@@ -264,7 +264,7 @@ def test_runway_finds_where_the_funding_runs_out(ex):
     assert s["run_rate"] == pytest.approx(last3 / 3, abs=0.01) and s["run_rate_months"] == 3
     step = at.loc["Feb 1972", "cum_run_rate"] - at.loc["Jan 1972", "cum_run_rate"]
     assert step == pytest.approx(s["run_rate"], abs=0.02)
-    # the example is short in fiscal year 1972 (check F16); by month, from April 1972
+    # the example is short in fiscal year 1972 (check CHK16); by month, from April 1972
     assert (s["short_month"], s["funded_through"]) == ("Apr 1972", "Mar 1972")
     assert s["rr_short_month"] == "Mar 1972"
     assert runway[runway.gap > 0].month.iloc[0] == "Apr 1972"

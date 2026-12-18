@@ -29,18 +29,18 @@ The rules:
 * **Columns in** :data:`finrep.workbook.NOT_READ` (names, supervisors, pay rates, position
   numbers) are dropped at read time, before any value is stored (plan §9).
 * **Cross-file duplicates** (D4): within a month, a row of one stream that also appears in another
-  export is kept once and reported (F25).
+  export is kept once and reported (CHK25).
 * **Copies inside one export** (P71): a sheet made by pasting reports one after another (the data
   dump) starts its order again at each report: the fiscal period, or the date within one period,
   goes
-  back. A row repeated after such a restart is a copy and is dropped (F31); a row repeated inside
+  back. A row repeated after such a restart is a copy and is dropped (CHK31); a row repeated inside
   one stretch is kept, as separate transactions.
 * **As-of** (D5) comes from the balances file's ``Fiscal Year`` / ``Period Number``; it must agree
   with every ``ME<MM><YY>`` code in the file names and with ``finrep.toml`` ``as_of`` (UA1).
 * **Labor** (D6): general-ledger lines whose consolidation is in :data:`LABOR_CONSOLIDATIONS` are
   left out of ``actuals``; labor comes from the payroll reports, and R9 checks the two agree.
 * **Crosswalks** (:data:`BALANCE_TYPES`): a label outside them, or a fiscal period that is not
-  1-13, keeps the row out of the ledger and is reported with its dollars (F26).
+  1-13, keeps the row out of the ledger and is reported with its dollars (CHK26).
 
 Notes
 -----
@@ -231,7 +231,7 @@ READ_COLUMNS: dict[str, frozenset] = {
         }
     ),
 }
-#: The raw column whose dollars are reported for rows that are not read (check F30).
+#: The raw column whose dollars are reported for rows that are not read (check CHK30).
 RAW_DOLLARS = {
     "control": "Total Expense and Transfers Out",
     "gl": "Current Month Actuals",
@@ -243,7 +243,7 @@ RAW_DOLLARS = {
 #: without one they are only listed.
 STREAMS = ("control", "gl", "payroll", "po_ledger")
 #: ``Encumbrance Flag`` crosswalk: whether a purchase-order line is still open. A value outside
-#: it keeps the row out of the open purchase orders and is reported with its dollars (F26).
+#: it keeps the row out of the open purchase orders and is reported with its dollars (CHK26).
 ENCUMBRANCE_FLAGS = {
     "Y": "open",
     "YES": "open",
@@ -269,7 +269,7 @@ BALANCE_TYPES = {
 #: Consolidations whose general-ledger lines are labor (taken from the payroll reports instead,
 #: D6).
 LABOR_CONSOLIDATIONS = frozenset({"PERSONAL SERVICES", "PERS"})
-#: The only ``Category Description`` that F27 does not report.
+#: The only ``Category Description`` that CHK27 does not report.
 EXPENSE_CATEGORY = "EXPENSES"
 FA_OBJECT = "7950"
 ME_CODE_RE = re.compile(r"(?<![A-Za-z0-9])ME(\d{2})(\d{2})(?!\d)")
@@ -306,7 +306,7 @@ class Export:
         Rows that are neither data nor a header: totals, filter footers, titles, pasted pivots.
     after_end : pandas.DataFrame or None
         Rows after the table's end (a blank row not followed by the header again) whose
-        ``Account Number`` looks like data: not read, reported with their dollars (F30).
+        ``Account Number`` looks like data: not read, reported with their dollars (CHK30).
     header_repeats : list of int
         Rows where the header appears again; reading goes on below each (a second block).
     periods : str
@@ -517,7 +517,7 @@ def _table(rows, month: str, path: Path, sheet: str, digest: str) -> Export | No
     Data are the rows whose ``Account Number`` is all digits. A blank row ends the table unless the
     header appears again below it (a second block, as in the data dump's ITD Payroll Data); the
     header repeated inside the data is skipped the same way. Data-like rows after the end are kept
-    aside in ``after_end`` (F30); any other row is counted in ``ignored``.
+    aside in ``after_end`` (CHK30); any other row is counted in ``ignored``.
     """
     it = iter(rows)
     head = list(itertools.islice(it, HEADER_SEARCH_ROWS))
@@ -635,7 +635,7 @@ def _label(v) -> str:
 def _int(v) -> int | None:
     """Read a whole number as UA may print it (``4``, ``"04"``, ``4.0``, ``"2,027"``).
 
-    Anything else is None (F26).
+    Anything else is None (CHK26).
     """
     s = code_str(v).replace(",", "")
     if s.isdigit():
@@ -778,8 +778,8 @@ def canon_balances(e: Export) -> pd.DataFrame:
 def canon_po(e: Export) -> pd.DataFrame:
     """PO report -> canonical columns; ``status`` is ``open``/``closed`` from ``Encumbrance Flag``.
 
-    ``status`` is ``""`` for a flag outside :data:`ENCUMBRANCE_FLAGS` (F26) and ``"n/a"`` when the
-    report has no flag column (the older PO History), whose rows are listed but never used.
+    ``status`` is ``""`` for a flag outside :data:`ENCUMBRANCE_FLAGS` (CHK26) and ``"n/a"`` when
+    the report has no flag column (the older PO History), whose rows are listed but never used.
     """
     flagged = "Encumbrance Flag" in e.frame.columns
     flag = _col(e, "Encumbrance Flag", _label)
@@ -809,7 +809,7 @@ _CANON = {
     "payroll": canon_payroll,
     "po_ledger": canon_po,
 }
-#: The column that carries each stream's dollars in the receipts (F25, F26).
+#: The column that carries each stream's dollars in the receipts (CHK25, CHK26).
 DOLLARS = {"control": "cum_expense", "gl": "amount", "payroll": "amount", "po_ledger": "available"}
 
 
@@ -899,7 +899,7 @@ def _union(frames: list[pd.DataFrame]) -> tuple[pd.DataFrame, pd.DataFrame]:
     export
     that adds no row (each of its rows appears at least as often in some other export, as the data
     dump's Monthly Payroll Data in its ITD Payroll Data) is taken last, so it is the one whose rows
-    are dropped, all of them (``whole_export``; F25 reports it as information).
+    are dropped, all of them (``whole_export``; CHK25 reports it as information).
 
     Returns
     -------
@@ -948,9 +948,9 @@ class Month:
     gl, payroll, control : pandas.DataFrame
         Canonical rows after D4. ``gl`` and ``payroll`` hold only rows inside the crosswalks.
     duplicates : pandas.DataFrame
-        Rows dropped as cross-export duplicates (F25), with ``stream`` and ``kept_in``.
+        Rows dropped as cross-export duplicates (CHK25), with ``stream`` and ``kept_in``.
     unknown : pandas.DataFrame
-        Rows kept out of the ledger: unknown balance type or fiscal period (F26).
+        Rows kept out of the ledger: unknown balance type or fiscal period (CHK26).
     as_of : tuple of int or None
         ``(fiscal_year, fiscal_period)``: the balances file's period, else the file names' code.
     as_of_source : str
@@ -960,16 +960,16 @@ class Month:
     me_codes : list of tuple
         ``(file name, (fiscal_year, fiscal_period))`` for every ``ME<MM><YY>`` code in a file name.
     has_description : bool
-        Whether any GL export carries a line-description column (FA1, F24; question Q2).
+        Whether any GL export carries a line-description column (FA1, CHK24; question Q2).
     last_post_date : str
         Latest ``Post Date`` in the month's GL and payroll rows (ISO), a proxy for when the reports
         were pulled; ``""`` when there is none.
     key : str
         Unique label used in check ids (see :func:`read_months`).
     po : pandas.DataFrame
-        Purchase-order report rows after D4 (:func:`canon_po`), less unknown flags (F26).
+        Purchase-order report rows after D4 (:func:`canon_po`), less unknown flags (CHK26).
     copies : pandas.DataFrame
-        Rows dropped as copies inside one export (P71, F31), with ``stream`` and ``stretches``.
+        Rows dropped as copies inside one export (P71, CHK31), with ``stream`` and ``stretches``.
     """
 
     name: str
@@ -1035,7 +1035,7 @@ def _span(df: pd.DataFrame) -> str:
 
 
 def _split_unknown(df: pd.DataFrame, stream: str) -> tuple[pd.DataFrame, pd.DataFrame]:
-    """Rows inside the crosswalks, and the rest (F26) with ``field``, ``value`` and ``amount``.
+    """Rows inside the crosswalks, and the rest (CHK26) with ``field``, ``value`` and ``amount``.
 
     Purchase-order rows are kept out only for an ``Encumbrance Flag`` outside the crosswalk: their
     period (``BB`` for a balance brought forward) does not decide whether an order is open.
@@ -1627,7 +1627,7 @@ def check_r9(month: Month) -> CheckResult:
 
     Only periods up to the as-of are compared.
 
-    Periods after the as-of are left out, as they are from the ledger (F19). When the
+    Periods after the as-of are left out, as they are from the ledger (CHK19). When the
     general-ledger
     detail starts after the payroll, the summary says so: the GL export is then not
     inception-to-date
@@ -1805,7 +1805,7 @@ def check_ua2(months: list[Month]) -> list[CheckResult]:
 
 
 def check_f25(months: list[Month]) -> CheckResult:
-    """F25: rows dropped because another export of the same stream already holds them (D4).
+    """CHK25: rows dropped because another export of the same stream already holds them (D4).
 
     WARN when some export overlaps another in part. An export none of whose rows is new (wholly
     contained in the others, such as a monthly sheet beside an inception-to-date one) is only
@@ -1814,7 +1814,7 @@ def check_f25(months: list[Month]) -> CheckResult:
     title = "Rows repeated across exports (kept once)"
     d = [m.duplicates.assign(month=m.name) for m in months if len(m.duplicates)]
     if not d:
-        return CheckResult("F25", "F25", title, "PASS", "none")
+        return CheckResult("CHK25", "CHK25", title, "PASS", "none")
     d = pd.concat(d, ignore_index=True)
     d["enc_amount"] = d["enc_amount"].fillna(0.0).astype(float) if "enc_amount" in d else 0.0
     d["dollars"] = 0.0
@@ -1872,8 +1872,8 @@ def check_f25(months: list[Month]) -> CheckResult:
             )
         )
     return CheckResult(
-        "F25",
-        "F25",
+        "CHK25",
+        "CHK25",
         title,
         "WARN" if len(part) else "INFO",
         ". ".join(p[0].upper() + p[1:] for p in parts),
@@ -1882,7 +1882,7 @@ def check_f25(months: list[Month]) -> CheckResult:
 
 
 def check_f31(months: list[Month]) -> CheckResult:
-    """F31: rows dropped as copies inside one export (P71), with dollars, per stream and export.
+    """CHK31: rows dropped as copies inside one export (P71), with dollars, per stream and export.
 
     WARN when any row is dropped: the export repeats transactions (reports pasted one after
     another),
@@ -1893,7 +1893,7 @@ def check_f31(months: list[Month]) -> CheckResult:
     title = "Rows repeated inside one export (pasted-in reports; kept once)"
     d = [m.copies.assign(month=m.name) for m in months if len(m.copies)]
     if not d:
-        return CheckResult("F31", "F31", title, "PASS", "none")
+        return CheckResult("CHK31", "CHK31", title, "PASS", "none")
     d = pd.concat(d, ignore_index=True)
     d["encumbrance"] = d["enc_amount"].fillna(0.0).astype(float) if "enc_amount" in d else 0.0
     d["dollars"] = 0.0
@@ -1929,8 +1929,8 @@ def check_f31(months: list[Month]) -> CheckResult:
         for s, r in by.iterrows()
     )
     return CheckResult(
-        "F31",
-        "F31",
+        "CHK31",
+        "CHK31",
         title,
         "WARN",
         summ + " dropped as copies: each repeats a row of the same export after its periods start "
@@ -1940,11 +1940,15 @@ def check_f31(months: list[Month]) -> CheckResult:
 
 
 def check_f26(months: list[Month]) -> CheckResult:
-    """F26: rows outside the crosswalks (balance type, fiscal period), kept out of the ledger."""
+    """CHK26: rows outside the crosswalks (balance type, fiscal period), kept out of the ledger."""
     u = [m.unknown.assign(month=m.name) for m in months if len(m.unknown)]
     if not u:
         return CheckResult(
-            "F26", "F26", "Values outside the crosswalks (kept out of the ledger)", "PASS", "none"
+            "CHK26",
+            "CHK26",
+            "Values outside the crosswalks (kept out of the ledger)",
+            "PASS",
+            "none",
         )
     u = pd.concat(u, ignore_index=True)
     u["enc_amount"] = u["enc_amount"].fillna(0.0) if "enc_amount" in u else 0.0
@@ -1955,8 +1959,8 @@ def check_f26(months: list[Month]) -> CheckResult:
         .reset_index()
     )
     return CheckResult(
-        "F26",
-        "F26",
+        "CHK26",
+        "CHK26",
         "Values outside the crosswalks (kept out of the ledger)",
         "WARN",
         f"{int(t['rows'].sum())} rows kept out: amount {_money(t['amount'].sum())}, encumbrance "
@@ -1980,7 +1984,7 @@ def _raw_dollars(v) -> float:
 
 
 def check_f30(months: list[Month]) -> CheckResult:
-    """F30: rows that look like data (an all-digit ``Account Number``) below a table, not read.
+    """CHK30: rows that look like data (an all-digit ``Account Number``) below a table, not read.
 
     A table ends at a blank row unless the header appears again below it. Rows after the end are
     usually pasted pivots or notes; ones with an account number may be data cut off by a stray
@@ -2011,12 +2015,16 @@ def check_f30(months: list[Month]) -> CheckResult:
             )
     if not rows:
         return CheckResult(
-            "F30", "F30", title, "PASS", "none: nothing that looks like data follows a table's end"
+            "CHK30",
+            "CHK30",
+            title,
+            "PASS",
+            "none: nothing that looks like data follows a table's end",
         )
     t = pd.DataFrame(rows)
     return CheckResult(
-        "F30",
-        "F30",
+        "CHK30",
+        "CHK30",
         title,
         "WARN",
         f"{int(t['rows'].sum())} row(s), "
@@ -2032,7 +2040,7 @@ def check_f30(months: list[Month]) -> CheckResult:
 
 
 def check_f27(months: list[Month]) -> CheckResult:
-    """F27: ``Category Description`` other than EXPENSES (kept in the ledger).
+    """CHK27: ``Category Description`` other than EXPENSES (kept in the ledger).
 
     Reported so transfers or revenue show.
     """
@@ -2040,7 +2048,9 @@ def check_f27(months: list[Month]) -> CheckResult:
     if not any(
         e.role == "gl" and "Category Description" in e.headers for m in months for e in m.exports
     ):
-        return CheckResult("F27", "F27", title, "INFO", "not run: no Category Description column")
+        return CheckResult(
+            "CHK27", "CHK27", title, "INFO", "not run: no Category Description column"
+        )
     g = pd.concat(
         [m.gl[m.gl["balance_type"].eq("AC")].assign(month=m.name) for m in months],
         ignore_index=True,
@@ -2053,10 +2063,10 @@ def check_f27(months: list[Month]) -> CheckResult:
     )
     other = t[t["category"].ne(EXPENSE_CATEGORY)]
     if not len(other):
-        return CheckResult("F27", "F27", title, "PASS", "every actual line is EXPENSES", t)
+        return CheckResult("CHK27", "CHK27", title, "PASS", "every actual line is EXPENSES", t)
     return CheckResult(
-        "F27",
-        "F27",
+        "CHK27",
+        "CHK27",
         title,
         "INFO",
         "; ".join(
@@ -2069,7 +2079,7 @@ def check_f27(months: list[Month]) -> CheckResult:
 
 
 def check_fa(month: Month, project: Project | None = None) -> list[CheckResult]:
-    """FA1 and F24 on the F&A lines (object 7950), only when the GL has a line description (Q2)."""
+    """FA1 and CHK24 on the F&A lines (object 7950), when the GL has a line description (Q2)."""
     title = "F&A lines recompute at the stated rate"
     if not month.has_description:
         return [
@@ -2079,7 +2089,7 @@ def check_fa(month: Month, project: Project | None = None) -> list[CheckResult]:
                 title,
                 "INFO",
                 "not run: no line description in the general-ledger export "
-                "(question Q2), so F24 (F&A on excluded bases) is not run either",
+                "(question Q2), so CHK24 (F&A on excluded bases) is not run either",
             )
         ]
     fa = month.gl[month.gl["object_code"].eq(FA_OBJECT) & month.gl["balance_type"].eq("AC")].copy()
@@ -2133,8 +2143,8 @@ def check_fa(month: Month, project: Project | None = None) -> list[CheckResult]:
     if oc is None or "fa_base" not in oc.columns:
         res.append(
             CheckResult(
-                "F24",
-                "F24",
+                "CHK24",
+                "CHK24",
                 "F&A charged on bases the object codes exclude",
                 "INFO",
                 "not run: object_codes has no fa_base column",
@@ -2155,8 +2165,8 @@ def check_fa(month: Month, project: Project | None = None) -> list[CheckResult]:
         t["fa_base"] = t["base_object"].map(oc["fa_base"]).fillna("")
     res.append(
         CheckResult(
-            "F24",
-            "F24",
+            "CHK24",
+            "CHK24",
             "F&A charged on bases the object codes exclude",
             "WARN" if len(t) else "PASS",
             (
@@ -2201,7 +2211,7 @@ def checks(
         From :func:`read_months`.
     project : Project, optional
         Supplies ``as_of`` (UA1), the F&A rate (``[[indirect]]`` entry for object 7950; FA1) and
-        ``object_codes.fa_base`` (F24). Without it those comparisons are skipped.
+        ``object_codes.fa_base`` (CHK24). Without it those comparisons are skipped.
     loose : list of Export, optional
         From :func:`loose_files`, listed in UA0.
 
@@ -2210,8 +2220,8 @@ def checks(
     list of CheckResult
         UA0, UA1, BAL1 (per month), R9 and PO1 (newest month), UA2 (per pair of consecutive
         months),
-        F25, F31, F26, F27, F30, FA1 (+ F24), PRIV. The generic R2 then reconciles detail to every
-        balances file.
+        CHK25, CHK31, CHK26, CHK27, CHK30, FA1 (+ CHK24), PRIV. The generic R2 then reconciles
+        detail to every balances file.
     """
     res = [check_ua0(months, list(loose)), check_ua1(months, project)]
     res += check_bal1(months)

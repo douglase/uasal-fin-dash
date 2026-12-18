@@ -28,24 +28,28 @@ Every build runs a fixed list of checks and writes `checks.md` (human-readable r
 
 ## Warnings (listed in T8; the build continues)
 
+Warning and information checks are numbered `CHK01` to `CHK33`. Plain `F` numbers (F1 to F19) are the report's
+figures, which sit beside its tables T1 to T8; before decision P84 the checks shared that prefix (`F16` then is
+`CHK16` now, same number).
+
 | Id | Meaning |
 |---|---|
-| F01 / F02 | object code with no element of cost / account not in `accounts.csv` |
-| F04 | people charged but not in `team_map` (fell back to the account's default WBS); `tools/unmapped_staff.py` names them, locally |
-| F11 | labor forecast rows priced from `rates.csv` (no trailing actuals) |
-| F13, F13_nonlabor | labor and non-labor forecast rows in closed periods (ignored) |
-| F14 / F15 | hardware specs with no cost / with no WBS |
-| F16 | funding shortfall by fiscal year |
-| F17 | negative actuals (credits) by WBS |
-| F18 | encumbrances on hardware WBS elements with no `po_map` spec |
-| F19 | rows posted after the as-of month (dropped) |
-| F23 | hardware specs whose actual + open orders already exceed Best |
-| F28 | with `[filter] accounts`, the other accounts found in the accounting data, left out of the report, with their rows and dollars |
-| F29 | top-level tables or keys in `finrep.toml` that finrep does not read (no effect), with the closest table it does read |
-| F33 | WBS elements that carry cost (actuals, open encumbrances or forecast) but have no budget (9b = 0), with the dollars and how the rows were placed (`default_wbs`, `po_map` spec, forecast file) and their accounts; `finrep build --explain-wbs CODE` gives the detail |
-| F32 | with `[forecast] labor = "run_rate"`, information: the labor forecast is the average of the last closed months held to the end, with the months, monthly dollars, FTE, total and the detailed forecast's total |
-| F20, F24, ENC, PO | UA adapter only: payroll account columns differ, F&A on an excluded base, pre-encumbrances without detail, PO ledger not tied to the GL |
-| F25, F31, F26, F27, F30, PO1 | UA Analytics adapter only: rows repeated across exports (kept once; an export wholly contained in another is information), rows repeated inside one export after its order starts again (reports pasted one below another; dropped, with dollars), values outside the crosswalks (kept out of the ledger), general-ledger categories other than EXPENSES (kept), rows with an account number below a table's end (not read), open purchase orders against the GL's external encumbrances |
+| CHK01 / CHK02 | object code with no element of cost / account not in `accounts.csv` |
+| CHK04 | people charged but not in `team_map` (fell back to the account's default WBS); `tools/unmapped_staff.py` names them, locally |
+| CHK11 | labor forecast rows priced from `rates.csv` (no trailing actuals) |
+| CHK13, CHK13_nonlabor | labor and non-labor forecast rows in closed periods (ignored) |
+| CHK14 / CHK15 | hardware specs with no cost / with no WBS |
+| CHK16 | funding shortfall by fiscal year |
+| CHK17 | negative actuals (credits) by WBS |
+| CHK18 | encumbrances on hardware WBS elements with no `po_map` spec |
+| CHK19 | rows posted after the as-of month (dropped) |
+| CHK23 | hardware specs whose actual + open orders already exceed Best |
+| CHK28 | with `[filter] accounts`, the other accounts found in the accounting data, left out of the report, with their rows and dollars |
+| CHK29 | top-level tables or keys in `finrep.toml` that finrep does not read (no effect), with the closest table it does read |
+| CHK33 | WBS elements that carry cost (actuals, open encumbrances or forecast) but have no budget (9b = 0), with the dollars and how the rows were placed (`default_wbs`, `po_map` spec, forecast file) and their accounts; `finrep build --explain-wbs CODE` gives the detail |
+| CHK32 | with `[forecast] labor = "run_rate"`, information: the labor forecast is the average of the last closed months held to the end, with the months, monthly dollars, FTE, total and the detailed forecast's total |
+| CHK20, CHK24, ENC, PO | UA adapter only: payroll account columns differ, F&A on an excluded base, pre-encumbrances without detail, PO ledger not tied to the GL |
+| CHK25, CHK31, CHK26, CHK27, CHK30, PO1 | UA Analytics adapter only: rows repeated across exports (kept once; an export wholly contained in another is information), rows repeated inside one export after its order starts again (reports pasted one below another; dropped, with dollars), values outside the crosswalks (kept out of the ledger), general-ledger categories other than EXPENSES (kept), rows with an account number below a table's end (not read), open purchase orders against the GL's external encumbrances |
 
 ## Waivers (optional, off by default)
 
@@ -71,7 +75,7 @@ R2:JO-7120-03:197206,"December voucher keyed to January; the accounting office c
 A *Findings* block at the top names every failing check, non-waivable first and tagged with what it means for the build.
 The table that follows lists every check in the same order (failures, then DRAFT, WAIVED, WARN, then the rest). After
 the table, each check that has one prints its first 60 rows: the account-period
-differences for R2, the funding arithmetic for F16, the specs for F23, and so on. Those tables are what a reviewer can take
+differences for R2, the funding arithmetic for CHK16, the specs for CHK23, and so on. Those tables are what a reviewer can take
 to the accounting office.
 
 ## Practices and their sources

@@ -70,7 +70,7 @@ practice today, or `—` where the report gives a table or a check only. Table, 
 |---|---|---|---|---|
 | Time-phased baseline, frozen | EIA-748; GAO-20-195G | **Yes** | `baseline.csv` with `baseline_date`; never derived from the forecast | F1 |
 | Change log; only authorized changes move the budget | NPR 9501.2E; EIA-748 | **Yes** | `changes.csv`, reconciled in T7 | — |
-| Budget kept apart from funding | NPR 7120.5 | **Yes** | budget (9b) against `funding.csv` by fiscal year, check F16 | F6 |
+| Budget kept apart from funding | NPR 7120.5 | **Yes** | budget (9b) against `funding.csv` by fiscal year, check CHK16 | F6 |
 | A named manager for each control account | EIA-748 | Partly | `wbs.csv` has a `cam` column, shown in the WBS dictionary; no report is grouped by it | — |
 | Reserve held apart from the distributed budget | NPR 7120.5 (unallocated future expenses); NSF Research Infrastructure Guide (contingency) | No | the budget is fully distributed to work elements; a reserve can only be faked as a work element | — |
 | Reserve use logged, and unencumbered reserve tracked against the cost to go | NASA standard announcement of opportunity; NASA Project Planning and Control Handbook; NSF Research Infrastructure Guide | No | — | — |
@@ -96,8 +96,8 @@ practice today, or `—` where the report gives a table or a check only. Table, 
 |---|---|---|---|---|
 | Bottom-up estimate to complete | NPR 9501.2E; GAO-20-195G | **Yes** | labor in FTE at each person's trailing rate, non-labor as entered, hardware from pdmbomgen with a floor at spent plus on order, indirect by rate | F1, F2 |
 | Time-phased estimate to complete | NF 533Q | **Yes** | T3: three months, three quarters, fiscal years | F2 |
-| Estimate maturity by item | NASA Cost Estimating Handbook | **Yes** | Quote, ROM or WAG per specification; stale estimates flagged (F23) | F5 |
-| Cross-check the estimate by a second method | GAO-20-195G | Partly | the labor run rate (F32) against the detailed labor forecast; the whole project at its run rate on the funding runway, but no second estimate at completion | F18 |
+| Estimate maturity by item | NASA Cost Estimating Handbook | **Yes** | Quote, ROM or WAG per specification; stale estimates flagged (CHK23) | F5 |
+| Cross-check the estimate by a second method | GAO-20-195G | Partly | the labor run rate (CHK32) against the detailed labor forecast; the whole project at its run rate on the funding runway, but no second estimate at completion | F18 |
 | Staffing plan against actual | NASA Project Planning and Control Handbook; NPR 9501.2E (workforce lines) | Partly | FTE by team, history then forecast; the baseline holds dollars only, so there is no planned FTE to compare with | F3, F4 |
 | History of the estimate at completion, report over report | NASA Project Planning and Control Handbook; GAO-20-195G | **Yes** | one snapshot per report month, committed with the project's data (`[paths] history`); the estimate, budget and funding in every report | F16 |
 | Explain what moved the estimate since the last report | NPR 9501.2E (remarks) | **Yes** | the change since the report before, split exactly into the closed months against their forecast, the forecast for the months ahead, and earlier months restated, by part of cost and by work element | F17 |
@@ -121,7 +121,7 @@ practice today, or `—` where the report gives a table or a check only. Table, 
 
 | Practice | Asked for by | Status | finrep today | Chart |
 |---|---|---|---|---|
-| Funding against the estimate, by fiscal year | NPR 7120.5 | **Yes** | cumulative shortfall by fiscal year (F16), listed under *Decisions requested* | F6 |
+| Funding against the estimate, by fiscal year | NPR 7120.5 | **Yes** | cumulative shortfall by fiscal year (check CHK16), listed under *Decisions requested* | F6 |
 | Open purchase orders, tied to the ledger | institutional policy | **Yes** | the largest open orders with the balance available on each; PO1 | F7 |
 | Hardware status by procurement | NPR 9501.2E | **Yes** | T5: estimate, invoiced, on order and remaining per specification | F5 |
 | Procurement schedule: need date, quote, order, delivery | GAO-16-89G | Partly | `Need By` phases the money; dates of quote, order and receipt are in the data but are not shown as a schedule | — |

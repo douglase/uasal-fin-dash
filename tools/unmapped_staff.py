@@ -1,6 +1,6 @@
-"""Name the people whose payroll finrep could not place on the WBS (F04), to fix team_map.
+"""Name the people whose payroll finrep could not place on the WBS (CHK04), to fix team_map.
 
-The build counts these people (F04) and books their labor on their account's ``default_wbs``; it
+The build counts these people (CHK04) and books their labor on their account's ``default_wbs``; it
 never names them (plan §9). This tool lists each one with their Employee Id, the name the payroll
 exports give for it, why the join missed, their accounts, months and payroll lines, and drafts the
 ``team_map.csv`` rows to complete. Like ``fill_staff_ids.py`` (P68), it reads names outside the
@@ -18,7 +18,7 @@ there to fill in: ``team``, ``wbs``, ``labor_category``. The file's existing lin
 for byte; only
 people absent from it are added (none twice), and it must be a file git ignores, as
 ``staff_to_wbs.py`` writes it.
-Until their ``wbs`` is filled the people stay unmapped (F04) and a rerun lists them as ``in
+Until their ``wbs`` is filled the people stay unmapped (CHK04) and a rerun lists them as ``in
 team_map without a wbs``.
 
 Names files are payroll exports with ``Employee Name`` and ``Employee Id`` columns (the UA data
@@ -226,7 +226,7 @@ def _print_people(
         for r, s in zip(show["reason"], show["similar_team_map_id"])
     ]
     print(
-        f"{head}: {len(people):,} of {paid:,} people in the payroll are not mapped (F04): "
+        f"{head}: {len(people):,} of {paid:,} people in the payroll are not mapped (CHK04): "
         f"{int(people['lines'].sum()):,} payroll lines, "
         f"${people['amount'].sum():,.2f} in all, booked on their "
         "accounts' default_wbs."
@@ -257,7 +257,7 @@ def _draft_rows(people: pd.DataFrame, project, add: bool) -> None:
             f"{n} row(s), no names, to "
             f"{project.path('team_map')}: fill team, wbs and labor_category there "
             "(in Excel keep person_id as Text, or leading zeros are lost). Until then they stay "
-            "unmapped (F04)."
+            "unmapped (CHK04)."
         )
     elif len(stub):
         print(
@@ -279,7 +279,7 @@ def _write_list(show: pd.DataFrame, people: pd.DataFrame, out: Path) -> None:
 
 
 def main(argv: list[str] | None = None) -> int:
-    """Command line: name the people warning F04 counts and draft their ``team_map`` rows."""
+    """Command line: name the people warning CHK04 counts and draft their ``team_map`` rows."""
     a = _parser().parse_args(argv)
     if a.out:
         require_ignored(a.out)
@@ -292,7 +292,7 @@ def main(argv: list[str] | None = None) -> int:
     paid = ledger.payroll["person_id"].astype(str).nunique() if len(ledger.payroll) else 0
     head = f"{project.short}, as of {project.as_of_label}"
     if not len(people):
-        print(f"{head}: all {paid:,} people in the payroll are mapped in team_map (F04 passes).")
+        print(f"{head}: all {paid:,} people in the payroll are mapped in team_map (CHK04 passes).")
         return 0
 
     show = _print_people(people, project, a.names or default_sources(project), head, paid)

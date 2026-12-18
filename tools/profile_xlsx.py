@@ -225,7 +225,7 @@ def _header_lines(g: pd.DataFrame) -> tuple[int, list[str]]:
     L.append("")
     L.append(
         f"**Chosen header: Excel row {hdr + 1}**"
-        + (f" — WARNING F07: {len(tied)} rows tie on alias hits" if len(tied) > 1 else "")
+        + (f" — WARNING CHK07: {len(tied)} rows tie on alias hits" if len(tied) > 1 else "")
     )
     return hdr, L
 

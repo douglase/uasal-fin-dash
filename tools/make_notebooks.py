@@ -74,7 +74,7 @@ def banner():
     display(Markdown(f"**{project.name}** · {meta['performer']} → {meta['customer']}"
                      + (f" · {meta['agreement']}" if meta.get("agreement") else "")
                      + (f" · accounts {', '.join(meta['filter_accounts'])} only" if meta.get("filter_accounts") else "")
-                     + (" · labor forecast: run rate of the last closed months (F32)"
+                     + (" · labor forecast: run rate of the last closed months (CHK32)"
                         if meta.get("labor_forecast") == "run_rate" else "") + "  \\n"
                      f"**As of {meta['asof']}** (FY{meta['asof_fy']} period {meta['asof_fp']}) · built {meta['built']} · "
                      f"finrep `{meta['git_commit']}`" + (f" · data `{meta['data_commit']}`" if meta.get("data_commit") else "")
@@ -171,7 +171,7 @@ for c in chk["checks"]:
         items.append(f"**Approve or reject the waiver** for `{c['check_id']}`: {c['summary']} (the report is marked DRAFT until then).")
     if c["status"] == "FAIL" and c.get("waivable", True):
         items.append(f"**Resolve the finding** `{c['check_id']}`: {c['summary']}.")
-    if c["check_id"] == "F23" and c["status"] == "WARN":
+    if c["check_id"] == "CHK23" and c["status"] == "WARN":
         items.append(f"**Update the hardware cost model:** {c['summary'].replace('row(s)', 'spec(s)')} already cost more than their estimate in `costs.csv`.")
 owed = t6[t6.cause.eq("")]
 if len(owed):

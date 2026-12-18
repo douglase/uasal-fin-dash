@@ -12,10 +12,10 @@ finrep build -c examples/carruthers/finrep.toml
 ```
 FUVC: 2,943 fact rows · as of Dec 1971 · 7c $943,389.54 · EAC $1,202,425.40 · budget (9b) $1,178,042.13
   FAIL (waivable)      R2:JO-7120-03:197206: control $28,536.91 vs detail $26,676.91: Δ $1,860.00
-  WARN                 F11: 2 row(s)
-  WARN                 F16: FY1972: EAC exceeds cumulative funding by $56,282.40; FY1973: EAC exceeds cumulative funding by $52,425.40
-  WARN                 F19: 4 row(s)
-  WARN                 F23: 2 row(s)
+  WARN                 CHK11: 2 row(s)
+  WARN                 CHK16: FY1972: EAC exceeds cumulative funding by $56,282.40; FY1973: EAC exceeds cumulative funding by $52,425.40
+  WARN                 CHK19: 4 row(s)
+  WARN                 CHK23: 2 row(s)
   WARN                 R2: 71 of 72 account-periods tie to the cent; 1 differ (listed separately)
 wrote /path/to/uasal-fin-dash/examples/carruthers/out/ (release; waivers off)
 ```
@@ -72,7 +72,7 @@ the payroll joined `team_map`; the labor by team; and every check that did not p
 [debug    0.3s] payroll -> team_map join
     payroll: 3 people · id format: 6 digits: 3
     team_map: 4 rows · 4 distinct person_id · id format: number ending .0 (read as a decimal): 1; ...
-    join: 1 of 3 payroll people found in team_map; 2 not found ($32,488.00, shown as (unmapped), check F04)
+    join: 1 of 3 payroll people found in team_map; 2 not found ($32,488.00, shown as (unmapped), check CHK04)
     hint: 1 of the missing would match if spaces, a trailing .0 or leading zeros were ignored; ...
 ```
 
@@ -103,7 +103,7 @@ spec and its `costs.csv` WBS, the person's `team_map` row, or the account's `def
 name the file they came from (`labor_forecast.csv`, `nonlabor_forecast.csv`, `costs.csv`, `[[indirect]]`,
 `baseline.csv`, `changes.csv`). Give `--explain-wbs` more than once for several elements. `funding.csv` is by fiscal
 year and places nothing on the WBS. A labor group of fewer people than `min_cell_headcount` shows no dollars of its
-own. Check F33 lists every element that carries cost but has no budget, so the elements worth explaining are named
+own. Check CHK33 lists every element that carries cost but has no budget, so the elements worth explaining are named
 in every build.
 
 ## In Python

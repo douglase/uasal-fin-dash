@@ -34,7 +34,7 @@ What these rules cover, set against wider cost-control practice, and what is pro
 |---|---|
 | `finrep.config` | `finrep.toml` loader, fiscal-period helpers, rule R7 |
 | `finrep.ledger` | generic ledger adapter → `fact_cost` actuals and encumbrances |
-| `finrep.ua_analytics` | the raw UA Analytics reports → the generic `Ledger`, with checks UA0–UA2, BAL1, R9, F25–F27, FA1/F24, PRIV |
+| `finrep.ua_analytics` | the raw UA Analytics reports → the generic `Ledger`, with checks UA0–UA2, BAL1, R9, CHK25–CHK27, FA1/CHK24, PRIV |
 | `finrep.workbook`, `finrep.actuals`, `finrep.build`, `finrep.checks` | the University of Arizona workbook adapter and its checks (unchanged by the generic pipeline) |
 | `finrep.pdmbom` | the pdmbomgen bridge: hardware cost model, R6, remaining-to-complete |
 | `finrep.forecast` | labor, non-labor and indirect estimate-to-complete; baseline and change rows |

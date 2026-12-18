@@ -55,7 +55,7 @@ bomgen_log = "budget/bomgen_build.log"   # optional: `bomgen ... 2>&1 | tee` out
 waivers = false
 
 # Labor forecast: "detailed" (the default) prices labor_forecast.csv; "run_rate" assumes the last closed months'
-# average labor holds to period_end (check F32 compares the two). Uncomment to try it.
+# average labor holds to period_end (check CHK32 compares the two). Uncomment to try it.
 # [forecast]
 # labor = "run_rate"
 # run_rate_months = 3
