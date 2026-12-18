@@ -15,6 +15,22 @@ from finrep.project import build, read_fact_cost
 
 from .test_ledger_pipeline import EXAMPLE, example_toml
 
+
+def assert_same_snapshot(written, committed):
+    """The two snapshot files agree: to the byte, but for the cost-risk rows.
+
+    Those come from a Monte Carlo, whose draws may differ in the last digits between versions of
+    numpy, and are absent where the engine is not installed; they must agree within 1%.
+    """
+    a, b = pd.read_csv(written), pd.read_csv(committed)
+    exact = lambda d: d[d.table.ne("risk")].to_csv(index=False)  # noqa: E731
+    assert exact(a) == exact(b), written.name
+    ra, rb = a[a.table.eq("risk")], b[b.table.eq("risk")]
+    if len(ra) and len(rb):
+        assert ra.key.tolist() == rb.key.tolist()
+        assert (ra.amount.values / rb.amount.values - 1).__abs__().max() < 0.01
+
+
 EARLIER = ["1971-07.csv", "1971-08.csv", "1971-09.csv", "1971-10.csv", "1971-11.csv"]
 
 
@@ -53,7 +69,7 @@ def test_snapshot_adds_up_to_the_estimate_at_completion(ex):
 
 def test_build_writes_the_months_snapshot_and_the_committed_one_matches(ex):
     written = ex["out"] / "history" / "1971-12.csv"
-    assert written.read_bytes() == (EXAMPLE / "history" / "1971-12.csv").read_bytes()
+    assert_same_snapshot(written, EXAMPLE / "history" / "1971-12.csv")
     before = written.read_bytes()
     assert build(ex["toml"], quiet=True) == 0  # the same inputs write the same bytes
     assert written.read_bytes() == before
@@ -172,6 +188,28 @@ def test_notes_put_the_movement_in_words(ex):
     assert (T.signed_usd(-310.4), T.signed_usd(1485.2)) == ("−$310", "+$1,485")
 
 
+def test_snapshot_keeps_the_cost_risk_distribution(ex):
+    """With the hardware status, a snapshot keeps 9a at each quantile; the first one is F14's."""
+    pytest.importorskip("bomgen")
+    project = ex["project"]
+    hw = pd.read_csv(project.out_dir / "hardware.csv", dtype=str, keep_default_na=False)
+    hw[["best", "remaining"]] = hw[["best", "remaining"]].apply(pd.to_numeric, errors="coerce")
+    snap = H.snapshot(ex["fact"], project, hw)
+    risk = snap[snap.table.eq("risk")]
+    assert risk.key.tolist() == [f"{q:.2f}" for q in H.QUANTILES] and len(risk) == 21
+    assert risk.amount.is_monotonic_increasing and (risk.amount == risk.amount.round()).all()
+    eac = snap[snap.table.eq("total") & snap.key.eq("eac")].amount.iloc[0]
+    assert risk.amount.iloc[0] < eac < risk.amount.iloc[-1]
+    assert H.snapshot(ex["fact"], project)[lambda d: d.table.eq("risk")].empty  # no hw, no rows
+    first = H.initial_distribution(H.read(project, snap))
+    assert first.p.tolist() == list(H.QUANTILES) and first.eac.is_monotonic_increasing
+    july = H.trend(H.read(project, snap), project).eac.iloc[0]
+    assert first.eac.iloc[0] < july < first.eac.iloc[-1]  # July's estimate, inside July's spread
+    assert H.initial_distribution(snap) is None  # one report: no first report to compare with
+    no_risk = H.read(project, snap)[lambda d: d.table.ne("risk")]
+    assert H.initial_distribution(no_risk) is None
+
+
 def test_bridge_spans_a_skipped_month(ex):
     """With November's report missing, December is compared with October, two closed months."""
     project = ex["project"]
@@ -194,7 +232,7 @@ def test_example_history_regenerates_byte_identically(tmp_path):
         [sys.executable, str(work / "make_history.py")], check=True, capture_output=True
     )
     for name in EARLIER:
-        assert (work / "history" / name).read_bytes() == (EXAMPLE / "history" / name).read_bytes()
+        assert_same_snapshot(work / "history" / name, EXAMPLE / "history" / name)
 
 
 # ---------------------------------------------------------------- funding runway
@@ -342,6 +380,13 @@ def test_history_runway_and_heat_map_figures(ex):
         G.f14_eac_distribution([1.0e6, 1.2e6, 1.3e6], 1.2e6, 1.1e6, initial=("Jul 1971", 1.1e6))
     )
     assert "initial projection (Jul 1971 report) $1,100,000: 33% of trials at or below" in rule
+    assert "as projected in" not in rule
+    curve = pd.DataFrame({"eac": [0.9e6, 1.1e6, 1.2e6], "p": [0.05, 0.5, 0.95]})
+    assert "as projected in the Jul 1971 report" in text(
+        G.f14_eac_distribution(
+            [1.0e6, 1.2e6], 1.2e6, 1.1e6, initial=("Jul 1971", 1.1e6), initial_curve=curve
+        )
+    )
     assert "$1,202,425" in text(G.f16_eac_trend(H.trend(hist, project)))  # the last EAC, labelled
     bridge = text(G.f17_eac_bridge(H.bridge(hist, project, small=100.0)))
     assert "+$2,600" in bridge and "−$1,809" in bridge and "Smaller changes" in bridge

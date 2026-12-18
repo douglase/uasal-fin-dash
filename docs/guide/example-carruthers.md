@@ -109,6 +109,7 @@ routing workbook; that conversion is a design record kept with the project's dat
 | `po_map.csv`, `narratives.csv`, `waivers.csv` | purchase orders → specs; variance remarks; an approved waiver (applied only with waivers on) |
 | `budget/` | pdmbomgen's own Carruthers FUVC tables (`fuvc_pdmout.csv`, `specs.csv`, `bomgen.toml`, `costs.csv`; upstream commit in `UPSTREAM_COMMIT.txt`) with `WBS`, `EOC`, and `Need By` added to `costs.csv` and one cost-only row, `RFQ-FILTER-001` (corrector plates not yet in the CAD export) |
 | `data/` | the generated ledger: 478 transactions, 1,106 payroll lines (553 salary, 553 fringe), 19 commitment events, 72 control rows |
+| `liens.csv` | four liens and three threats against the `[reserve]` of $45,000; two liens were realized and closed in November 1971 ([Reserve, liens and threats](reserve.md)) |
 | `history/` | the report history: one snapshot per report, July to December 1971 ([Report history](history.md)). December's is written by the build |
 | `make_history.py` | writes the five earlier snapshots by building the example as of each earlier month, with labor forecast at the planned FTE and the purchase orders open that month (a test asserts the committed files are byte-identical) |
 | `make_data.py` | the deterministic generator (fixed seed; a test asserts the committed files are byte-identical) |

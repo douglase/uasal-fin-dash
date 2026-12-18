@@ -40,8 +40,9 @@ What these rules cover, set against wider cost-control practice, and what is pro
 | `finrep.forecast` | labor, non-labor and indirect estimate-to-complete; baseline and change rows |
 | `finrep.risk` | Monte Carlo on the EAC: labor by WBS element and hardware by spec, pdmbomgen's conventions ([Cost risk](cost-risk.md)) |
 | `finrep.history` | the report history: one snapshot per report month, the EAC trend and the bridge from the report before ([Report history](history.md)) |
+| `finrep.reserve` | the reserve against the open liens and threats, check CHK34 ([Reserve, liens and threats](reserve.md)) |
 | `finrep.model` | assembly, WBS roll-up, the NF 533 column arithmetic, variances |
-| `finrep.tables`, `finrep.figures` | T1–T8 and F1–F19 as pure functions |
+| `finrep.tables`, `finrep.figures` | T1–T8 and F1–F21 as pure functions |
 | `finrep.controls` | checks with receipts for the generic pipeline |
 | `finrep.project` | `finrep build -c` / `finrep report -c` drivers, provenance, WBS dictionary |
 | `finrep/notebooks/` | the three ledger reports, package data named by `[notebooks]` |

@@ -11,7 +11,7 @@ _Generated from the numpydoc docstrings by `tools/build_api_docs.py`; do not edi
 | [`finrep.config`](finrep.config.md) | Project configuration (`finrep.toml`) and fiscal-period helpers for the generic pipeline. |
 | [`finrep.controls`](finrep.controls.md) | Checks with receipts for the generic (ledger) pipeline. |
 | [`finrep.diagnose`](finrep.diagnose.md) | Step-by-step diagnostics for `finrep build -c ... --verbose` (P67). |
-| [`finrep.figures`](finrep.figures.md) | Figures F1-F19 as Vega-Altair charts (plan §2.2), following the dataviz method. |
+| [`finrep.figures`](finrep.figures.md) | Figures F1-F21 as Vega-Altair charts (plan §2.2), following the dataviz method. |
 | [`finrep.forecast`](finrep.forecast.md) | Estimate-to-complete and plan rows (plan §6.1, §6.3, §3.11; milestones M5-M6). |
 | [`finrep.history`](finrep.history.md) | The report history: what each month's report said, kept so the next one can compare. |
 | [`finrep.ingest_ua_raw`](finrep.ingest_ua_raw.md) | Direct UA Analytics export loader: PLACEHOLDER (decision P10). |
@@ -23,6 +23,7 @@ _Generated from the numpydoc docstrings by `tools/build_api_docs.py`; do not edi
 | [`finrep.privacy`](finrep.privacy.md) | Small-cell suppression for published labor tables (plan §9). |
 | [`finrep.project`](finrep.project.md) | Drive the generic pipeline: `finrep build` and `finrep report` with `-c finrep.toml`. |
 | [`finrep.report`](finrep.report.md) | `finrep report`: execute the notebook on out/ and export offline HTML (plan M7). |
+| [`finrep.reserve`](finrep.reserve.md) | The reserve, and the liens and threats against it (decision P85). |
 | [`finrep.risk`](finrep.risk.md) | Monte Carlo cost risk on the estimate at completion (P77). |
 | [`finrep.seeds`](finrep.seeds.md) | Seed-table builders for the control workbook (plan §3.3–3.5; decisions P13, P14, P20, P23). |
 | [`finrep.snapshots`](finrep.snapshots.md) | Assemble actuals from overlapping monthly snapshots. Plan §5.3, §5.5; decision P12. |

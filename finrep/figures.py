@@ -1,4 +1,4 @@
-"""Figures F1-F19 as Vega-Altair charts (plan §2.2), following the dataviz method.
+"""Figures F1-F21 as Vega-Altair charts (plan §2.2), following the dataviz method.
 
 Conventions (from the dataviz skill's reference palette, validated for colour-vision deficiency):
 one axis per chart (never a dual axis); categorical hues assigned in **fixed slots** (an element
@@ -1017,6 +1017,7 @@ def f14_eac_distribution(
     funding: float | None = None,
     realized: float | None = None,
     initial: tuple[str, float] | None = None,
+    initial_curve: pd.DataFrame | None = None,
 ):
     """F14: the estimate at completion over all trials as a cumulative probability.
 
@@ -1027,6 +1028,8 @@ def f14_eac_distribution(
     trials at or below it: the confidence that the project finishes within that amount.
     ``initial`` is ``(report, eac)``, the first report in the history and its estimate at
     completion (:func:`finrep.history.initial_projection`), drawn as one more rule.
+    ``initial_curve`` is that report's own distribution, ``eac, p``
+    (:func:`finrep.history.initial_distribution`), drawn as a dotted curve named at its top.
     """
     import numpy as np
 
@@ -1086,7 +1089,17 @@ def f14_eac_distribution(
         .mark_text(align="right", color=INK, fontSize=14)
         .encode(x="x:Q", y="y:Q", text="label:N")
     )
-    return alt.layer(line, rules, tag, text).properties(
+    layers = [line, rules, tag, text]
+    if initial_curve is not None and initial:
+        first = alt.Chart(initial_curve).encode(x="eac:Q", y="p:Q")
+        named = initial_curve.tail(1).assign(label=f"as projected in the {initial[0]} report")
+        layers.append(first.mark_line(color=INK, strokeWidth=1.5, strokeDash=[2, 3]))
+        layers.append(
+            alt.Chart(named)
+            .mark_text(align="right", dy=14, color=INK, fontSize=12)
+            .encode(x="eac:Q", y="p:Q", text="label:N")
+        )
+    return alt.layer(*layers).properties(
         width=900,
         height=340,
         title="F14. Estimate at completion: confidence of finishing at or below each amount",
@@ -1444,3 +1457,95 @@ def f19_variance_heatmap(variance: pd.DataFrame, project, cap: float = 25.0):
         height=max(120, 24 * len(rows)),
         title="Cumulative variance against plan, by work element and month",
     )
+
+
+RESERVE_PARTS = ["Reserve", "Lien, encumbered", "Lien, not encumbered", "Threat"]
+RESERVE_COLORS = [PALETTE[0], PALETTE[6], PALETTE[3], PALETTE[1]]
+
+
+def f20_reserve(status: dict):
+    """F20: the reserve beside the open liens and threats, as three bars on one dollar axis.
+
+    The liens bar is stacked: the part already encumbered (a hold placed against the reserve),
+    then the rest. A lien bar longer than the reserve bar is a reserve that will not cover them.
+
+    Parameters
+    ----------
+    status : dict
+        :func:`finrep.reserve.status` output.
+    """
+    alt = _alt()
+    rows = pd.DataFrame(
+        [
+            ("Reserve", RESERVE_PARTS[0], status["reserve"]),
+            ("Liens", RESERVE_PARTS[1], status["encumbered"]),
+            ("Liens", RESERVE_PARTS[2], status["liens"] - status["encumbered"]),
+            ("Threats", RESERVE_PARTS[3], status["threats"]),
+        ],
+        columns=["bar", "part", "usd"],
+    )
+    rows["rank"] = rows["part"].map(RESERVE_PARTS.index)
+    ends = rows.groupby("bar", as_index=False)["usd"].sum()
+    ends["label"] = ends["usd"].map(lambda v: f"${v:,.0f}")
+    y = alt.Y("bar:N", sort=["Reserve", "Liens", "Threats"], title=None)
+    bars = (
+        alt.Chart(rows)
+        .mark_bar(size=22, cornerRadiusEnd=3, stroke="#ffffff", strokeWidth=2)
+        .encode(
+            y=y,
+            x=alt.X("usd:Q", title="USD", axis=alt.Axis(format="$,.2s")),
+            color=alt.Color(
+                "part:N", title=None, scale=alt.Scale(domain=RESERVE_PARTS, range=RESERVE_COLORS)
+            ),
+            order="rank:Q",
+            tooltip=["part:N", alt.Tooltip("usd:Q", format="$,.0f")],
+        )
+    )
+    text = (
+        alt.Chart(ends)
+        .mark_text(align="left", dx=6, fontSize=11, color=INK)
+        .encode(y=y, x="usd:Q", text="label:N")
+    )
+    return alt.layer(bars, text).properties(
+        width=520, height=120, title="The reserve against the open liens and threats"
+    )
+
+
+def f21_reserve_trend(trend: pd.DataFrame):
+    """F21: the reserve, what is left of it unencumbered, and the liens and threats, by report.
+
+    Parameters
+    ----------
+    trend : pandas.DataFrame
+        :func:`finrep.history.trend` output; reports with no reserve figures are left out.
+    """
+    alt = _alt()
+    SERIES = {
+        "reserve": "Reserve",
+        "unencumbered": "Reserve, unencumbered",
+        "liens": "Open liens",
+        "threats": "Open threats",
+    }
+    t = trend.dropna(subset=["reserve"])
+    order = t["report"].tolist()
+    long = t.rename(columns=SERIES).melt(
+        id_vars=["report"], value_vars=list(SERIES.values()), var_name="series", value_name="usd"
+    )
+    base = alt.Chart(long).encode(
+        x=alt.X("report:O", sort=order, title="Report month", axis=alt.Axis(labelAngle=0)),
+        y=alt.Y("usd:Q", title="USD", axis=alt.Axis(format="$,.2s")),
+        color=alt.Color(
+            "series:N",
+            title=None,
+            scale=alt.Scale(
+                domain=list(SERIES.values()),
+                range=[PALETTE[0], PALETTE[2], PALETTE[6], PALETTE[1]],
+            ),
+            legend=alt.Legend(labelLimit=300),
+        ),
+        tooltip=["report:O", "series:N", alt.Tooltip("usd:Q", format="$,.0f")],
+    )
+    return alt.layer(
+        base.mark_line(strokeWidth=2),
+        base.mark_point(size=64, filled=True, stroke="#ffffff", strokeWidth=2),
+    ).properties(width=640, height=240, title="Reserve, liens and threats, report by report")

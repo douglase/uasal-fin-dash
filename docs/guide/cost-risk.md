@@ -85,7 +85,7 @@ named (`finrep.risk.risk_issues`); the build does not read the file.
 |---|---|
 | A. At a glance | the point estimate, P50, P70 and P84 of the EAC, the EAC with all uncertainties realized; the share of trials within the budget (9b) and within the funding |
 | B. Labor and hardware | F12: 100 trials' cumulative labor and hardware cost on one chart, the point estimate bold, all uncertainties realized dashed; P16/P50/P84 and all-realized at completion |
-| C. Total project | F13: the same trials' total cost (the same chart function), with the budget, funding and all-realized curve; F14: the EAC's cumulative probability, with the confidence of finishing within the point estimate, the budget, the funding, the all-realized EAC and, with a [report history](history.md), the first report's estimate at completion (the initial projection); the percentile table |
+| C. Total project | F13: the same trials' total cost (the same chart function), with the budget, funding and all-realized curve; F14: the EAC's cumulative probability, with the confidence of finishing within the point estimate, the budget, the funding, the all-realized EAC and, with a [report history](history.md), the first report's estimate at completion and its own curve, dotted (the initial projection); the percentile table |
 | D. Where the spread comes from | F15: each labor group and hardware spec, P16 to P84 with P50, the point and the all-realized value, largest share of the variance first; the table |
 | E. Inputs and method | the settings, the uncertainties applied and where each came from, `labor_risk.csv`, the tie to 9a |
 

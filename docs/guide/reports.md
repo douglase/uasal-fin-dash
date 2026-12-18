@@ -45,6 +45,7 @@ chart, and a table next to every chart in the notebooks.
 
 | `f16_eac_trend`, `f17_eac_bridge` | section A: the estimate at completion, budget and funding report by report; a waterfall from the last report's estimate to this one's, a bar per cause and part of cost ([Report history](history.md)) |
 | `f18_funding_runway` | section E: cumulative cost (forecast, and run rate) against the funding step line by month, with a ring where the funding runs out |
+| `f20_reserve`, `f21_reserve_trend` | section K: the reserve beside the open liens (encumbered and not) and threats; the four totals report by report ([Reserve, liens and threats](reserve.md)) |
 | `f19_variance_heatmap` | section D: work elements by month, colored on a diverging scale by cumulative variance as a share of the element's budget |
 
 Charts F16 and F17 do not start their value axis at zero: both are read for movement between values that sit close

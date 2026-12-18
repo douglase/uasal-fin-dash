@@ -29,6 +29,7 @@ from pathlib import Path
 
 import pandas as pd
 
+from finrep import reserve
 from finrep.checks import CENT
 from finrep.config import Project
 from finrep.model import columns_533, eac_rows, sort_codes
@@ -39,6 +40,11 @@ COLUMNS = ["as_of_ord", "table", "key", "period_ord", "kind", "amount"]
 #: ``key`` values of the ``total`` rows: budget (9b), estimate at completion (9a), cumulative
 #: actual (7c), unfilled orders (10) and the funding available over the whole project.
 TOTALS = ("budget", "eac", "actual", "open", "funding")
+#: Further ``total`` keys: the reserve and the open liens and threats
+#: (:func:`finrep.reserve.status`).
+RESERVE = ("reserve", "liens", "encumbered", "threats")
+#: The shares of trials at which a snapshot keeps the cost-risk distribution of 9a (``risk`` rows).
+QUANTILES = (0.01, *[round(0.05 * i, 2) for i in range(1, 20)], 0.99)
 #: The three causes :func:`bridge` splits a change in the estimate at completion into.
 CAUSES = ("closed months", "remaining forecast", "earlier months restated")
 
@@ -63,7 +69,23 @@ def _months(hist: pd.DataFrame, as_of_ord: int) -> pd.DataFrame:
     return m.groupby(["key", "period_ord"])["amount"].sum().rename("amount").reset_index()
 
 
-def snapshot(fact: pd.DataFrame, project: Project) -> pd.DataFrame:
+def _risk_rows(fact: pd.DataFrame, project: Project, hw: pd.DataFrame) -> list[tuple]:
+    """Return the ``risk`` rows: 9a at each of :data:`QUANTILES`, in whole dollars.
+
+    Empty when the Monte Carlo engine (pdmbomgen) is not installed or ``[risk]`` is not valid:
+    the cost-risk report says so itself, and the build goes on without the rows.
+    """
+    from finrep import risk
+
+    try:
+        eac = risk.eac_risk(fact, project, hw).eac
+    except (ImportError, ValueError):
+        return []
+    values = pd.Series(eac).quantile(list(QUANTILES)).round(0)
+    return [("risk", f"{q:.2f}", 0, "", float(v)) for q, v in values.items()]
+
+
+def snapshot(fact: pd.DataFrame, project: Project, hw: pd.DataFrame | None = None) -> pd.DataFrame:
     """Return this report's snapshot: totals, 9a and 9b per work element, monthly cost by part.
 
     Parameters
@@ -71,12 +93,16 @@ def snapshot(fact: pd.DataFrame, project: Project) -> pd.DataFrame:
     fact : pandas.DataFrame
         The assembled ``fact_cost`` (with the roll-up columns).
     project : Project
+    hw : pandas.DataFrame, optional
+        The hardware status (``out/hardware.csv``). With it, the snapshot also keeps the
+        cost-risk distribution of the estimate at completion, as ``risk`` rows.
 
     Returns
     -------
     pandas.DataFrame
-        :data:`COLUMNS`. ``table`` is ``total`` (``key`` in :data:`TOTALS`), ``wbs`` (``key`` a
-        ``report_in_t2`` code, ``kind`` ``9a`` or ``9b``) or ``month`` (``key`` a
+        :data:`COLUMNS`. ``table`` is ``total`` (``key`` in :data:`TOTALS` and :data:`RESERVE`),
+        ``risk`` (``key`` a share of trials from :data:`QUANTILES`, the amount 9a there), ``wbs``
+        (``key`` a ``report_in_t2`` code, ``kind`` ``9a`` or ``9b``) or ``month`` (``key`` a
         part of cost, ``kind`` ``actual`` through the as-of month and ``forecast`` after it).
         The ``month`` rows add to the estimate at completion, and so do the ``9a`` rows.
     """
@@ -87,6 +113,10 @@ def snapshot(fact: pd.DataFrame, project: Project) -> pd.DataFrame:
     funding = pd.to_numeric(project.table("funding")["amount_available"], errors="coerce").sum()
     for key, value in zip(TOTALS, (tot["9b"], tot["9a"], tot["7c"], tot["10"], funding)):
         rows.append(("total", key, 0, "", float(value)))
+    held = reserve.status(project, tot["9a"], tot["7c"])
+    rows += [("total", key, 0, "", held[key]) for key in RESERVE]
+    if hw is not None:
+        rows += _risk_rows(fact, project, hw)
     for code in sort_codes(t2.index.drop("TOTAL")):
         for col in ("9a", "9b"):
             rows.append(("wbs", code, 0, col, float(t2.loc[code, col])))
@@ -152,15 +182,17 @@ def trend(hist: pd.DataFrame, project: Project) -> pd.DataFrame:
     Returns
     -------
     pandas.DataFrame
-        ``as_of_ord, report`` (``Mon YYYY``), the :data:`TOTALS` columns, ``vac`` (budget − eac)
-        and ``eac_change`` (against the report before; NaN on the first).
+        ``as_of_ord, report`` (``Mon YYYY``), the :data:`TOTALS` and :data:`RESERVE` columns
+        (NaN where a snapshot has none), ``vac`` (budget − eac), ``eac_change`` (against the
+        report before; NaN on the first) and ``unencumbered`` (reserve − encumbered).
     """
     t = hist[hist["table"].eq("total")].pivot(index="as_of_ord", columns="key", values="amount")
-    t = t.reindex(columns=list(TOTALS)).sort_index().reset_index()
+    t = t.reindex(columns=[*TOTALS, *RESERVE]).sort_index().reset_index()
     t.columns.name = None
     t.insert(1, "report", [_label(project, int(o)) for o in t["as_of_ord"]])
     t["vac"] = (t["budget"] - t["eac"]).round(2)
     t["eac_change"] = t["eac"].diff().round(2)
+    t["unencumbered"] = (t["reserve"] - t["encumbered"]).round(2)
     return t
 
 
@@ -186,6 +218,23 @@ def initial_projection(hist: pd.DataFrame, project: Project) -> tuple[str, pd.Da
     curve = project.month_frame()
     curve["cum"] = by.reindex(curve["period_ord"]).fillna(0.0).cumsum().round(2).values
     return _label(project, first), curve
+
+
+def initial_distribution(hist: pd.DataFrame) -> pd.DataFrame | None:
+    """Return the cost-risk distribution of 9a that the first report in the history kept.
+
+    Returns
+    -------
+    pandas.DataFrame or None
+        ``eac, p``: the estimate at completion at each share of trials in :data:`QUANTILES`, as
+        that report's Monte Carlo drew it. None with fewer than two reports, or when the first
+        one kept no distribution (the engine was not installed when it was built).
+    """
+    reports = sorted(hist["as_of_ord"].unique())
+    rows = hist[hist["table"].eq("risk") & hist["as_of_ord"].eq(reports[0])] if reports else hist
+    if len(reports) < 2 or not len(rows):
+        return None
+    return pd.DataFrame({"eac": rows["amount"].values, "p": rows["key"].astype(float).values})
 
 
 def bridge(hist: pd.DataFrame, project: Project, small: float = 0.0) -> pd.DataFrame:

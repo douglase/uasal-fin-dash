@@ -157,6 +157,16 @@ The report opens with one page for leadership.
 9. **J. T8, data-quality ledger.** Every check the software ran, with its result. The numbers behind each are in the
    [checks with receipts](../example/checks.md).
 
+10. **K. Reserve, liens and threats.** The reserve the project holds, set against what may draw on it. A *threat*
+    is a risk being watched; a *lien* is one that is likely to happen or has, with its task, reason, cost and
+    schedule impact; the *encumbered* part of a lien is reserve already set aside for it. **F20** draws three bars
+    on one scale: the reserve, the liens (split into encumbered and not), and the threats. A liens bar longer
+    than the reserve bar means the reserve will not cover them. The sentence under it gives the *unencumbered*
+    reserve as a share of the cost still to go, against the project's guideline (25% unless set): a project with
+    most of its work ahead and little unencumbered reserve is exposed, whatever its variance at completion says.
+    The table lists each open item, and **F21** shows the four totals report by report. None of these amounts is
+    in the estimate at completion until the lien is realized and entered in the forecast.
+
 ## The budget by WBS page
 
 A second page, listed in the **Reports** row of the bar at the top of every page, gives the complete budget by work element: every element,
@@ -196,7 +206,9 @@ stated uncertainty, and adds what is already spent. Read it in this order:
 - **Total project** (F13 and F14): the same trials with everything added. F14 reads off the confidence of finishing
   at or below the estimate, the budget and the funding. With a report history it also marks the initial
   projection, the first report's estimate at completion: the share of trials at or below it is the chance, as
-  things stand now, of still finishing where the project first said it would.
+  things stand now, of still finishing where the project first said it would. The dotted curve is that first
+  report's own confidence curve. Where today's solid curve sits to its right, the project has become more
+  expensive; where it is steeper, the estimate has become more certain.
 - **Where the spread comes from** (F15): each work element's labor and each hardware item, longest bar first. The
   longest bars are where better estimates (a quote in place of a rough estimate, a firmer staffing plan) narrow the
   range most.
@@ -224,6 +236,8 @@ the `Uncertainty` column of engineering's `costs.csv`. Labor is shown only for g
 - **FTE-month**: one person working full time for one month (173.33 hours).
 - **Report history**: one small file per monthly report, kept with the project's files, holding that report's
   headline numbers. It is how this month's report knows what last month's said.
+- **Reserve**: money the project holds for what the plan did not foresee. NASA calls it unallocated future
+  expenses (UFE). **Lien**, **threat** and **encumbered** are explained under section K.
 - **Run rate**: the average monthly cost of the last three closed months, assumed to continue.
 - **Runway**: how long the funding available lasts at the forecast or at the run rate.
 - **Waivable and non-waivable**: a waivable failure is a disagreement with an outside reference (the ledger's control

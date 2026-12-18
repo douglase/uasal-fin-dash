@@ -32,6 +32,7 @@ milestones = "milestones.csv"
 po_map = "po_map.csv"
 waivers = "waivers.csv"
 narratives = "narratives.csv"     # the project manager's variance explanations (T6)
+liens = "liens.csv"               # liens and threats against the reserve (section K)
 actuals = "data/actuals.csv"
 payroll = "data/payroll.csv"
 encumbrances = "data/encumbrances.csv"
@@ -59,6 +60,10 @@ waivers = false
 # [forecast]
 # labor = "run_rate"
 # run_rate_months = 3
+
+[reserve]                          # the reserve the project holds, for section K and check CHK34
+amount = 45000                     # USD available, held by the division for this project
+guideline_pct = 25                 # unencumbered reserve to hold, as a percentage of the cost to go
 
 [risk]                             # the cost-risk tab (ledger_risk_report): read when the report runs, not by the build
 labor = "labor_risk.csv"           # wbs, uncertainty, note: 1 sigma on each element's remaining labor (a parent covers its leaves)

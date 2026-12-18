@@ -42,6 +42,7 @@ from finrep import diagnose as D
 from finrep import forecast as F
 from finrep import history as H
 from finrep import pdmbom as B
+from finrep import reserve as V
 from finrep import tables as T
 from finrep.actuals import _salt, person_key
 from finrep.config import NOTEBOOK_DIR, Project, load_project
@@ -362,6 +363,9 @@ def _run_checks(
     results += C.warnings_to_results(warn)
     results += adapter_checks
     results.append(C.check_f33(fact, placement, project.as_of_ord))
+    if project.has("liens") or project.reserve["amount"]:
+        tot = t1.loc["TOTAL"]
+        results.append(V.check(project, V.status(project, tot["9a"], tot["7c"])))
     if project.unknown_tables:
         results.append(C.check_f29(project))
     wv = project.table("waivers") if len(project.table("waivers")) else None
@@ -477,7 +481,7 @@ def _write_outputs(
             index=name not in ("T6", "T7", "T7_changes", "workforce", "monthly", "eac_by_fy"),
         )
     if not meta["failed"]:  # a report that would be wrong is not remembered
-        H.write(project, H.snapshot(fact, project))
+        H.write(project, H.snapshot(fact, project, hw_status))
     C.write_checks(results, meta, out)
     (out / "meta.json").write_text(json.dumps(meta, indent=1, default=str))
     trace.step(f"wrote {out}", [])

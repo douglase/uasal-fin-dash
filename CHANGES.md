@@ -19,6 +19,13 @@ Dates are ISO; decision ids (`P<n>`) refer to the [decision log](docs/developmen
   - chart **F19**, a heat map of cumulative variance by work element and month
     (`finrep.tables.variance_by_month`).
 
+  - **Liens and threats against the reserve** (decision P85): `liens.csv` and `[reserve] amount` give section K of
+    the cost report, with chart **F20** (the reserve beside the open liens and threats), chart **F21** (their
+    trend) and check **CHK34**. The terms are the NASA Project Planning and Control Handbook's, quoted in the
+    guide page *Reserve, liens and threats* (`finrep.reserve`).
+  - The first report's own **probability curve on F14**: each snapshot now keeps the cost-risk distribution of the
+    estimate (decision P86).
+
   The data-repository template sets the `history` key, and its `scripts/build_reports.sh` commits the month's
   snapshot from the default branch when `HISTORY_PUSH_TOKEN` is set. An existing data repository needs the key and
   `scripts/update_from_template.sh` for the trend; F18 and F19 need neither.

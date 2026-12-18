@@ -25,7 +25,7 @@ settings and says what changed.
 ## `[paths]`
 
 `wbs`, `object_codes`, `accounts` (required); `team_map`, `rates`, `labor_forecast`, `nonlabor_forecast`, `baseline`,
-`changes`, `funding`, `milestones`, `po_map`, `waivers`, `narratives` (optional tables); `actuals`, `payroll` (required
+`changes`, `funding`, `milestones`, `po_map`, `waivers`, `narratives`, `liens` (optional tables); `actuals`, `payroll` (required
 extracts); `encumbrances`, `control_totals` (optional extracts); `out` (default `out`).
 
 `history` (optional) names the folder of the [report history](history.md); without it nothing is written outside
@@ -73,6 +73,12 @@ With `labor = "run_rate"`, check CHK32 (information) gives the months averaged, 
 the total to the end, and the detailed forecast's total for comparison; the report banner says the run rate is in use.
 Indirect cost is applied to the run rate as to the detailed forecast. Any other value is an R7 error. See
 [Forecast and estimate at completion](forecast-and-eac.md#labor-run-rate-labor_run_rate).
+
+## `[reserve]`
+
+`amount` (default 0): the reserve available now, in dollars. `guideline_pct` (default 25): the unencumbered reserve
+to hold, as a percentage of the cost to go. With `[paths] liens`, they drive section K and check CHK34; see
+[Reserve, liens and threats](reserve.md).
 
 ## `[risk]`
 

@@ -195,7 +195,8 @@ These are the subjects of warning CHK04.
 The join is `build_fact_actuals`'s, through `split_labor`, so the people listed are
 exactly the ones CHK04 counts: a `person_id` absent from `team_map`, or present only on
 rows with no `wbs`. The table holds raw Employee Ids and is for fixing `team_map` locally:
-never write it to `out/` or anywhere git tracks. It holds no names (finrep never reads them, plan
+never write it to `out/` or anywhere git tracks. It holds no names (finrep never reads them,
+plan
 §9).
 
 **Parameters**

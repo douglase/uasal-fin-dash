@@ -27,6 +27,8 @@ One long table, `as_of_ord, table, key, period_ord, kind, amount`:
 | `table` | `key` | `kind` | Rows |
 |---|---|---|---|
 | `total` | `budget`, `eac`, `actual`, `open`, `funding` | | 9b, 9a, 7c, 10, and the funding available over the whole project |
+| `total` | `reserve`, `liens`, `encumbered`, `threats` | | the reserve and the open liens and threats ([Reserve, liens and threats](reserve.md)) |
+| `risk` | a share of trials, `0.01` to `0.99` | | 9a at that share of the cost-risk trials, in whole dollars: the distribution F14 draws, at 21 points |
 | `wbs` | a work element at the `report_in_t2` depth | `9a`, `9b` | T2's estimate and budget per element |
 | `month` | a part of cost (Labor, Hardware, Indirect, Travel, Other direct) | `actual` through the as-of month, `forecast` after | the five curves of F1, month by month |
 
@@ -77,6 +79,7 @@ H.trend(hist, project)  # one row per report: budget, eac, actual, open, funding
 H.bridge(hist, project)  # the steps from the report before to this one
 H.wbs_change(hist, project)  # each work element's 9a in the two reports, and the change
 H.initial_projection(hist, project)  # (report, curve): the first report's cumulative cost by month
+H.initial_distribution(hist)  # the first report's cost-risk distribution of 9a: eac, p
 H.notes(H.trend(hist, project))  # the movement in words, as the cost report prints it
 ```
 
@@ -84,18 +87,24 @@ H.notes(H.trend(hist, project))  # the movement in words, as the cost report pri
 
 `initial_projection` returns the month and the cumulative cost curve of the **first** report in the history: that report's
 actuals through its own as-of month, then its forecast, summed over the parts of cost. F1 draws it as a dotted
-line beside the current curve, and F14 (the cost-risk page) marks its last value, that report's estimate at
-completion, with the share of trials at or below it. The first report in the history is whichever month has the
+line beside the current curve. F14 (the cost-risk page) marks its last value, that report's estimate at
+completion, with the share of trials at or below it, and draws that report's own probability curve, dotted
+(`initial_distribution`). The first report in the history is whichever month has the
 earliest snapshot, so the line is only as early as the history: a project that turns the history on at its
 baseline gets its original projection, and one that turns it on later gets the projection of that month. With a
 single report there is nothing to draw. To pin the line to a particular report, keep that month's snapshot and
 remove any earlier ones.
 
-## What it does not hold
+## The cost-risk distribution
 
-The cost-risk percentiles (P50, P70) are computed when the report runs, not by the build, and are not in the
-snapshot. Milestone dates are not in it either. Both are natural additions to the same file; see the
-[cost-control feature matrix](../development/feature-matrix.md).
+The build runs the [cost-risk](cost-risk.md) Monte Carlo once more to keep its result: 9a at 21 shares of the
+trials. This is what lets F14 draw the first report's own curve beside today's (`initial_distribution`). The rows
+are written only when pdmbomgen's engine is installed and `[risk]` is valid; a snapshot without them is complete
+in every other respect, and F14 then draws the rule alone. The curve is the one the `[risk]` settings of that
+build gave. Being a simulation, these rows can differ in their last digits between versions of numpy; every other
+row is exact.
+
+Milestone dates are not in the snapshot; see the [cost-control feature matrix](../development/feature-matrix.md).
 
 ## The example
 

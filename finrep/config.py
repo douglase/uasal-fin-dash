@@ -78,6 +78,7 @@ REQUIRED_COLUMNS: dict[str, list[str]] = {
         "approved_on",
     ],
     "narratives": ["wbs", "variance", "cause", "impact", "corrective_action"],
+    "liens": ["id", "kind", "wbs", "task", "justification", "cost", "opened"],
 }
 OPTIONAL_TABLES = {
     "team_map",
@@ -91,8 +92,11 @@ OPTIONAL_TABLES = {
     "po_map",
     "waivers",
     "narratives",
+    "liens",
 }
 CHANGE_STATUSES = {"authorized", "negotiated", "under_consideration"}
+#: ``liens.csv`` ``kind`` values (:mod:`finrep.reserve`).
+LIEN_KINDS = ("lien", "threat")
 #: Ingestion adapters ``[project] adapter`` may name: the four flat CSV extracts
 #: (:mod:`finrep.ledger`, the default) or the raw UA Analytics reports
 #: (:mod:`finrep.ua_analytics`).
@@ -109,6 +113,7 @@ TABLES = (
     "indirect",
     "filter",
     "forecast",
+    "reserve",
     "risk",
     "notebooks",
     "nav",
@@ -290,6 +295,19 @@ class Project:
         f = self.cfg.get("forecast")
         n = f.get("run_rate_months", 3) if isinstance(f, dict) else 3
         return n if isinstance(n, int) and not isinstance(n, bool) and n > 0 else 3
+
+    @property
+    def reserve(self) -> dict:
+        """``[reserve]``: ``amount`` (the reserve held, USD; 0 unless set) and ``guideline_pct``.
+
+        ``guideline_pct`` is the unencumbered reserve a project should hold, as a percentage of
+        its cost to go (25 unless set).
+        """
+        r = self.cfg.get("reserve")
+        r = r if isinstance(r, dict) else {}
+        return dict(
+            amount=float(r.get("amount", 0.0)), guideline_pct=float(r.get("guideline_pct", 25.0))
+        )
 
     @property
     def fy_start_month(self) -> int:
@@ -697,6 +715,49 @@ def _load_tables(p: Project) -> None:
         p.tables[key] = df
 
 
+def _is_month(value) -> bool:
+    """Tell whether ``value`` is ``YYYY-MM`` (or an ISO date) with a month from 1 to 12."""
+    try:
+        return 1 <= parse_month(str(value).strip())[1] <= 12
+    except (ValueError, ConfigError):
+        return False
+
+
+def _lien_issues(liens: pd.DataFrame, wbs: pd.DataFrame | None) -> list[str]:
+    """Return what is wrong with ``liens.csv``, one message per problem (rule R7).
+
+    Every row needs a unique ``id``, a ``kind`` in :data:`LIEN_KINDS`, a ``wbs`` code of
+    ``wbs.csv``, a ``cost`` that is a number of at least 0 and an ``opened`` month; ``closed``,
+    when given, is a month. A lien also needs a ``task`` and a ``justification``, and its
+    ``encumbered`` amount cannot exceed its cost.
+    """
+    out = []
+    cost = pd.to_numeric(liens["cost"], errors="coerce")
+    held = pd.to_numeric(
+        liens.get("encumbered", pd.Series("", index=liens.index)), errors="coerce"
+    )
+    closed = liens.get("closed", pd.Series("", index=liens.index)).str.strip()
+    codes = set(wbs["wbs"]) if wbs is not None else set()
+    lien = liens["kind"].eq("lien")
+    for bad, message in (
+        (liens["id"].duplicated() | liens["id"].eq(""), "id missing or repeated"),
+        (~liens["kind"].isin(LIEN_KINDS), f"kind is not one of {list(LIEN_KINDS)}"),
+        (~liens["wbs"].isin(codes), "wbs is not a code of wbs.csv"),
+        (~(cost >= 0), "cost is not a number of at least 0"),
+        (~liens["opened"].map(_is_month).astype(bool), "opened is not YYYY-MM"),
+        (closed.ne("") & ~closed.map(_is_month).astype(bool), "closed is not YYYY-MM"),
+        (
+            lien & (liens["task"].str.strip().eq("") | liens["justification"].str.strip().eq("")),
+            "a lien needs a task and a justification",
+        ),
+        (held.fillna(0.0) > cost.fillna(0.0), "encumbered exceeds cost"),
+        (held.fillna(0.0).gt(0) & ~lien, "only a lien can be encumbered"),
+    ):
+        if bad.any():
+            out.append(f"{message}: {sorted(liens.loc[bad, 'id'])}")
+    return out
+
+
 def _check_enumerations(p: Project) -> None:
     """Check ``object_codes.eoc``, ``changes.status``, ``team_map`` shares and funding months (R7).
 
@@ -721,15 +782,13 @@ def _check_enumerations(p: Project) -> None:
     tm = p.tables.get("team_map")
     if tm is not None and len(tm):
         p.issues.extend(team_map_shares(tm)[1])
+    li = p.tables.get("liens")
+    if li is not None and len(li):
+        p.issues.extend(Issue("R7", "liens", m) for m in _lien_issues(li, p.tables.get("wbs")))
     fu = p.tables.get("funding")
     if fu is not None and "available_from" in fu.columns:
-        bad = []
-        for v in fu["available_from"]:
-            try:
-                if str(v).strip() and not 1 <= parse_month(str(v).strip())[1] <= 12:
-                    bad.append(v)
-            except (ValueError, ConfigError):
-                bad.append(v)
+        given = fu["available_from"].str.strip()
+        bad = sorted(given[given.ne("") & ~given.map(_is_month).astype(bool)])
         if bad:
             p.issues.append(Issue("R7", "funding", f"available_from is not YYYY-MM: {bad}"))
 

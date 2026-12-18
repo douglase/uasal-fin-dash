@@ -30,6 +30,7 @@ into three causes per part of cost:
 |---|---|
 | [`bridge`](#bridge) | Split the change in the estimate at completion since the report before, by cause and part. |
 | [`history_dir`](#history_dir) | Return the folder `[paths] history` names, or None when the project keeps no history. |
+| [`initial_distribution`](#initial_distribution) | Return the cost-risk distribution of 9a that the first report in the history kept. |
 | [`initial_projection`](#initial_projection) | Return the cumulative cost curve of the first report in the history. |
 | [`notes`](#notes) | Return the estimate's movement in words, for the cost report. |
 | [`read`](#read) | Return every snapshot of a month before the as-of month, then `current`. |
@@ -44,6 +45,8 @@ into three causes per part of cost:
 - `PARTS` = `[('Labor', ['LABOR_DIRECT', 'FRINGE']), ('Hardware', ['SUBCONTRACT', 'MATERIALS', 'EQUIPMENT']), ('Indirect', ['INDIRECT']), ('Travel', ['TRAVEL']), ('Other ...`
 - `COLUMNS` = `['as_of_ord', 'table', 'key', 'period_ord', 'kind', 'amount']`
 - `TOTALS` = `('budget', 'eac', 'actual', 'open', 'funding')`
+- `RESERVE` = `('reserve', 'liens', 'encumbered', 'threats')`
+- `QUANTILES` = `(0.01, 0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8, 0.85, 0.9, 0.95, 0.99)`
 - `CAUSES` = `('closed months', 'remaining forecast', 'earlier months restated')`
 
 ### bridge
@@ -71,6 +74,18 @@ finrep.history.history_dir(project: 'Project') -> 'Path | None'
 ```
 
 Return the folder `[paths] history` names, or None when the project keeps no history.
+
+### initial_distribution
+
+```python
+finrep.history.initial_distribution(hist: 'pd.DataFrame') -> 'pd.DataFrame | None'
+```
+
+Return the cost-risk distribution of 9a that the first report in the history kept.
+
+**Returns**
+
+- **pandas.DataFrame or None**: `eac, p`: the estimate at completion at each share of trials in `QUANTILES`, as that report's Monte Carlo drew it. None with fewer than two reports, or when the first one kept no distribution (the engine was not installed when it was built).
 
 ### initial_projection
 
@@ -125,7 +140,7 @@ Return every snapshot of a month before the as-of month, then `current`.
 ### snapshot
 
 ```python
-finrep.history.snapshot(fact: 'pd.DataFrame', project: 'Project') -> 'pd.DataFrame'
+finrep.history.snapshot(fact: 'pd.DataFrame', project: 'Project', hw: 'pd.DataFrame | None' = None) -> 'pd.DataFrame'
 ```
 
 Return this report's snapshot: totals, 9a and 9b per work element, monthly cost by part.
@@ -134,10 +149,11 @@ Return this report's snapshot: totals, 9a and 9b per work element, monthly cost 
 
 - **fact** (*pandas.DataFrame*): The assembled `fact_cost` (with the roll-up columns).
 - **project** (*Project*)
+- **hw** (*pandas.DataFrame, optional*): The hardware status (`out/hardware.csv`). With it, the snapshot also keeps the cost-risk distribution of the estimate at completion, as `risk` rows.
 
 **Returns**
 
-- **pandas.DataFrame**: `COLUMNS`. `table` is `total` (`key` in `TOTALS`), `wbs` (`key` a `report_in_t2` code, `kind` `9a` or `9b`) or `month` (`key` a part of cost, `kind` `actual` through the as-of month and `forecast` after it). The `month` rows add to the estimate at completion, and so do the `9a` rows.
+- **pandas.DataFrame**: `COLUMNS`. `table` is `total` (`key` in `TOTALS` and `RESERVE`), `risk` (`key` a share of trials from `QUANTILES`, the amount 9a there), `wbs` (`key` a `report_in_t2` code, `kind` `9a` or `9b`) or `month` (`key` a part of cost, `kind` `actual` through the as-of month and `forecast` after it). The `month` rows add to the estimate at completion, and so do the `9a` rows.
 
 ### trend
 
@@ -149,7 +165,7 @@ Return the headline numbers of every report in `hist`, one row per report month.
 
 **Returns**
 
-- **pandas.DataFrame**: `as_of_ord, report` (`Mon YYYY`), the `TOTALS` columns, `vac` (budget − eac) and `eac_change` (against the report before; NaN on the first).
+- **pandas.DataFrame**: `as_of_ord, report` (`Mon YYYY`), the `TOTALS` and `RESERVE` columns (NaN where a snapshot has none), `vac` (budget − eac), `eac_change` (against the report before; NaN on the first) and `unencumbered` (reserve − encumbered).
 
 ### wbs_change
 

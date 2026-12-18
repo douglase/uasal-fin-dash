@@ -43,6 +43,7 @@ def example_toml(out: Path, extra: str = "") -> Path:
         "po_map",
         "waivers",
         "narratives",
+        "liens",
     ):
         text = text.replace(f'{key} = "{key}.csv"', f'{key} = "{(EXAMPLE / key).as_posix()}.csv"')
     text = text.replace('history = "history"', f'history = "{(out / "history").as_posix()}"')

@@ -1,8 +1,9 @@
 # Design: cost-control feature matrix
 
 _What project cost control and reporting practice asks for, what finrep does about each practice today, and which
-additions are proposed next. The matrix describes the code as of decision P81; the ranking is a proposal, not a
-commitment, and an addition is implemented only once a decision-log row says so. Additions 1, 6 and 7 are (P81)._
+additions are proposed next. The matrix describes the code as of decision P86; the ranking is a proposal, not a
+commitment, and an addition is implemented only once a decision-log row says so. Additions 1, 6 and 7 are (P81),
+and addition 2 (P85)._
 
 ## Scope of the review
 
@@ -72,9 +73,9 @@ practice today, or `—` where the report gives a table or a check only. Table, 
 | Change log; only authorized changes move the budget | NPR 9501.2E; EIA-748 | **Yes** | `changes.csv`, reconciled in T7 | — |
 | Budget kept apart from funding | NPR 7120.5 | **Yes** | budget (9b) against `funding.csv` by fiscal year, check CHK16 | F6 |
 | A named manager for each control account | EIA-748 | Partly | `wbs.csv` has a `cam` column, shown in the WBS dictionary; no report is grouped by it | — |
-| Reserve held apart from the distributed budget | NPR 7120.5 (unallocated future expenses); NSF Research Infrastructure Guide (contingency) | No | the budget is fully distributed to work elements; a reserve can only be faked as a work element | — |
-| Reserve use logged, and unencumbered reserve tracked against the cost to go | NASA standard announcement of opportunity; NASA Project Planning and Control Handbook; NSF Research Infrastructure Guide | No | — | — |
-| Liens and threats listed against the reserve, and their value over time | NASA Project Planning and Control Handbook | Partly | change requests under consideration are listed in T7 and under *Decisions requested*; they are not set against a reserve | — |
+| Reserve held apart from the distributed budget | NPR 7120.5 (unallocated future expenses); NSF Research Infrastructure Guide (contingency) | Partly | `[reserve] amount` states the reserve available; it is the project's figure, not tied to the budget's arithmetic | F20 |
+| Reserve use logged, and unencumbered reserve tracked against the cost to go | NASA standard announcement of opportunity; NASA Project Planning and Control Handbook; NSF Research Infrastructure Guide | Partly | unencumbered reserve as a share of the cost to go against a guideline (check CHK34), kept per report; no log of each draw | F21 |
+| Liens and threats listed against the reserve, and their value over time | NASA Project Planning and Control Handbook | **Yes** | `liens.csv`: threats, and liens with task, justification, cost, schedule impact and encumbrance, as the handbook defines them; totals kept per report | F20, F21 |
 
 ### Performance measurement
 
@@ -113,8 +114,8 @@ practice today, or `—` where the report gives a table or a check only. Table, 
 | What drives the spread | GAO-20-195G (sensitivity analysis) | **Yes** | each item's share of the variance | F15 |
 | A bound to read the spread against | — | **Yes** | the all-uncertainties-realized curve | F12 to F15 |
 | Discrete risks: likelihood, cost and schedule consequence, owner | NPR 8000.4; NASA Risk Management Handbook | No | uncertainty is a range on each item; an event that either happens or does not has no place to go | — |
-| Risk exposure set against the reserve | NPR 7120.5; NSF Research Infrastructure Guide | No | the confidence of finishing within budget and within funding is given; there is no reserve to compare with | — |
-| Confidence level tracked over time | NASA Cost Estimating Handbook | No | the report history does not hold the cost-risk percentiles yet: they are computed when the report runs, not by the build | — |
+| Risk exposure set against the reserve | NPR 7120.5; NSF Research Infrastructure Guide | Partly | the open threats' cost beside the reserve; threats carry no likelihood, so there is no expected exposure | F20 |
+| Confidence level tracked over time | NASA Cost Estimating Handbook | Partly | each snapshot keeps the cost-risk distribution of the estimate; F14 draws the first report's curve beside today's; no trend of P50 or P70 yet | F14 |
 | Joint cost and schedule confidence level | NPR 7120.5 (large projects only) | No | no schedule model | — |
 
 ### Funding, commitments and procurement
@@ -145,17 +146,17 @@ practice today, or `—` where the report gives a table or a check only. Table, 
 | Area | Yes | Partly | No |
 |---|---|---|---|
 | Cost collection and data integrity | 7 | 1 | 1 |
-| Baseline, budget and change control | 3 | 2 | 2 |
+| Baseline, budget and change control | 4 | 3 | 0 |
 | Performance measurement | 4 | 1 | 4 |
 | Forecasting | 5 | 3 | 2 |
-| Risk | 3 | 0 | 4 |
+| Risk | 3 | 2 | 2 |
 | Funding, commitments and procurement | 4 | 1 | 2 |
 | Reporting | 5 | 1 | 0 |
 
 finrep is strongest where the form is prescriptive: collecting cost, checking it, and laying it out. Before P81 the
 gaps clustered in three places: nothing was remembered from one report to the next, there was no reserve, and the
-schedule was a table of dates with no connection to the money. P81 closed the first. The reserve and the schedule
-remain.
+schedule was a table of dates with no connection to the money. P81 closed the first and P85 the second. The schedule
+remains.
 
 ## Proposed additions, ranked
 
@@ -183,7 +184,7 @@ more heavily than new code.
 | Rank | Addition | Effect | Complexity | New inputs | What the reader sees |
 |---|---|---|---|---|---|
 | 1 | **History of the estimate, and a bridge from last month** (implemented, P81) | 5 | 2 | none | F16: budget, estimate at completion and funding by report month. F17: a waterfall from last month's estimate to this month's, by cause and part of cost. Not yet: P50 and P70 on the trend, and the bridge's forecast step split into hardware estimates, staffing and rates. |
-| 2 | **Reserve burn-down, with liens and threats** | 5 | 3 | a reserve line; `liens.csv` | Reserve remaining as a share of the cost to go, by month, against a guideline line. Under it, bars for liens (expected draws) and threats (possible draws) against what is left. |
+| 2 | **Reserve burn-down, with liens and threats** (implemented, P85) | 5 | 3 | `[reserve] amount`; `liens.csv` | F20: the reserve beside the liens (encumbered and not) and the threats. F21: reserve, unencumbered reserve, liens and threats by report. Check CHK34 against a guideline share of the cost to go. |
 | 3 | **Milestone trend, and the cost of a month of slip** | 4.5 | 2.5 | a baseline date per milestone | A milestone trend chart: each milestone's forecast date at each report month, so a slipping milestone is a rising line. A tile: what one more month before delivery costs at the current burn rate. |
 | 4 | **Staffing against plan** | 4 | 2 | planned FTE in the baseline | The planned FTE line on F3 and F4. Labor variance split into *more or fewer people* and *a different rate*. |
 | 5 | **Procurement timeline** | 4 | 2.5 | quote and delivery dates in `costs.csv` (optional) | One row per specification on a time axis: needed, quoted, ordered, delivered, invoiced, with late items marked and the dollars still at ROM or WAG maturity shaded. |

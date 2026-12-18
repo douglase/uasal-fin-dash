@@ -28,7 +28,7 @@ Every build runs a fixed list of checks and writes `checks.md` (human-readable r
 
 ## Warnings (listed in T8; the build continues)
 
-Warning and information checks are numbered `CHK01` to `CHK33`. Plain `F` numbers (F1 to F19) are the report's
+Warning and information checks are numbered `CHK01` to `CHK34`. Plain `F` numbers (F1 to F21) are the report's
 figures, which sit beside its tables T1 to T8; before decision P84 the checks shared that prefix (`F16` then is
 `CHK16` now, same number).
 
@@ -47,6 +47,7 @@ figures, which sit beside its tables T1 to T8; before decision P84 the checks sh
 | CHK28 | with `[filter] accounts`, the other accounts found in the accounting data, left out of the report, with their rows and dollars |
 | CHK29 | top-level tables or keys in `finrep.toml` that finrep does not read (no effect), with the closest table it does read |
 | CHK33 | WBS elements that carry cost (actuals, open encumbrances or forecast) but have no budget (9b = 0), with the dollars and how the rows were placed (`default_wbs`, `po_map` spec, forecast file) and their accounts; `finrep build --explain-wbs CODE` gives the detail |
+| CHK34 | with `liens.csv` or `[reserve] amount`: the holds placed for liens, or the open liens, exceed the reserve, or the unencumbered reserve is under `guideline_pct` of the cost to go; information otherwise ([Reserve, liens and threats](reserve.md)) |
 | CHK32 | with `[forecast] labor = "run_rate"`, information: the labor forecast is the average of the last closed months held to the end, with the months, monthly dollars, FTE, total and the detailed forecast's total |
 | CHK20, CHK24, ENC, PO | UA adapter only: payroll account columns differ, F&A on an excluded base, pre-encumbrances without detail, PO ledger not tied to the GL |
 | CHK25, CHK31, CHK26, CHK27, CHK30, PO1 | UA Analytics adapter only: rows repeated across exports (kept once; an export wholly contained in another is information), rows repeated inside one export after its order starts again (reports pasted one below another; dropped, with dollars), values outside the crosswalks (kept out of the ledger), general-ledger categories other than EXPENSES (kept), rows with an account number below a table's end (not read), open purchase orders against the GL's external encumbrances |

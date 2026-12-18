@@ -140,6 +140,18 @@ page says how); otherwise download it from the pipeline's artifacts (`out/histor
 `doc_number, spec, note`. Ties invoices and open purchase orders (PO) in the accounting extract to the engineering
 budget's specification ids, so the hardware table can show actual against estimate per specification.
 
+### `liens.csv`: liens and threats against the reserve
+
+`id, kind, wbs, task, justification, cost, schedule_days, encumbered, opened, closed, note`. One row per item the
+project manager is carrying against the reserve. A **threat** (`kind` is `threat`) is a risk that might happen and
+is being watched. A **lien** (`kind` is `lien`) is one that is likely to happen or already has: it must name the
+task, say why (`justification`), and give its cost and its schedule impact in days. `encumbered` is the part of
+the reserve already set aside for a lien. `opened` is the month the item went on the list; fill in `closed` when
+it comes off, and leave the row in the file. When a lien is realized, put its cost in the forecast (or the new
+quote in `costs.csv`) and close the lien in the same month, so it is not counted twice. The reserve itself is one
+number in the settings file. Section K of the report shows the list against it; see
+[Reserve, liens and threats](../guide/reserve.md) for the definitions, which are NASA's.
+
 ### `narratives.csv`: the variance remarks
 
 `wbs, variance, cause, impact, corrective_action`, with `variance` one of `month`, `cumulative`, or `at completion`.

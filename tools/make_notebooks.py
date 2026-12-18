@@ -57,7 +57,7 @@ import pandas as pd, altair as alt
 from IPython.display import HTML, Markdown, display
 from finrep.config import load_project
 from finrep.project import read_fact_cost
-from finrep import tables as T, figures as G, history as H
+from finrep import tables as T, figures as G, history as H, reserve as V
 pd.set_option("display.float_format", lambda v: f"{v:,.2f}")
 project = load_project(CONFIG); OUT = project.out_dir
 fact = read_fact_cost(OUT)
@@ -67,6 +67,9 @@ hw = pd.read_csv(OUT / "hardware.csv", dtype={"wbs": str, "spec": str, "need_by"
 MONTHS = [project.month_label(fy, fp) for fy, fp in project.months()]
 display(HTML(G.vega_bundle_html()))               # offline charts: the vega-embed bundle is inlined once
 def show(chart, name): display(HTML(G.embed_html(chart, name)))
+def say(text):            # a sentence from a tested function, as HTML: Markdown would read two dollar signs as mathematics
+    import re
+    display(HTML("<p>" + re.sub(r"`(.+?)`", r"<code>\\1</code>", re.sub(r"\\*\\*(.+?)\\*\\*", r"<b>\\1</b>", text)).replace("$", "&#36;") + "</p>"))
 def banner():
     if meta["draft"]:
         display(HTML('<div style="border:2px solid #ec4647;padding:8px 12px;margin:8px 0;color:#191919"><b>DRAFT</b>: '
@@ -133,18 +136,18 @@ display(HTML('<div style="display:flex;gap:10px;flex-wrap:wrap;margin:8px 0">' +
     code("""
 monthly = T.monthly_series(fact, project)
 show(G.f1_scurve(monthly, project, budget=float(tot["9b"]), initial=first, title="F1. Cumulative cost: plan (gray), total actual then EAC (blue), and its parts: labor, hardware, indirect, travel, other direct; dashed = forecast"), "f1")
-display(Markdown(moved["initial"]))
+say(moved["initial"])
 """)
     md("### Is the estimate moving?")
     code("""
 usd = lambda t: t.style.hide(axis="index").format({c: "{:,.0f}" for c in t.columns if t[c].dtype == float}, na_rep="").to_html()
 if len(trend) > 1:
     show(G.f16_eac_trend(trend), "f16")
-    display(Markdown(moved["bridge"]))
+    say(moved["bridge"])
     show(G.f17_eac_bridge(H.bridge(hist, project, small=max(100.0, 0.02 * abs(trend.eac_change.iloc[-1])))), "f17")
     wc = H.wbs_change(hist, project); wc = wc[wc.change.abs().ge(0.5) | wc.wbs.eq("TOTAL")]
     display(HTML("<details><summary>The change by WBS element, and every report in the history</summary>"
-                 + usd(wc) + usd(trend.drop(columns=["as_of_ord", "open"])) + "</details>"))
+                 + usd(wc) + usd(trend[["report", "budget", "eac", "vac", "eac_change", "actual", "funding"]]) + "</details>"))
 elif H.history_dir(project) is None:
     display(Markdown("_This project keeps no report history, so the report cannot say how the estimate has moved. Set `history = \\"history\\"` under `[paths]` in `finrep.toml` (see the guide's *Report history and trend*)._"))
 else:
@@ -166,6 +169,9 @@ if gap:
                  + "; ".join(f"FY{int(r['report_fy'])} cumulative shortfall ${r['shortfall']:,.0f}" for _, r in fund[fund.shortfall > 0].iterrows()) + ".")
 if funded["decision"]:
     items.append(funded["decision"])
+held = V.status(project, tot["9a"], tot["7c"])
+if V.findings(held):
+    items.append("**Reserve:** " + "; ".join(V.findings(held)) + " (section K).")
 for c in chk["checks"]:
     if c["status"] == "DRAFT":
         items.append(f"**Approve or reject the waiver** for `{c['check_id']}`: {c['summary']} (the report is marked DRAFT until then).")
@@ -284,7 +290,7 @@ display(t3.style.format("{:,.0f}"))
     md("### F18: Funding runway, by month")
     code("""
 show(G.f18_funding_runway(runway, run, project), "f18")
-display(Markdown(funded["text"]))
+say(funded["text"])
 """)
     md("### F6: Funding against the estimate at completion, by fiscal year")
     code("""
@@ -372,6 +378,32 @@ display(ms.style.hide(axis="index").set_properties(**{"text-align": "left"}))
 """)
 
 
+def _report_section_k(code, sec):
+    """Section K: the reserve against the open liens and threats (F20, F21)."""
+    sec(
+        "k",
+        "K. Reserve and liens",
+        """
+## K. Reserve, liens and threats
+A **threat** is a risk that might be realized and is watched. A **lien** is a threat that is likely to be realized or has
+been, with a task, a justification and a cost and schedule impact; the amount **encumbered** is the hold placed against the
+reserve for it (the definitions are the NASA Project Planning and Control Handbook's, NASA/SP-2016-3424). Liens and threats
+are not in the estimate at completion (9a): a lien that is realized is entered in the forecast and closed here.
+""",
+    )
+    code("""
+if not (project.has("liens") or held["reserve"]):
+    display(Markdown("_This project lists no liens and holds no reserve: `liens.csv` under `[paths]` and `[reserve] amount` in `finrep.toml` turn this section on._"))
+else:
+    show(G.f20_reserve(held), "f20")
+    say(V.sentence(held, tot["9b"]))
+    li = V.open_items(project).drop(columns="note")
+    display(li.style.hide(axis="index").format({"cost": "{:,.0f}", "encumbered": "{:,.0f}", "schedule_days": "{:,.0f}"}).set_properties(**{"text-align": "left", "vertical-align": "top"}))
+    if trend["reserve"].notna().sum() > 1:
+        show(G.f21_reserve_trend(trend), "f21")
+""")
+
+
 def _report_section_j(code, sec):
     """Section J: T8 data-quality ledger."""
     sec(
@@ -410,6 +442,7 @@ def report():
     _report_section_h(code, sec)
     _report_section_i(code, sec)
     _report_section_j(code, sec)
+    _report_section_k(code, sec)
     _report_provenance(code, sec)
     return cells, nav, "Monthly cost report"
 
@@ -617,9 +650,9 @@ budget or the funding.
 rules = {"budget (9b)": r.budget} | ({"funding": r.funding} if r.funding else {})
 show(G.f12_risk_spaghetti(spag[spag.curve.eq("Total")], {"Total": bands["Total"]}, r.months, r.as_of_month, rules,
                           title="Total project: cumulative cost in the same 100 trials", number="F13"), "f13")
-first = H.initial_projection(H.read(project, H.snapshot(fact, project)), project)   # the first report in the history, if any
+hist = H.read(project, H.snapshot(fact, project)); first = H.initial_projection(hist, project)   # the first report in the history, if any
 show(G.f14_eac_distribution(r.eac, r.eac_point, r.budget, r.funding, realized=r.eac_realized,
-                            initial=(first[0], first[1].cum.iloc[-1]) if first else None), "f14")
+                            initial=(first[0], first[1].cum.iloc[-1]) if first else None, initial_curve=H.initial_distribution(hist)), "f14")
 display(summ.style.format("{:,.0f}").set_caption("Estimate to complete and at completion: point and percentiles (USD)"))
 """)
 

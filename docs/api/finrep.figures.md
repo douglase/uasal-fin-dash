@@ -1,6 +1,6 @@
 # `finrep.figures`
 
-Figures F1-F19 as Vega-Altair charts (plan §2.2), following the dataviz method.
+Figures F1-F21 as Vega-Altair charts (plan §2.2), following the dataviz method.
 
 Conventions (from the dataviz skill's reference palette, validated for colour-vision deficiency):
 one axis per chart (never a dual axis); categorical hues assigned in **fixed slots** (an element
@@ -26,6 +26,8 @@ render them offline through `vega_bundle_html` and `embed_html`.
 | [`f18_funding_runway`](#f18_funding_runway) | F18: cumulative cost against cumulative funding by month, and where the funding runs out. |
 | [`f19_variance_heatmap`](#f19_variance_heatmap) | F19: cumulative variance against plan per work element and month, as a heat map. |
 | [`f1_scurve`](#f1_scurve) | F1: cumulative S-curve of the total, with its five parts beneath it. |
+| [`f20_reserve`](#f20_reserve) | F20: the reserve beside the open liens and threats, as three bars on one dollar axis. |
+| [`f21_reserve_trend`](#f21_reserve_trend) | F21: the reserve, what is left of it unencumbered, and the liens and threats, by report. |
 | [`f2_monthly_eoc`](#f2_monthly_eoc) | F2: monthly cost by element of cost. |
 | [`f3_overall`](#f3_overall) | F3: all teams together: FTE-months charged and headcount by month. |
 | [`f4_teams`](#f4_teams) | F4: FTE-months charged per team, every team on one full-width chart. |
@@ -51,6 +53,8 @@ render them offline through `vega_bundle_html` and `embed_html`.
 - `MATURITY_COLOR` = `{'Quote': '#257de0', 'ROM': '#00b894', 'WAG': '#f2a600', 'uncosted': '#b8bcc2'}`
 - `RISK_COLOR` = `{'Labor': '#6a4ce2', 'Hardware': '#f2a600', 'Total': '#257de0'}`
 - `REALIZED_COLOR` = `{'Labor': '#4c37a3', 'Hardware': '#ae7800', 'Total': '#1b5aa1'}`
+- `RESERVE_PARTS` = `['Reserve', 'Lien, encumbered', 'Lien, not encumbered', 'Threat']`
+- `RESERVE_COLORS` = `['#257de0', '#6a4ce2', '#f2a600', '#f47230']`
 
 ### embed_html
 
@@ -110,7 +114,7 @@ the budget and funding as dashed rules (F13).
 ### f14_eac_distribution
 
 ```python
-finrep.figures.f14_eac_distribution(eac, point: 'float', budget: 'float', funding: 'float | None' = None, realized: 'float | None' = None, initial: 'tuple[str, float] | None' = None)
+finrep.figures.f14_eac_distribution(eac, point: 'float', budget: 'float', funding: 'float | None' = None, realized: 'float | None' = None, initial: 'tuple[str, float] | None' = None, initial_curve: 'pd.DataFrame | None' = None)
 ```
 
 F14: the estimate at completion over all trials as a cumulative probability.
@@ -122,6 +126,8 @@ realized at its stated upside when `realized` is given) is labelled with the sha
 trials at or below it: the confidence that the project finishes within that amount.
 `initial` is `(report, eac)`, the first report in the history and its estimate at
 completion (`finrep.history.initial_projection`), drawn as one more rule.
+`initial_curve` is that report's own distribution, `eac, p`
+(`finrep.history.initial_distribution`), drawn as a dotted curve named at its top.
 
 ### f15_risk_ranges
 
@@ -227,6 +233,33 @@ completion.
 - **budget** (*float, optional*): Current budget (planned at completion), drawn as a dashed rule.
 - **title** (*str, optional*)
 - **initial** (*tuple, optional*): `finrep.history.initial_projection` output, `(report, curve)`: the cumulative cost curve of the first report in the history, drawn as a dotted line of its own, named at its end with that report's month and estimate at completion.
+
+### f20_reserve
+
+```python
+finrep.figures.f20_reserve(status: 'dict')
+```
+
+F20: the reserve beside the open liens and threats, as three bars on one dollar axis.
+
+The liens bar is stacked: the part already encumbered (a hold placed against the reserve),
+then the rest. A lien bar longer than the reserve bar is a reserve that will not cover them.
+
+**Parameters**
+
+- **status** (*dict*): `finrep.reserve.status` output.
+
+### f21_reserve_trend
+
+```python
+finrep.figures.f21_reserve_trend(trend: 'pd.DataFrame')
+```
+
+F21: the reserve, what is left of it unencumbered, and the liens and threats, by report.
+
+**Parameters**
+
+- **trend** (*pandas.DataFrame*): `finrep.history.trend` output; reports with no reserve figures are left out.
 
 ### f2_monthly_eoc
 
