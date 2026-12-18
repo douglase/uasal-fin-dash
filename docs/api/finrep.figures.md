@@ -182,7 +182,7 @@ forecast exceeds the funding.
 **Parameters**
 
 - **runway** (*pandas.DataFrame*): The monthly frame of `finrep.tables.funding_runway`.
-- **summary** (*dict*): Its summary (`short_ord` places the ring).
+- **summary** (*dict*): Its summary (`short_month` places the ring).
 - **project** (*Project*)
 
 ### f19_variance_heatmap
@@ -208,7 +208,7 @@ budget are grey. Months right of the as-of rule use the forecast.
 ### f1_scurve
 
 ```python
-finrep.figures.f1_scurve(monthly: 'pd.DataFrame', project, budget: 'float | None' = None, title: 'str | None' = None, initial: 'pd.DataFrame | None' = None)
+finrep.figures.f1_scurve(monthly: 'pd.DataFrame', project, budget: 'float | None' = None, title: 'str | None' = None, initial: 'tuple[str, pd.DataFrame] | None' = None)
 ```
 
 F1: cumulative S-curve of the total, with its five parts beneath it.
@@ -226,7 +226,7 @@ completion.
 - **project** (*Project*)
 - **budget** (*float, optional*): Current budget (planned at completion), drawn as a dashed rule.
 - **title** (*str, optional*)
-- **initial** (*pandas.DataFrame, optional*): `finrep.history.initial_projection` output: the cumulative cost curve of the first report in the history, drawn as a dotted line with its estimate at completion at the end. Left out when None or empty.
+- **initial** (*tuple, optional*): `finrep.history.initial_projection` output, `(report, curve)`: the cumulative cost curve of the first report in the history, drawn as a dotted line of its own, named at its end with that report's month and estimate at completion.
 
 ### f2_monthly_eoc
 

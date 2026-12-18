@@ -10,7 +10,7 @@ makes the current month's from `out/`, so a rebuild of the current month never c
 report with itself.
 
 A snapshot holds only aggregates the reports already publish: the project totals, the NF 533
-columns 7c, 9a and 9b per work element at the `report_in_t2` depth, and the monthly cost by part
+columns 9a and 9b per work element at the `report_in_t2` depth, and the monthly cost by part
 of cost (the five curves of F1), actual through the as-of month and forecast after it. It has no
 person key, no team and no timestamp: building the same inputs twice writes the same bytes.
 
@@ -31,19 +31,20 @@ into three causes per part of cost:
 | [`bridge`](#bridge) | Split the change in the estimate at completion since the report before, by cause and part. |
 | [`history_dir`](#history_dir) | Return the folder `[paths] history` names, or None when the project keeps no history. |
 | [`initial_projection`](#initial_projection) | Return the cumulative cost curve of the first report in the history. |
+| [`notes`](#notes) | Return the estimate's movement in words, for the cost report. |
 | [`read`](#read) | Return every snapshot of a month before the as-of month, then `current`. |
-| [`snapshot`](#snapshot) | Return this report's snapshot: totals, 7c/9a/9b per work element, monthly cost by part. |
+| [`snapshot`](#snapshot) | Return this report's snapshot: totals, 9a and 9b per work element, monthly cost by part. |
 | [`trend`](#trend) | Return the headline numbers of every report in `hist`, one row per report month. |
 | [`wbs_change`](#wbs_change) | Return each work element's estimate at completion in the last two reports, and the change. |
-| [`write`](#write) | Write `snap` as `<history>/<YYYY-MM>.csv`; return its path, or None without history. |
+| [`write`](#write) | Write `snap` as `<history>/<YYYY-MM>.csv`; do nothing for a project without history. |
 
 ## Module constants
 
+- `CENT` = `0.005`
 - `PARTS` = `[('Labor', ['LABOR_DIRECT', 'FRINGE']), ('Hardware', ['SUBCONTRACT', 'MATERIALS', 'EQUIPMENT']), ('Indirect', ['INDIRECT']), ('Travel', ['TRAVEL']), ('Other ...`
 - `COLUMNS` = `['as_of_ord', 'table', 'key', 'period_ord', 'kind', 'amount']`
 - `TOTALS` = `('budget', 'eac', 'actual', 'open', 'funding')`
 - `CAUSES` = `('closed months', 'remaining forecast', 'earlier months restated')`
-- `CENT` = `0.005`
 
 ### bridge
 
@@ -61,7 +62,7 @@ Split the change in the estimate at completion since the report before, by cause
 
 **Returns**
 
-- **pandas.DataFrame**: `step, label, cause, part, delta, start, end`: a first row for the earlier report's estimate, one row per non-zero cause and part (`CAUSES` order, then `finrep.tables.PARTS` order, then the pooled step) running from `start` to `end`, and a last row for this report's estimate. The deltas add to the difference of the two estimates exactly. Empty when `hist` holds fewer than two reports.
+- **pandas.DataFrame**: `label, cause, delta, start, end`: a first row for the earlier report's estimate, one row per non-zero cause and part (`CAUSES` order, then `finrep.tables.PARTS` order, then the pooled step) running from `start` to `end`, and a last row for this report's estimate. The deltas add to the difference of the two estimates exactly. Empty when `hist` holds fewer than two reports.
 
 ### history_dir
 
@@ -74,7 +75,7 @@ Return the folder `[paths] history` names, or None when the project keeps no his
 ### initial_projection
 
 ```python
-finrep.history.initial_projection(hist: 'pd.DataFrame', project: 'Project') -> 'pd.DataFrame'
+finrep.history.initial_projection(hist: 'pd.DataFrame', project: 'Project') -> 'tuple[str, pd.DataFrame] | None'
 ```
 
 Return the cumulative cost curve of the first report in the history.
@@ -85,7 +86,24 @@ has moved from where it first expected to go.
 
 **Returns**
 
-- **pandas.DataFrame**: `period_ord, month, cum` for every month of the project, with `attrs` `as_of_ord`, `report` (`Mon YYYY`) and `eac` (the curve's last value, that report's 9a). Empty when the history holds fewer than two reports: the first one is then this report.
+- **tuple or None**: `(report, curve)`: the first report's month (`Mon YYYY`) and `period_ord, month, cum` for every month of the project; the last `cum` is that report's 9a. None when the history holds fewer than two reports: the first one is then this report.
+
+### notes
+
+```python
+finrep.history.notes(trend: 'pd.DataFrame', initial: 'tuple[str, pd.DataFrame] | None' = None) -> 'dict'
+```
+
+Return the estimate's movement in words, for the cost report.
+
+**Parameters**
+
+- **trend** (*pandas.DataFrame*): `trend` output.
+- **initial** (*tuple, optional*): `initial_projection` output.
+
+**Returns**
+
+- **dict**: `tile`: the `(label, value, note)` of the *EAC since the last report* tile; `bridge`: the sentence introducing F17, `""` with fewer than two reports; `initial`: the sentence under F1 about the initial projection, `""` without one.
 
 ### read
 
@@ -110,7 +128,7 @@ Return every snapshot of a month before the as-of month, then `current`.
 finrep.history.snapshot(fact: 'pd.DataFrame', project: 'Project') -> 'pd.DataFrame'
 ```
 
-Return this report's snapshot: totals, 7c/9a/9b per work element, monthly cost by part.
+Return this report's snapshot: totals, 9a and 9b per work element, monthly cost by part.
 
 **Parameters**
 
@@ -119,7 +137,7 @@ Return this report's snapshot: totals, 7c/9a/9b per work element, monthly cost b
 
 **Returns**
 
-- **pandas.DataFrame**: `COLUMNS`. `table` is `total` (`key` in `TOTALS`), `wbs` (`key` a `report_in_t2` code, `kind` one of `7c`, `9a`, `9b`) or `month` (`key` a part of cost, `kind` `actual` through the as-of month and `forecast` after it). The `month` rows add to the estimate at completion, and so do the `9a` rows.
+- **pandas.DataFrame**: `COLUMNS`. `table` is `total` (`key` in `TOTALS`), `wbs` (`key` a `report_in_t2` code, `kind` `9a` or `9b`) or `month` (`key` a part of cost, `kind` `actual` through the as-of month and `forecast` after it). The `month` rows add to the estimate at completion, and so do the `9a` rows.
 
 ### trend
 
@@ -148,7 +166,7 @@ Return each work element's estimate at completion in the last two reports, and t
 ### write
 
 ```python
-finrep.history.write(project: 'Project', snap: 'pd.DataFrame') -> 'Path | None'
+finrep.history.write(project: 'Project', snap: 'pd.DataFrame') -> 'None'
 ```
 
-Write `snap` as `<history>/<YYYY-MM>.csv`; return its path, or None without history.
+Write `snap` as `<history>/<YYYY-MM>.csv`; do nothing for a project without history.

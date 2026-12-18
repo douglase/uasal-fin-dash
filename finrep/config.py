@@ -426,6 +426,13 @@ class Project:
         e = parse_month(self.cfg["project"]["period_end"])
         return [self.cal_to_period(y, m) for y, m in month_range(s, e)]
 
+    def month_frame(self) -> pd.DataFrame:
+        """Return every month of the project as ``period_ord, month`` (``Mon YYYY``), in order."""
+        return pd.DataFrame(
+            [(period_ord(fy, fp), self.month_label(fy, fp)) for fy, fp in self.months()],
+            columns=["period_ord", "month"],
+        )
+
     def report_fy(self, fy: int, fp: int) -> int:
         """Fiscal year of a period in the *reporting* calendar (``report_fy_start_month``)."""
         y, m = self.period_to_cal(fy, fp)

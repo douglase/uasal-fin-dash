@@ -219,6 +219,14 @@ has(self, key: 'str') -> 'bool'
 
 Tell whether `[paths]` or `[budget]` names `key`.
 
+#### Project.month_frame
+
+```python
+month_frame(self) -> 'pd.DataFrame'
+```
+
+Return every month of the project as `period_ord, month` (`Mon YYYY`), in order.
+
 #### Project.month_label
 
 ```python

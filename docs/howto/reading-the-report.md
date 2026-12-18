@@ -89,7 +89,7 @@ The report opens with one page for leadership.
   **initial projection**: the cumulative cost the first report in the history held for every month, ending at that
   report's estimate at completion. The gap between it and the blue line is how far the project has moved from where
   it first expected to go, and the month the two part is when that started.
-- **Is the estimate moving? F16 and F17.** F16 draws the estimate at completion, the budget and the funding as each
+- **Is the estimate moving? Charts F16 and F17.** F16 draws the estimate at completion, the budget and the funding as each
   monthly report gave them, one point per report. A single report can look healthy with the estimate just under
   the budget; the same estimate after four months of rising is a different message, and this is the chart that
   shows it. F17 then explains the change since the last report as a waterfall, from that report's estimate at the

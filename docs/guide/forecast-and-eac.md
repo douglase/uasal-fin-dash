@@ -101,10 +101,10 @@ EAC per reporting fiscal year (actuals through the as-of month, forecast after i
 year in which cumulative EAC exceeds cumulative funding is a shortfall, listed in the findings and under *Decisions
 requested* in section A of the report.
 
-`finrep.tables.funding_runway` makes the same comparison by month (F18). Each `funding.csv` row lands in its
+`finrep.tables.funding_runway` makes the same comparison by month (chart F18). Each `funding.csv` row lands in its
 `available_from` month, or the first month of its reporting fiscal year (`funding_by_month`). Cumulative cost is
 compared with cumulative funding twice: at the forecast, and at the run rate, the average total cost of the last
 `[forecast] run_rate_months` closed months (3 unless set) held every month after the as-of month. The first month
 either exceeds the funding is where it runs out. With `available_from`, a month can be short inside a fiscal year
-that ends funded, which F16 does not report; the cost report lists it under *Decisions requested*. Open purchase
+that ends funded, which check F16 does not report; the cost report lists it under *Decisions requested*. Open purchase
 orders are not cost and are not counted.

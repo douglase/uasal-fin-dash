@@ -38,7 +38,7 @@ the build runs when the files are pushed, or whoever maintains the software runs
      would be wrong.
    - *Funding shortfall*: nothing to fix in the data; it is a decision for leadership, and the report's
      **Decisions requested** list already carries it, with the month the funding runs out.
-   - *The estimate moved* (F17 in section A): each bar should have an explanation you recognize. A change in the
+   - *The estimate moved* (chart F17 in section A): each bar should have an explanation you recognize. A change in the
      forecast for the months ahead that nobody decided on is usually a forecast file that was not updated.
    - *Stale hardware estimate* (check F23, listed in the findings): see step 3.
    - *People not in the team map* (warning F04): their pay sits on their account's default work element. Ask for the
@@ -51,10 +51,8 @@ the build runs when the files are pushed, or whoever maintains the software runs
    [Editing the inputs](editing-inputs.md#waiverscsv-approved-exceptions-used-only-when-waivers-are-on); until it is
    approved the report prints `DRAFT` at the top.
 9. **Send it.** The HTML file is self-contained and works with no network connection. Attach it or send the link.
-10. **Keep the month's history file.** The build wrote `history/<year>-<month>.csv`. If your repository commits it
-    automatically, there is nothing to do. Otherwise commit it with the month's other files, or download it from
-    the pipeline's artifacts (`out/history/`) and upload it into `history/`. Next month's report needs it to show
-    how the estimate moved.
+10. **Keep the month's history file**, unless your repository commits it for you; see
+    [Editing the inputs](editing-inputs.md#the-report-history-history).
 
 ## Once, at the start of a project
 

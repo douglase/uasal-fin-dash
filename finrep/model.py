@@ -93,6 +93,17 @@ def assemble(
     return fc
 
 
+def eac_rows(fact: pd.DataFrame, as_of_ord: int) -> pd.DataFrame:
+    """Return the rows that add to the estimate at completion.
+
+    Actuals through the as-of period and forecast after it.
+    """
+    return fact[
+        (fact["kind"].eq("actual") & (fact["period_ord"] <= as_of_ord))
+        | (fact["kind"].eq("forecast") & (fact["period_ord"] > as_of_ord))
+    ]
+
+
 def ancestors(wbs: pd.DataFrame) -> dict[str, list[str]]:
     """Map each WBS code to its ancestor chain, root first.
 

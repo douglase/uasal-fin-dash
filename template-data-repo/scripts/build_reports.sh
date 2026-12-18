@@ -18,7 +18,6 @@
 #                      month's snapshot in history/ back to this repository, so next month's report
 #                      can show how the estimate moved. Without it, download out/history/ from the
 #                      job's artifacts and commit the file yourself (README.md, step 6).
-#   HISTORY_PUSH_URL   optional: where to push instead of this project on its GitLab host
 # Without BUDGET_REPO_URL, a committed budget/ folder (or no [budget] table) is used as it is.
 set -euo pipefail
 
@@ -55,22 +54,22 @@ $FINREP report -c "$config"
 echo "reports built in $outdir/:"
 ls -l "$outdir"/*.html "$outdir"/checks.md
 
-# The report history ([paths] history in finrep.toml): the build wrote this month's snapshot into
-# history/. Keep a copy with the artifacts, and from the default branch commit it back, so the
-# next report can compare itself with this one. Only history/ is ever committed.
-history=${HISTORY_DIR:-history}
-if [ -d "$history" ]; then
+# The report history: the build wrote this month's snapshot into the folder [paths] history names.
+# Keep a copy with the artifacts, and from the default branch commit it back, so the next report
+# can compare itself with this one. Only that folder is ever committed.
+history=$(python3 -c 'import sys, tomllib
+print(tomllib.load(open(sys.argv[1], "rb")).get("paths", {}).get("history", ""))' "$config")
+if [ -n "$history" ] && [ -d "$history" ]; then
     rm -rf "$outdir/history" && cp -r "$history" "$outdir/history"
-    changed=$(git status --porcelain -- "$history" 2>/dev/null || true)
-    if [ -z "$changed" ]; then
+    if [ -z "$(git status --porcelain -- "$history" 2>/dev/null || true)" ]; then
         echo "report history: $history/ is as committed"
-    elif [ -n "${HISTORY_PUSH_TOKEN:-}${HISTORY_PUSH_URL:-}" ] \
-        && [ -n "${CI_COMMIT_BRANCH:-}" ] && [ "${CI_COMMIT_BRANCH:-}" = "${CI_DEFAULT_BRANCH:-}" ]; then
-        url=${HISTORY_PUSH_URL:-"https://finrep:${HISTORY_PUSH_TOKEN}@${CI_SERVER_HOST}/${CI_PROJECT_PATH}.git"}
+    elif [ -n "${HISTORY_PUSH_TOKEN:-}" ] && [ -n "${CI_COMMIT_BRANCH:-}" ] \
+        && [ "${CI_COMMIT_BRANCH:-}" = "${CI_DEFAULT_BRANCH:-}" ]; then
         git add -- "$history"
-        git -c user.name="finrep" -c user.email="finrep@${CI_SERVER_HOST:-localhost}" \
+        git -c user.name="finrep" -c user.email="finrep@${CI_SERVER_HOST}" \
             commit --quiet -m "Report history: this month's snapshot [skip ci]" -- "$history"
-        if git push --quiet "$url" "HEAD:refs/heads/$CI_COMMIT_BRANCH"; then
+        if git push --quiet "https://finrep:${HISTORY_PUSH_TOKEN}@${CI_SERVER_HOST}/${CI_PROJECT_PATH}.git" \
+            "HEAD:refs/heads/$CI_COMMIT_BRANCH"; then
             echo "report history: committed $history/ to $CI_COMMIT_BRANCH"
         else    # the branch moved on, or the token may not push: the reports are built all the same
             echo "report history: could NOT push $history/ to $CI_COMMIT_BRANCH (see $outdir/history/)"

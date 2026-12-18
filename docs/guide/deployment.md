@@ -46,24 +46,12 @@ stays the same.
 
 ## Keeping the report history
 
-The trend and bridge in the cost report need last month's snapshot ([Report history and trend](history.md)), and a
-pipeline starts from a fresh checkout: whatever is not committed is gone. `scripts/build_reports.sh` therefore ends
-by handling `history/`:
-
-- It copies the folder to `out/history/`, so the month's file is in the job's artifacts.
-- On the default branch, with `HISTORY_PUSH_TOKEN` set, it commits `history/` and pushes that one commit back. The
-  commit message carries `[skip ci]`, so it starts no pipeline. Nothing but `history/` is ever committed.
-- On a merge request, or without the token, it commits nothing and says so. The merge request's report still shows
-  the trend, because it reads the earlier months from the repository and makes its own month from the build.
-
-The token is a project access token with the `write_repository` scope and a role allowed to push to the default
-branch (*Maintainer* when the branch is protected). Stored as a masked, protected variable, it is available only to
-pipelines on protected branches. Without it, someone uploads the month's file from the artifacts by hand; a month
-that is never committed is a gap in the trend, not an error.
-
-A weekly scheduled pipeline rebuilds the current month and may update its file (a finrep fix, a changed budget
-repository). That is intended: a month's snapshot is its last build. Once `as_of` moves on, the file is not
-touched again.
+A pipeline starts from a fresh checkout, so the month's snapshot ([Report history and trend](history.md)) must be
+committed to be there next month. `scripts/build_reports.sh` copies the folder `[paths] history` names to
+`out/history/`, so the file is in the job's artifacts. On the default branch, with `HISTORY_PUSH_TOKEN` set, it also
+commits that folder, and nothing else, and pushes the commit back; the message carries `[skip ci]`, so no pipeline
+starts. The token is a project access token with the `write_repository` scope and a role allowed to push to the
+default branch, stored masked and protected. Without it, someone uploads the month's file from the artifacts.
 
 ## Who can see what
 

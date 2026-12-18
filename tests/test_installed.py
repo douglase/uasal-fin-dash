@@ -180,7 +180,7 @@ def test_template_builds_and_reports_with_the_installed_copy(site, tmp_path, mon
 
 
 def test_build_script_clones_the_budget_repository_and_builds(site, tmp_path, monkeypatch):
-    """scripts/build_reports.sh fills budget/ from BUDGET_REPO_URL, runs both steps, keeps history.
+    """scripts/build_reports.sh fills budget/ from BUDGET_REPO_URL and runs both steps.
 
     BUDGET_REPO_URL names a pdmbomgen budget repository.
     """
@@ -210,24 +210,6 @@ def test_build_script_clones_the_budget_repository_and_builds(site, tmp_path, mo
     monkeypatch.setenv("VAULT_BOM_PATH", "fuvc_pdmout.csv")
     monkeypatch.setenv("FINREP", f"{sys.executable} -m finrep.cli")
     monkeypatch.setenv("PYTHONPATH", str(site))
-    # the data repository itself, on its default branch, with December's snapshot not yet kept
-    (proj / "history" / "1971-12.csv").unlink()
-    (proj / ".gitignore").write_text("out/\nbudget/\nbudget-src/\nvault-src/\ndata/.salt\n")
-    remote = tmp_path / "data-repo.git"
-    subprocess.run(["git", "init", "-q", "--bare", "-b", "main", str(remote)], check=True)
-
-    def data_git(*a):
-        return subprocess.run(
-            ["git", "-C", str(proj), *a], capture_output=True, text=True, check=True
-        ).stdout
-
-    data_git("init", "-q", "-b", "main")
-    data_git("add", "-A")
-    data_git("-c", "user.name=t", "-c", "user.email=t@example.com", "commit", "-q", "-m", "data")
-    data_git("push", "-q", str(remote), "main")
-    monkeypatch.setenv("HISTORY_PUSH_URL", str(remote))
-    monkeypatch.setenv("CI_COMMIT_BRANCH", "main")
-    monkeypatch.setenv("CI_DEFAULT_BRANCH", "main")
     r = subprocess.run(
         ["bash", "scripts/build_reports.sh", "finrep.toml", "out"],
         cwd=proj,
@@ -235,27 +217,6 @@ def test_build_script_clones_the_budget_repository_and_builds(site, tmp_path, mo
         text=True,
     )
     assert r.returncode == 0, r.stdout + r.stderr
-    # the month's snapshot, and nothing else, was committed back to the default branch
-    assert "report history: committed history/ to main" in r.stdout
-    log = subprocess.run(
-        ["git", "-C", str(remote), "log", "-1", "--format=%s", "--name-only", "main"],
-        capture_output=True,
-        text=True,
-        check=True,
-    ).stdout.split("\n")
-    assert log[0].startswith("Report history") and "[skip ci]" in log[0]
-    assert [x for x in log[1:] if x] == ["history/1971-12.csv"]
-    assert (proj / "out" / "history" / "1971-12.csv").exists()  # and a copy with the artifacts
-    # a merge-request build (no branch variable) changes nothing and says so
-    monkeypatch.delenv("CI_COMMIT_BRANCH")
-    (proj / "history" / "1971-12.csv").write_text("as_of_ord\n")
-    r2 = subprocess.run(
-        ["bash", "scripts/build_reports.sh", "finrep.toml", "out"],
-        cwd=proj,
-        capture_output=True,
-        text=True,
-    )
-    assert r2.returncode == 0 and "report history: history/ is as committed" in r2.stdout
     assert (
         r.stdout.startswith("compiler: finrep ")
         and "hardware budget:" in r.stdout
@@ -270,3 +231,66 @@ def test_build_script_clones_the_budget_repository_and_builds(site, tmp_path, mo
     assert (proj / "out" / "ledger_risk_report.html").exists() and not (
         proj / "data" / ".salt"
     ).exists()
+
+
+def test_build_script_commits_the_months_history_from_the_default_branch(tmp_path, monkeypatch):
+    """scripts/build_reports.sh keeps ``[paths] history`` with the artifacts and commits it back.
+
+    A stand-in for ``finrep`` writes the files a build and a report would; the repository's
+    GitLab URL is rewritten to a local bare repository.
+    """
+    proj, remote = tmp_path / "project", tmp_path / "data-repo.git"
+    shutil.copytree(TEMPLATE / "scripts", proj / "scripts")
+    (proj / "finrep.toml").write_text('[paths]\nhistory = "kept"\n')
+    (proj / ".gitignore").write_text("out/\n")
+    stub = tmp_path / "finrep"
+    stub.write_text(
+        "#!/bin/sh\n"
+        '[ "$1" = build ] && mkdir -p kept && echo "$SNAPSHOT" > kept/2026-11.csv\n'
+        '[ "$1" = report ] && mkdir -p out && touch out/r.html out/checks.md\n'
+        "exit 0\n"
+    )
+    stub.chmod(0o755)
+
+    def git(where, *a):
+        return subprocess.run(
+            ["git", "-C", str(where), *a], capture_output=True, text=True, check=True
+        ).stdout
+
+    subprocess.run(["git", "init", "-q", "--bare", "-b", "main", str(remote)], check=True)
+    git(proj, "init", "-q", "-b", "main")
+    git(proj, "add", "-A")
+    git(proj, "-c", "user.name=t", "-c", "user.email=t@example.com", "commit", "-q", "-m", "data")
+    git(proj, "push", "-q", str(remote), "main")
+    for key, value in {
+        "FINREP": str(stub),
+        "FINREP_SALT": "x",
+        "SNAPSHOT": "november",
+        "HISTORY_PUSH_TOKEN": "tok",
+        "CI_SERVER_HOST": "gitlab.test",
+        "CI_PROJECT_PATH": "group/data",
+        "CI_DEFAULT_BRANCH": "main",
+        "GIT_CONFIG_COUNT": "1",
+        "GIT_CONFIG_KEY_0": f"url.{remote}.insteadOf",
+        "GIT_CONFIG_VALUE_0": "https://finrep:tok@gitlab.test/group/data.git",
+    }.items():
+        monkeypatch.setenv(key, value)
+
+    def run():
+        r = subprocess.run(
+            ["bash", "scripts/build_reports.sh"], cwd=proj, capture_output=True, text=True
+        )
+        assert r.returncode == 0, r.stdout + r.stderr
+        return r.stdout
+
+    # a merge request (no branch variable): kept with the artifacts, not committed
+    assert "kept/ changed and was NOT committed" in run()
+    assert (proj / "out" / "history" / "2026-11.csv").read_text() == "november\n"
+    assert git(remote, "log", "--format=%s", "main").splitlines() == ["data"]
+    # the default branch: the month's file, and nothing else, is committed back
+    monkeypatch.setenv("CI_COMMIT_BRANCH", "main")
+    assert "report history: committed kept/ to main" in run()
+    log = git(remote, "log", "-1", "--format=%s", "--name-only", "main").split("\n")
+    assert log[0].startswith("Report history") and "[skip ci]" in log[0]
+    assert [x for x in log[1:] if x] == ["kept/2026-11.csv"]
+    assert "report history: kept/ is as committed" in run()  # an unchanged rebuild

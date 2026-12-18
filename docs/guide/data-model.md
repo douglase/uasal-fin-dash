@@ -52,10 +52,8 @@ anyway, every period, by three routes.
 | `fact_cost.csv` | everything, person-keyed | **no** (local only) |
 | `hardware.csv` | per-spec status (T5 inputs) | yes |
 | `tables/T1.csv` … `T7_changes.csv`, `workforce.csv`, `monthly.csv`, `eac_by_fy.csv` | the report tables | yes (labor tables are suppressed) |
-| `tables/history.csv`, `runway.csv`, `variance_by_month.csv` | the headline numbers of every report in the history; cost against funding by month; cumulative variance per T2 element and month | yes |
 | `checks.md`, `checks.json` | receipts | yes (aggregates only) |
 | `meta.json` | provenance: hashes, as-of, git commit, pdmbomgen upstream commit | yes |
 
-With `[paths] history`, the build also writes one file **outside** `out/`: `<history>/<YYYY-MM>.csv`, the as-of
-month's snapshot, which is committed with the project's inputs ([Report history and trend](history.md)). It holds
-aggregates only.
+With `[paths] history`, the build also writes the as-of month's snapshot **outside** `out/`; see
+[Report history and trend](history.md).

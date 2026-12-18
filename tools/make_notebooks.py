@@ -118,8 +118,8 @@ def tile(label, value, note=""):
             f'<div style="font-size:11px;color:#666">{note}</div></div>')
 vac = tot["9b"] - tot["9a"]
 hist = H.read(project, H.snapshot(fact, project)); trend = H.trend(hist, project)     # earlier reports from [paths] history, then this one
-eac_move = trend.eac_change.iloc[-1] if len(trend) > 1 else 0.0
-runway, run = T.funding_runway(fact, project)
+first = H.initial_projection(hist, project); moved = H.notes(trend, first)
+runway, run = T.funding_runway(fact, project); funded = T.runway_notes(runway, run)
 display(HTML('<div style="display:flex;gap:10px;flex-wrap:wrap;margin:8px 0">' +
     tile("Current budget (9b)", f"${tot['9b']:,.0f}", "baseline + authorized changes") +
     tile("Estimate at completion (9a)", f"${tot['9a']:,.0f}", f"spent ${tot['7c']:,.0f} · to go ${tot['9a'] - tot['7c']:,.0f}") +
@@ -127,42 +127,28 @@ display(HTML('<div style="display:flex;gap:10px;flex-wrap:wrap;margin:8px 0">' +
     tile("Percent complete (cost)", f"{pct_complete:.0%}", f"as of {meta['asof']}") +
     tile("Funding gap", f"${gap:,.0f}", "EAC above total funding available" if gap else "fully funded") +
     tile("Open commitments (10)", f"${tot['10']:,.0f}", "purchase orders issued, not yet invoiced") +
-    (tile(f"EAC since the {trend.report.iloc[-2]} report", f"{'+' if eac_move > 0 else '−'}${abs(eac_move):,.0f}",
-          f"was ${trend.eac.iloc[-2]:,.0f} · {len(trend)} reports in the history") if len(trend) > 1 else
-     tile("EAC since the last report", "n/a", "no earlier report in the history")) +
-    tile("Funded through", run["funded_through"] or "not funded", (f"cost passes funding in {run['short_month']}" if run["short_month"] else "the forecast stays within the funding")
-         + (f" · {run['rr_short_month']} at the run rate" if run["rr_short_month"] else "")) + "</div>"))
+    tile(*moved["tile"]) + tile("Funded through", *funded["tile"]) + "</div>"))
 """)
     md("### Will it cost more than planned?")
     code("""
 monthly = T.monthly_series(fact, project)
-first = H.initial_projection(hist, project)       # the first report in the history; empty when this is the first
 show(G.f1_scurve(monthly, project, budget=float(tot["9b"]), initial=first, title="F1. Cumulative cost: plan (gray), total actual then EAC (blue), and its parts: labor, hardware, indirect, travel, other direct; dashed = forecast"), "f1")
-if len(first):
-    display(Markdown(f"The dotted line is the **initial projection**: the cumulative cost the {first.attrs['report']} report, the first in the history, held for every month, "
-                     f"ending at its estimate at completion of ${first.attrs['eac']:,.0f}. The estimate is now ${abs(tot['9a'] - first.attrs['eac']):,.0f} {'above' if tot['9a'] > first.attrs['eac'] else 'below'} it."))
+display(Markdown(moved["initial"]))
 """)
     md("### Is the estimate moving?")
     code("""
+usd = lambda t: t.style.hide(axis="index").format({c: "{:,.0f}" for c in t.columns if t[c].dtype == float}, na_rep="").to_html()
 if len(trend) > 1:
     show(G.f16_eac_trend(trend), "f16")
-    steps = H.bridge(hist, project, small=max(100.0, 0.02 * abs(eac_move)))
-    display(Markdown(f"F17 splits the change since the **{trend.report.iloc[-2]}** report, {'+' if eac_move > 0 else '−'}${abs(eac_move):,.0f}, by cause: what was spent in the months closed "
-                     "since then against what that report forecast for them, and what changed in the forecast for the months still ahead. "
-                     "The first means the month went differently than expected; the second means the plan for the future changed."))
-    show(G.f17_eac_bridge(steps), "f17")
+    display(Markdown(moved["bridge"]))
+    show(G.f17_eac_bridge(H.bridge(hist, project, small=max(100.0, 0.02 * abs(trend.eac_change.iloc[-1])))), "f17")
     wc = H.wbs_change(hist, project); wc = wc[wc.change.abs().ge(0.5) | wc.wbs.eq("TOTAL")]
     display(HTML("<details><summary>The change by WBS element, and every report in the history</summary>"
-                 + wc.rename(columns={"eac_before": f"EAC, {trend.report.iloc[-2]}", "eac": f"EAC, {trend.report.iloc[-1]}"}).style.hide(axis="index")
-                   .format({c: "{:,.0f}" for c in wc.columns if c not in ("wbs", "title")} | {f"EAC, {trend.report.iloc[-2]}": "{:,.0f}", f"EAC, {trend.report.iloc[-1]}": "{:,.0f}"}).to_html()
-                 + trend[["report", "budget", "eac", "vac", "eac_change", "actual", "funding"]].rename(columns={"eac": "EAC (9a)", "budget": "budget (9b)", "vac": "VAC", "eac_change": "EAC change", "actual": "spent (7c)"})
-                   .style.hide(axis="index").format({c: "{:,.0f}" for c in ["budget (9b)", "EAC (9a)", "VAC", "EAC change", "spent (7c)", "funding"]}, na_rep="").to_html()
-                 + "</details>"))
+                 + usd(wc) + usd(trend.drop(columns=["as_of_ord", "open"])) + "</details>"))
 elif H.history_dir(project) is None:
-    display(Markdown("_This project keeps no report history, so the report cannot say how the estimate has moved. Set `history = \\"history\\"` under `[paths]` in "
-                     "`finrep.toml`: each build then writes one small snapshot per report month into that folder, to be committed with the project's files._"))
+    display(Markdown("_This project keeps no report history, so the report cannot say how the estimate has moved. Set `history = \\"history\\"` under `[paths]` in `finrep.toml` (see the guide's *Report history and trend*)._"))
 else:
-    display(Markdown(f"_This is the first report in the history (`{H.history_dir(project).name}/`). The trend (F16) and the bridge from the report before (F17) start with the next report._"))
+    display(Markdown("_This is the first report in the history. The trend (F16) and the bridge from the report before (F17) start with the next report._"))
 """)
     md("### Where is the variance, and why?")
     code("""
@@ -178,10 +164,8 @@ items = []
 if gap:
     items.append(f"**Funding:** the estimate at completion exceeds total funding by ${gap:,.0f}; "
                  + "; ".join(f"FY{int(r['report_fy'])} cumulative shortfall ${r['shortfall']:,.0f}" for _, r in fund[fund.shortfall > 0].iterrows()) + ".")
-if run["short_month"]:
-    items.append(f"**Funding runway:** cumulative cost passes the funding available in **{run['short_month']}**"
-                 + (f", {run['months_left']} month(s) after this report" if run["months_left"] is not None and run["short_ord"] > project.as_of_ord else "")
-                 + f"; the largest gap is ${run['max_gap']:,.0f} in {run['max_gap_month']} (section E, F18).")
+if funded["decision"]:
+    items.append(funded["decision"])
 for c in chk["checks"]:
     if c["status"] == "DRAFT":
         items.append(f"**Approve or reject the waiver** for `{c['check_id']}`: {c['summary']} (the report is marked DRAFT until then).")
@@ -300,12 +284,7 @@ display(t3.style.format("{:,.0f}"))
     md("### F18: Funding runway, by month")
     code("""
 show(G.f18_funding_runway(runway, run, project), "f18")
-display(Markdown((f"At the forecast, cumulative cost passes the funding available in **{run['short_month']}**; the project is funded through {run['funded_through'] or 'no month'}. "
-                  if run["short_month"] else f"At the forecast, the funding available covers the cost through {run['funded_through']}, the last month of the project. ")
-                 + f"At the run rate (${run['run_rate']:,.0f} a month, the average of the last {run['run_rate_months']} closed months), "
-                 + (f"it passes the funding in **{run['rr_short_month']}**. " if run["rr_short_month"] else "it stays within the funding. ")
-                 + "Each `funding.csv` row is counted from its `available_from` month, or from the first month of its fiscal year. Open purchase orders are not cost and are not counted"
-                 + (f"; ${run['funding_later']:,.0f} of funding becomes available only after the last month of the project." if run["funding_later"] else ".")))
+display(Markdown(funded["text"]))
 """)
     md("### F6: Funding against the estimate at completion, by fiscal year")
     code("""
@@ -640,7 +619,7 @@ show(G.f12_risk_spaghetti(spag[spag.curve.eq("Total")], {"Total": bands["Total"]
                           title="Total project: cumulative cost in the same 100 trials", number="F13"), "f13")
 first = H.initial_projection(H.read(project, H.snapshot(fact, project)), project)   # the first report in the history, if any
 show(G.f14_eac_distribution(r.eac, r.eac_point, r.budget, r.funding, realized=r.eac_realized,
-                            initial=(first.attrs["report"], first.attrs["eac"]) if len(first) else None), "f14")
+                            initial=(first[0], first[1].cum.iloc[-1]) if first else None), "f14")
 display(summ.style.format("{:,.0f}").set_caption("Estimate to complete and at completion: point and percentiles (USD)"))
 """)
 

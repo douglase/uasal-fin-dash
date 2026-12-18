@@ -33,6 +33,7 @@ narrative remarks, with the earned-value sign (negative = projected overrun; ANS
 | [`ancestors`](#ancestors) | Map each WBS code to its ancestor chain, root first. |
 | [`assemble`](#assemble) | Concatenate actuals, forecast and plan rows into one `fact_cost` with calendar columns. |
 | [`columns_533`](#columns_533) | Compute the NF 533M columns per group. |
+| [`eac_rows`](#eac_rows) | Return the rows that add to the estimate at completion. |
 | [`rollup`](#rollup) | Attach WBS roll-up columns to `fact`. |
 | [`sort_codes`](#sort_codes) | Sort WBS codes numerically by segment (`5.1.10` after `5.1.9`), `TOTAL` last. |
 | [`time_phased`](#time_phased) | NF 533Q analog (T3): ETC by month for three months, then quarters, then fiscal years. |
@@ -92,6 +93,16 @@ Compute the NF 533M columns per group.
 **Notes**
 
 Rule R3 (`9a == 7c + 8a + 8b + 8c`) holds exactly because `9a` is computed as that sum.
+
+### eac_rows
+
+```python
+finrep.model.eac_rows(fact: 'pd.DataFrame', as_of_ord: 'int') -> 'pd.DataFrame'
+```
+
+Return the rows that add to the estimate at completion.
+
+Actuals through the as-of period and forecast after it.
 
 ### rollup
 

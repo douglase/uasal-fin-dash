@@ -27,16 +27,9 @@ subtracting from the total. Full-time equivalents (FTE) are still shown, and a h
 
 ## How does the report know what last month's estimate was?
 
-From the report history: one small file per monthly report, `history/<year>-<month>.csv`, that the build writes and
-the project keeps with its other files. This month's report reads the earlier files to draw the trend (F16) and to
-explain the change since the last report (F17). If the files are not kept, the report still builds; it shows no
-trend and says why.
-
-## The project is funded for the year. Why does the report say the funding runs out?
-
-The funding runway (F18) compares cost with funding month by month. If an increment is entered with the month it
-arrives, and the cost gets there first, the months in between are unfunded even though the year as a whole is
-covered. If the report is wrong about when the money arrives, correct `available_from` in `funding.csv`.
+From the report history: one small file per monthly report that the build writes and the project keeps with its
+other files. Without those files the report still builds; it shows no trend and says why. See
+[Editing the inputs](editing-inputs.md#the-report-history-history).
 
 ## Why are open purchase orders not part of the cost?
 

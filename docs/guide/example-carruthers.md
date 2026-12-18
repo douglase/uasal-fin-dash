@@ -74,7 +74,7 @@ blank the `wbs` column on one account's rows to see it fire.
 `labor_forecast.csv` but the average of the last three closed months, October to December 1971 ($18,051 a month of
 salary and $2,527 of fringe, 11.93 FTE), held for the nine months to September 1972: $185,206 before indirect, against
 $101,641 from the staffing plan. Check F32 (information) gives those numbers. With indirect on top, the estimate at
-completion rises to $1,341,144, the variance at completion to −$163,102, and the FY1973 funding shortfall (F16) to
+completion rises to $1,341,144, the variance at completion to −$163,102, and the FY1973 funding shortfall (check F16) to
 $191,144. The staffing plan winds the team down after delivery; a run rate cannot, which is why it is a cross-check
 and not the forecast here.
 

@@ -28,10 +28,8 @@ settings and says what changed.
 `changes`, `funding`, `milestones`, `po_map`, `waivers`, `narratives` (optional tables); `actuals`, `payroll` (required
 extracts); `encumbrances`, `control_totals` (optional extracts); `out` (default `out`).
 
-`history` (optional) names a folder for the report history. With it, each successful build writes
-`<history>/<YYYY-MM>.csv` for the as-of month, to be committed with the project's files; the cost report's trend
-(F16) and bridge (F17) read the earlier months from it. Without it, nothing is written outside `out/`. See
-[Report history and trend](history.md).
+`history` (optional) names the folder of the [report history](history.md); without it nothing is written outside
+`out/`.
 
 With `adapter = "ua_analytics"`, `ua_reports` (a folder with one sub-folder per month-end) is required and must exist
 (R7), and the four extract keys are not used.

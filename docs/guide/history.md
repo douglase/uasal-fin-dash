@@ -2,7 +2,7 @@
 
 A build overwrites `out/`, so nothing in it remembers what last month's report said. The report history is the
 small record that lets a report compare itself with the ones before it: how the estimate at completion has moved
-(F16), and what moved it since the last report (F17). Decision P81.
+(chart F16), and what moved it since the last report (chart F17). Decision P81.
 
 ## Turning it on
 
@@ -27,7 +27,7 @@ One long table, `as_of_ord, table, key, period_ord, kind, amount`:
 | `table` | `key` | `kind` | Rows |
 |---|---|---|---|
 | `total` | `budget`, `eac`, `actual`, `open`, `funding` | | 9b, 9a, 7c, 10, and the funding available over the whole project |
-| `wbs` | a work element at the `report_in_t2` depth | `7c`, `9a`, `9b` | T2's three columns per element |
+| `wbs` | a work element at the `report_in_t2` depth | `9a`, `9b` | T2's estimate and budget per element |
 | `month` | a part of cost (Labor, Hardware, Indirect, Travel, Other direct) | `actual` through the as-of month, `forecast` after | the five curves of F1, month by month |
 
 Everything in it is already in the published reports: T2, and the monthly series behind F1. There is no person
@@ -76,14 +76,13 @@ hist = H.read(project, H.snapshot(fact, project))  # earlier months from history
 H.trend(hist, project)  # one row per report: budget, eac, actual, open, funding, vac, eac_change
 H.bridge(hist, project)  # the steps from the report before to this one
 H.wbs_change(hist, project)  # each work element's 9a in the two reports, and the change
-H.initial_projection(hist, project)  # the first report's cumulative cost curve, month by month
+H.initial_projection(hist, project)  # (report, curve): the first report's cumulative cost by month
+H.notes(H.trend(hist, project))  # the movement in words, as the cost report prints it
 ```
-
-`out/tables/history.csv` is `trend` as the build saw it.
 
 ## The initial projection
 
-`initial_projection` returns the cumulative cost curve of the **first** report in the history: that report's
+`initial_projection` returns the month and the cumulative cost curve of the **first** report in the history: that report's
 actuals through its own as-of month, then its forecast, summed over the parts of cost. F1 draws it as a dotted
 line beside the current curve, and F14 (the cost-risk page) marks its last value, that report's estimate at
 completion, with the share of trials at or below it. The first report in the history is whichever month has the

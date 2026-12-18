@@ -16,7 +16,7 @@ import json
 
 import pandas as pd
 
-from finrep.tables import EOC_LABEL, EOC_ORDER
+from finrep.tables import EOC_LABEL, EOC_ORDER, signed_usd
 
 #: Reference categorical palette, light surface, fixed slot order (dataviz skill, validated).
 PALETTE = ["#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac", "#008a17", "#6a4ce2", "#ec4647"]
@@ -96,6 +96,23 @@ def month_axis(order: list[str], title=None):
     )
 
 
+def _asof_rule(project, order: list[str], color: str = INK2):
+    """Return the dotted vertical rule at the as-of month of a month-axis chart."""
+    return (
+        _alt()
+        .Chart(pd.DataFrame({"month": [project.as_of_label]}))
+        .mark_rule(color=color, strokeDash=[2, 2])
+        .encode(x=_alt().X("month:O", sort=order))
+    )
+
+
+def _phase_dash(title: str | None = None, **kwargs):
+    """Return the stroke-dash encoding of ``phase``: history solid, forecast dashed."""
+    alt = _alt()
+    scale = alt.Scale(domain=["history", "forecast"], range=[[1, 0], [6, 4]])
+    return alt.StrokeDash("phase:N", title=title, scale=scale, **kwargs)
+
+
 def _eoc_scale(present: list[str]):
     alt = _alt()
     return alt.Scale(domain=present, range=[EOC_COLOR[e] for e in present])
@@ -106,7 +123,7 @@ def f1_scurve(
     project,
     budget: float | None = None,
     title: str | None = None,
-    initial: pd.DataFrame | None = None,
+    initial: tuple[str, pd.DataFrame] | None = None,
 ):
     """F1: cumulative S-curve of the total, with its five parts beneath it.
 
@@ -125,10 +142,10 @@ def f1_scurve(
     budget : float, optional
         Current budget (planned at completion), drawn as a dashed rule.
     title : str, optional
-    initial : pandas.DataFrame, optional
-        :func:`finrep.history.initial_projection` output: the cumulative cost curve of the first
-        report in the history, drawn as a dotted line with its estimate at completion at the end.
-        Left out when None or empty.
+    initial : tuple, optional
+        :func:`finrep.history.initial_projection` output, ``(report, curve)``: the cumulative
+        cost curve of the first report in the history, drawn as a dotted line of its own, named
+        at its end with that report's month and estimate at completion.
     """
     alt = _alt()
     order = monthly["month"].tolist()
@@ -179,17 +196,6 @@ def f1_scurve(
             .rename(columns={col: "usd"})
             .assign(series=name, phase="forecast")
         )
-    phases, dashes = ["history", "forecast"], [[1, 0], [6, 4]]
-    if initial is not None and len(initial):
-        SERIES.append(f"Initial projection ({initial.attrs.get('report', 'first')} report)")
-        COLORS.append(INK)
-        phases.append("initial")
-        dashes.append([2, 3])
-        frames.append(
-            initial[initial["period_ord"].isin(monthly["period_ord"])]
-            .rename(columns={"cum": "usd"})[["period_ord", "month", "usd"]]
-            .assign(series=SERIES[-1], phase="initial")
-        )
     long = pd.concat(frames).dropna(subset=["usd"])
     color = alt.Color(
         "series:N",
@@ -197,11 +203,7 @@ def f1_scurve(
         scale=alt.Scale(domain=SERIES, range=COLORS),
         legend=alt.Legend(columns=3, labelLimit=420),
     )
-    dash = alt.StrokeDash(
-        "phase:N",
-        title=None,
-        scale=alt.Scale(domain=phases, range=dashes),
-    )
+    dash = _phase_dash()
     base = alt.Chart(long).encode(
         x=month_axis(order),
         y=alt.Y("usd:Q", title="Cumulative cost (USD)", axis=alt.Axis(format="$,.2s")),
@@ -229,12 +231,19 @@ def f1_scurve(
         .mark_text(align="left", dx=6, fontSize=11, color=INK)
         .encode(x=month_axis(order), y="usd:Q", text="label:N")
     )
-    rule = (
-        alt.Chart(pd.DataFrame({"month": [project.as_of_label]}))
-        .mark_rule(color=INK2, strokeDash=[2, 2])
-        .encode(x=alt.X("month:O", sort=order))
-    )
+    rule = _asof_rule(project, order)
     layers = [line, pts, labels, rule]
+    if initial is not None:
+        report, curve = initial
+        curve = curve[curve["period_ord"].isin(monthly["period_ord"])]
+        end = curve.tail(1).assign(label=lambda d: f"Initial ({report}) ${d['cum'].iloc[0]:,.0f}")
+        dotted = alt.Chart(curve).encode(x=month_axis(order), y="cum:Q")
+        layers.append(dotted.mark_line(color=INK, strokeWidth=1.5, strokeDash=[2, 3]))
+        layers.append(
+            alt.Chart(end)
+            .mark_text(align="left", dx=6, fontSize=11, color=INK)
+            .encode(x=month_axis(order), y="cum:Q", text="label:N")
+        )
     if budget:
         b = pd.DataFrame({"budget": [budget], "label": [f"budget ${budget:,.0f}"]})
         layers.append(alt.Chart(b).mark_rule(color=INK2, strokeDash=[4, 3]).encode(y="budget:Q"))
@@ -295,11 +304,7 @@ def f2_monthly_eoc(fact: pd.DataFrame, project, title: str | None = None):
         )
         .transform_calculate(eoc_rank=f"indexof({json.dumps(EOC_ORDER)}, datum.eoc)")
     )
-    asof = (
-        alt.Chart(pd.DataFrame({"month": [project.as_of_label]}))
-        .mark_rule(color=INK2, strokeDash=[2, 2])
-        .encode(x=alt.X("month:O", sort=order))
-    )
+    asof = _asof_rule(project, order)
     return (ch + asof).properties(
         width=640,
         height=280,
@@ -414,11 +419,7 @@ def f4_teams(workforce: pd.DataFrame, project, order: list[str]):
         .mark_point(size=50, filled=True, stroke="#ffffff", strokeWidth=1.5, cursor="pointer")
         .encode(opacity=_highlight_opacity(pick, hover, alt.value(1.0)))
     )
-    rule = (
-        alt.Chart(pd.DataFrame({"month": [project.as_of_label]}))
-        .mark_rule(color=INK2, strokeDash=[2, 2])
-        .encode(x=alt.X("month:O", sort=order))
-    )
+    rule = _asof_rule(project, order)
     ends = w.sort_values("period_ord").groupby("team").tail(1).sort_values("fte")
     # end labels only where they cannot collide (within 0.25 FTE of a neighbour the legend does the
     # work)
@@ -459,16 +460,8 @@ def f3_overall(workforce: pd.DataFrame, project, order: list[str]):
     tot = w.groupby(["period_ord", "month", "phase"], as_index=False).agg(
         fte=("fte", "sum"), headcount=("headcount", "sum")
     )
-    rule = (
-        alt.Chart(pd.DataFrame({"month": [project.as_of_label]}))
-        .mark_rule(color=INK2, strokeDash=[2, 2])
-        .encode(x=alt.X("month:O", sort=order))
-    )
-    dash = alt.StrokeDash(
-        "phase:N",
-        title="Phase",
-        scale=alt.Scale(domain=["history", "forecast"], range=[[1, 0], [6, 4]]),
-    )
+    rule = _asof_rule(project, order)
+    dash = _phase_dash(title="Phase")
 
     def panel(y, ytitle, fmt, title):
         b = alt.Chart(tot).encode(
@@ -785,11 +778,7 @@ def f9_top_wbs(cum: pd.DataFrame, top: list[str], project, order: list[str]):
         )
         .add_params(pick, hover)
     )
-    rule = (
-        alt.Chart(pd.DataFrame({"month": [project.as_of_label]}))
-        .mark_rule(color=INK2, strokeDash=[2, 2])
-        .encode(x=alt.X("month:O", sort=order))
-    )
+    rule = _asof_rule(project, order)
     share = (
         100
         * d[d.phase.eq("forecast")].groupby("wbs")["cum"].last().sum()
@@ -836,11 +825,7 @@ def f10_spaghetti(cum: pd.DataFrame, project, order: list[str]):
             scale=alt.Scale(domain=["history", "forecast"], range=[0.45, 0.25]),
         )
     )
-    rule = (
-        alt.Chart(pd.DataFrame({"month": [project.as_of_label]}))
-        .mark_rule(color=INK2, strokeDash=[2, 2])
-        .encode(x=alt.X("month:O", sort=order))
-    )
+    rule = _asof_rule(project, order)
     n = d["wbs"].nunique()
     return alt.layer(line, rule).properties(
         width=900,
@@ -1071,6 +1056,7 @@ def f14_eac_distribution(
             ],
         )
     )
+    LOWEST, STEP = 0.03, 0.09  # the labels' heights on the share axis: stacked up from the foot
     marks = [("9a", "point estimate (9a)", point), ("9b", "budget (9b)", budget)]
     marks += [("funding", "funding", funding)] if funding else []
     marks += [("all realized", "all uncertainties realized", realized)] if realized else []
@@ -1084,7 +1070,7 @@ def f14_eac_distribution(
                 f"{n} ${v:,.0f}: {float((eac <= v + 0.005).mean()):.0%} of trials at or below"
                 for _, n, v in marks
             ],
-            "y": [max(0.30, 0.03 + 0.09 * (len(marks) - 1)) - 0.09 * i for i in range(len(marks))],
+            "y": [LOWEST + STEP * (len(marks) - 1 - i) for i in range(len(marks))],
             "x": float(eac.max()),
             "ty": [0.99 - 0.07 * i for i in range(len(marks))],
         }
@@ -1264,7 +1250,7 @@ def f17_eac_bridge(steps: pd.DataFrame):
         for c, d in zip(s["cause"], s["delta"])
     ]
     s["text"] = [
-        f"${e:,.0f}" if c == "" else f"{'+' if d > 0 else '−'}${abs(d):,.0f}"
+        f"${e:,.0f}" if c == "" else signed_usd(d)
         for c, d, e in zip(s["cause"], s["delta"], s["end"])
     ]
     s["high"] = s[["start", "end"]].max(axis=1)
@@ -1323,7 +1309,7 @@ def f18_funding_runway(runway: pd.DataFrame, summary: dict, project):
     runway : pandas.DataFrame
         The monthly frame of :func:`finrep.tables.funding_runway`.
     summary : dict
-        Its summary (``short_ord`` places the ring).
+        Its summary (``short_month`` places the ring).
     project : Project
     """
     alt = _alt()
@@ -1360,12 +1346,7 @@ def f18_funding_runway(runway: pd.DataFrame, summary: dict, project):
             y=yq,
             color=color,
             detail="phase:N",
-            strokeDash=alt.StrokeDash(
-                "phase:N",
-                title=None,
-                legend=None,
-                scale=alt.Scale(domain=["history", "forecast"], range=[[1, 0], [6, 4]]),
-            ),
+            strokeDash=_phase_dash(legend=None),
             tooltip=tip,
         )
     )
@@ -1375,14 +1356,10 @@ def f18_funding_runway(runway: pd.DataFrame, summary: dict, project):
         .mark_line(strokeWidth=2, interpolate="step-after")
         .encode(x=month_axis(order), y=yq, color=color, tooltip=tip)
     )
-    rule = (
-        alt.Chart(pd.DataFrame({"month": [project.as_of_label]}))
-        .mark_rule(color=INK2, strokeDash=[2, 2])
-        .encode(x=alt.X("month:O", sort=order))
-    )
+    rule = _asof_rule(project, order)
     layers = [steps, lines, rule]
-    if summary.get("short_ord"):
-        out = runway[runway["period_ord"].eq(summary["short_ord"])].assign(
+    if summary["short_month"]:
+        out = runway[runway["month"].eq(summary["short_month"])].assign(
             label=lambda d: "funding runs out: " + d["month"]
         )
         layers.append(
@@ -1461,11 +1438,7 @@ def f19_variance_heatmap(variance: pd.DataFrame, project, cap: float = 25.0):
             .mark_rect(stroke="#ffffff", strokeWidth=1.5, color=MUTED)
             .encode(x=x, y=y, tooltip=tip[:6])
         )
-    layers.append(
-        alt.Chart(pd.DataFrame({"month": [project.as_of_label]}))
-        .mark_rule(color=INK, strokeDash=[2, 2])
-        .encode(x=alt.X("month:O", sort=order))
-    )
+    layers.append(_asof_rule(project, order, INK))
     return alt.layer(*layers).properties(
         width=640,
         height=max(120, 24 * len(rows)),

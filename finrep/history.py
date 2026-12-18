@@ -8,7 +8,7 @@ makes the current month's from ``out/``, so a rebuild of the current month never
 report with itself.
 
 A snapshot holds only aggregates the reports already publish: the project totals, the NF 533
-columns 7c, 9a and 9b per work element at the ``report_in_t2`` depth, and the monthly cost by part
+columns 9a and 9b per work element at the ``report_in_t2`` depth, and the monthly cost by part
 of cost (the five curves of F1), actual through the as-of month and forecast after it. It has no
 person key, no team and no timestamp: building the same inputs twice writes the same bytes.
 
@@ -29,9 +29,10 @@ from pathlib import Path
 
 import pandas as pd
 
+from finrep.checks import CENT
 from finrep.config import Project
-from finrep.model import columns_533, sort_codes
-from finrep.tables import PARTS, _part_of
+from finrep.model import columns_533, eac_rows, sort_codes
+from finrep.tables import PARTS, part_of, signed_usd
 
 #: Columns of a snapshot file. ``period_ord`` is 0 on rows that are not monthly.
 COLUMNS = ["as_of_ord", "table", "key", "period_ord", "kind", "amount"]
@@ -40,7 +41,6 @@ COLUMNS = ["as_of_ord", "table", "key", "period_ord", "kind", "amount"]
 TOTALS = ("budget", "eac", "actual", "open", "funding")
 #: The three causes :func:`bridge` splits a change in the estimate at completion into.
 CAUSES = ("closed months", "remaining forecast", "earlier months restated")
-CENT = 0.005
 
 
 def history_dir(project: Project) -> Path | None:
@@ -57,8 +57,14 @@ def _file_name(project: Project, as_of_ord: int) -> str:
     return f"{y:04d}-{m:02d}.csv"
 
 
+def _months(hist: pd.DataFrame, as_of_ord: int) -> pd.DataFrame:
+    """Return one report's ``month`` rows as ``key, period_ord, amount``."""
+    m = hist[hist["table"].eq("month") & hist["as_of_ord"].eq(as_of_ord)]
+    return m.groupby(["key", "period_ord"])["amount"].sum().rename("amount").reset_index()
+
+
 def snapshot(fact: pd.DataFrame, project: Project) -> pd.DataFrame:
-    """Return this report's snapshot: totals, 7c/9a/9b per work element, monthly cost by part.
+    """Return this report's snapshot: totals, 9a and 9b per work element, monthly cost by part.
 
     Parameters
     ----------
@@ -70,7 +76,7 @@ def snapshot(fact: pd.DataFrame, project: Project) -> pd.DataFrame:
     -------
     pandas.DataFrame
         :data:`COLUMNS`. ``table`` is ``total`` (``key`` in :data:`TOTALS`), ``wbs`` (``key`` a
-        ``report_in_t2`` code, ``kind`` one of ``7c``, ``9a``, ``9b``) or ``month`` (``key`` a
+        ``report_in_t2`` code, ``kind`` ``9a`` or ``9b``) or ``month`` (``key`` a
         part of cost, ``kind`` ``actual`` through the as-of month and ``forecast`` after it).
         The ``month`` rows add to the estimate at completion, and so do the ``9a`` rows.
     """
@@ -82,13 +88,10 @@ def snapshot(fact: pd.DataFrame, project: Project) -> pd.DataFrame:
     for key, value in zip(TOTALS, (tot["9b"], tot["9a"], tot["7c"], tot["10"], funding)):
         rows.append(("total", key, 0, "", float(value)))
     for code in sort_codes(t2.index.drop("TOTAL")):
-        for col in ("7c", "9a", "9b"):
+        for col in ("9a", "9b"):
             rows.append(("wbs", code, 0, col, float(t2.loc[code, col])))
-    f = fact[
-        (fact["kind"].eq("actual") & (fact["period_ord"] <= asof))
-        | (fact["kind"].eq("forecast") & (fact["period_ord"] > asof))
-    ]
-    by = f.assign(part=_part_of(f["eoc"])).groupby(["part", "period_ord"])["amount"].sum()
+    f = eac_rows(fact, asof)
+    by = f.assign(part=part_of(f["eoc"])).groupby(["part", "period_ord"])["amount"].sum()
     for part, _ in PARTS:
         if part not in by.index.get_level_values(0):
             continue
@@ -101,15 +104,13 @@ def snapshot(fact: pd.DataFrame, project: Project) -> pd.DataFrame:
     return snap
 
 
-def write(project: Project, snap: pd.DataFrame) -> Path | None:
-    """Write ``snap`` as ``<history>/<YYYY-MM>.csv``; return its path, or None without history."""
+def write(project: Project, snap: pd.DataFrame) -> None:
+    """Write ``snap`` as ``<history>/<YYYY-MM>.csv``; do nothing for a project without history."""
     folder = history_dir(project)
-    if folder is None:
-        return None
-    folder.mkdir(parents=True, exist_ok=True)
-    path = folder / _file_name(project, int(snap["as_of_ord"].iloc[0]))
-    snap.to_csv(path, index=False, float_format="%.2f", lineterminator="\n")
-    return path
+    if folder is not None:
+        folder.mkdir(parents=True, exist_ok=True)
+        path = folder / _file_name(project, int(snap["as_of_ord"].iloc[0]))
+        snap.to_csv(path, index=False, float_format="%.2f", lineterminator="\n")
 
 
 def read(project: Project, current: pd.DataFrame | None = None) -> pd.DataFrame:
@@ -163,7 +164,7 @@ def trend(hist: pd.DataFrame, project: Project) -> pd.DataFrame:
     return t
 
 
-def initial_projection(hist: pd.DataFrame, project: Project) -> pd.DataFrame:
+def initial_projection(hist: pd.DataFrame, project: Project) -> tuple[str, pd.DataFrame] | None:
     """Return the cumulative cost curve of the first report in the history.
 
     What that report held for every month of the project: its actuals through its own as-of
@@ -172,31 +173,19 @@ def initial_projection(hist: pd.DataFrame, project: Project) -> pd.DataFrame:
 
     Returns
     -------
-    pandas.DataFrame
-        ``period_ord, month, cum`` for every month of the project, with ``attrs`` ``as_of_ord``,
-        ``report`` (``Mon YYYY``) and ``eac`` (the curve's last value, that report's 9a). Empty
-        when the history holds fewer than two reports: the first one is then this report.
+    tuple or None
+        ``(report, curve)``: the first report's month (``Mon YYYY``) and ``period_ord, month,
+        cum`` for every month of the project; the last ``cum`` is that report's 9a. None when
+        the history holds fewer than two reports: the first one is then this report.
     """
     reports = sorted(hist["as_of_ord"].unique())
     if len(reports) < 2:
-        return pd.DataFrame(columns=["period_ord", "month", "cum"])
+        return None
     first = int(reports[0])
     by = _months(hist, first).groupby("period_ord")["amount"].sum()
-    months = project.months()
-    out = pd.DataFrame(
-        {
-            "period_ord": [fy * 100 + fp for fy, fp in months],
-            "month": [project.month_label(fy, fp) for fy, fp in months],
-        }
-    )
-    out["cum"] = by.reindex(out["period_ord"]).fillna(0.0).cumsum().round(2).values
-    out.attrs.update(as_of_ord=first, report=_label(project, first), eac=float(by.sum().round(2)))
-    return out
-
-
-def _months(hist: pd.DataFrame, as_of_ord: int) -> pd.DataFrame:
-    m = hist[hist["table"].eq("month") & hist["as_of_ord"].eq(as_of_ord)]
-    return m.groupby(["key", "period_ord"])["amount"].sum().rename("amount").reset_index()
+    curve = project.month_frame()
+    curve["cum"] = by.reindex(curve["period_ord"]).fillna(0.0).cumsum().round(2).values
+    return _label(project, first), curve
 
 
 def bridge(hist: pd.DataFrame, project: Project, small: float = 0.0) -> pd.DataFrame:
@@ -214,14 +203,14 @@ def bridge(hist: pd.DataFrame, project: Project, small: float = 0.0) -> pd.DataF
     Returns
     -------
     pandas.DataFrame
-        ``step, label, cause, part, delta, start, end``: a first row for the earlier report's
+        ``label, cause, delta, start, end``: a first row for the earlier report's
         estimate, one row per non-zero cause and part (:data:`CAUSES` order, then
         :data:`finrep.tables.PARTS` order, then the pooled step) running from ``start`` to
         ``end``, and a last row for this report's estimate. The deltas add to the difference of
         the two estimates exactly.
         Empty when ``hist`` holds fewer than two reports.
     """
-    cols = ["step", "label", "cause", "part", "delta", "start", "end"]
+    cols = ["label", "cause", "delta", "start", "end"]
     reports = sorted(hist["as_of_ord"].unique())
     if len(reports) < 2:
         return pd.DataFrame(columns=cols)
@@ -245,25 +234,24 @@ def bridge(hist: pd.DataFrame, project: Project, small: float = 0.0) -> pd.DataF
         CAUSES[1]: "forecast for the months ahead",
         CAUSES[2]: f"months through {_label(project, prev)}, restated",
     }
-    at = float(eac[prev])
-    rows = [(f"Estimate, {_label(project, prev)} report", "", "", 0.0, at, at)]
     moves = [
-        (f"{part}: {wording[cause]}", cause, part, float(by.get((cause, part), 0.0)))
+        (f"{part}: {wording[cause]}", cause, float(by.get((cause, part), 0.0)))
         for cause in CAUSES
         for part, _ in PARTS
     ]
     pooled = round(sum(d for *_, d in moves if CENT <= abs(d) < small), 2)
-    moves = [m for m in moves if abs(m[3]) >= max(small, CENT)]
+    moves = [m for m in moves if abs(m[2]) >= max(small, CENT)]
     if abs(pooled) >= CENT:
-        moves.append(("Smaller changes", "smaller changes", "", pooled))
-    for label, cause, part, delta in moves:
-        rows.append((label, cause, part, delta, at, round(at + delta, 2)))
+        moves.append(("Smaller changes", "smaller changes", pooled))
+    at = float(eac[prev])
+    rows = [(f"Estimate, {_label(project, prev)} report", "", 0.0, at, at)]
+    for label, cause, delta in moves:
+        rows.append((label, cause, delta, at, round(at + delta, 2)))
         at = round(at + delta, 2)
-    end = float(eac[cur])
-    rows.append((f"Estimate, {_label(project, cur)} report", "", "", 0.0, end, end))
-    out = pd.DataFrame(rows, columns=cols[1:])
-    out.insert(0, "step", range(len(out)))
-    return out
+    rows.append(
+        (f"Estimate, {_label(project, cur)} report", "", 0.0, float(eac[cur]), float(eac[cur]))
+    )
+    return pd.DataFrame(rows, columns=cols)
 
 
 def wbs_change(hist: pd.DataFrame, project: Project) -> pd.DataFrame:
@@ -298,3 +286,51 @@ def wbs_change(hist: pd.DataFrame, project: Project) -> pd.DataFrame:
         c: round(out[c].sum(), 2) for c in ("eac_before", "eac", "change", "budget")
     }
     return pd.concat([out, pd.DataFrame([total])], ignore_index=True)[cols]
+
+
+def notes(trend: pd.DataFrame, initial: tuple[str, pd.DataFrame] | None = None) -> dict:
+    """Return the estimate's movement in words, for the cost report.
+
+    Parameters
+    ----------
+    trend : pandas.DataFrame
+        :func:`trend` output.
+    initial : tuple, optional
+        :func:`initial_projection` output.
+
+    Returns
+    -------
+    dict
+        ``tile``: the ``(label, value, note)`` of the *EAC since the last report* tile;
+        ``bridge``: the sentence introducing F17, ``""`` with fewer than two reports;
+        ``initial``: the sentence under F1 about the initial projection, ``""`` without one.
+    """
+    out = dict(
+        tile=("EAC since the last report", "n/a", "no earlier report in the history"),
+        bridge="",
+        initial="",
+    )
+    if len(trend) > 1:
+        before, now = trend.iloc[-2], trend.iloc[-1]
+        move = signed_usd(now["eac_change"])
+        out["tile"] = (
+            f"EAC since the {before['report']} report",
+            move,
+            f"was ${before['eac']:,.0f} · {len(trend)} reports in the history",
+        )
+        out["bridge"] = (
+            f"F17 splits the change since the **{before['report']}** report, {move}, by cause: "
+            "what was spent in the months closed since then against what that report forecast "
+            "for them, and what changed in the forecast for the months still ahead. The first "
+            "means the month went differently than expected; the second means the plan changed."
+        )
+    if initial is not None:
+        report, curve = initial
+        gap = trend["eac"].iloc[-1] - curve["cum"].iloc[-1]
+        out["initial"] = (
+            f"The dotted line is the **initial projection**: the cumulative cost the {report} "
+            "report, the first in the history, held for every month, ending at its estimate at "
+            f"completion of ${curve['cum'].iloc[-1]:,.0f}. The estimate is now ${abs(gap):,.0f} "
+            f"{'above' if gap > 0 else 'below'} it."
+        )
+    return out
