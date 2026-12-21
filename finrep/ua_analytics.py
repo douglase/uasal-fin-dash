@@ -92,6 +92,9 @@ __all__ = [
     "canon_po",
     "to_ledger",
     "check_po1",
+    "check_enc1",
+    "encumbrance_lines",
+    "COPY_RULES",
     "check_f25",
     "check_f30",
     "checks",
@@ -212,6 +215,10 @@ READ_COLUMNS: dict[str, frozenset] = {
             "Post Date",
             "Hours Worked",
             "Expenditure Amount",
+            # Only to tell two payroll lines apart (D4, P71); never written out (P88).
+            "Pay Period Earn Date",
+            "Document Number",
+            "Document Type Code",
         }
     ),
     "po_ledger": frozenset(
@@ -272,6 +279,14 @@ LABOR_CONSOLIDATIONS = frozenset({"PERSONAL SERVICES", "PERS"})
 #: The only ``Category Description`` that CHK27 does not report.
 EXPENSE_CATEGORY = "EXPENSES"
 FA_OBJECT = "7950"
+#: PO-report lines that are F&A on labor pre-encumbrances (``ICR Encumbrance LLPE <id>``, and
+#: their reversals ``LLPR``): internal encumbrances in the general ledger, not purchase orders
+#: (P88). F&A on an order (``ICR Encumbrance PO <number>``) stays with the order.
+INTERNAL_PO_VENDOR = r"(?i)ICR Encumbrance LLP[A-Z]\b"
+#: Balance types that UA re-sets at the start of each fiscal year: internal encumbrances (payroll
+#: and F&A) are closed at the year end and set up again in period 1, so only the as-of year's
+#: lines are open (P88; ties to the balances file to the cent).
+YEARLY_ENCUMBRANCES = frozenset({"IE"})
 ME_CODE_RE = re.compile(r"(?<![A-Za-z0-9])ME(\d{2})(\d{2})(?!\d)")
 
 
@@ -731,7 +746,10 @@ def canon_payroll(e: Export) -> pd.DataFrame:
     """Payroll report -> canonical columns.
 
     ``person_id`` is the raw Employee Id: it is hashed with the project salt when ``fact_cost``
-    is built and never written out.
+    is built and never written out. ``earn_date``, ``pay_document`` and ``pay_document_type``
+    only tell apart two lines that agree on everything else (a correction posted with the
+    original, two pay periods paid on one day): they are part of the row key (D4, P71) and never
+    reach the ledger (P88). A report without those columns gives ``""``.
     """
     df = pd.DataFrame(
         {
@@ -745,6 +763,9 @@ def canon_payroll(e: Export) -> pd.DataFrame:
             "post_date": _col(e, "Post Date", _iso),
             "hours": _col(e, "Hours Worked", money).astype(float),
             "amount": _col(e, "Expenditure Amount", money).astype(float).round(2),
+            "earn_date": _col(e, "Pay Period Earn Date", _iso),
+            "pay_document": _col(e, "Document Number", code_str),
+            "pay_document_type": _col(e, "Document Type Code", code_str),
         }
     )
     return _src(e, df)
@@ -780,9 +801,15 @@ def canon_po(e: Export) -> pd.DataFrame:
 
     ``status`` is ``""`` for a flag outside :data:`ENCUMBRANCE_FLAGS` (CHK26) and ``"n/a"`` when
     the report has no flag column (the older PO History), whose rows are listed but never used.
+    It is ``"internal"`` for F&A on labor pre-encumbrances (:data:`INTERNAL_PO_VENDOR`): the
+    general ledger carries them as internal encumbrances, so they are not purchase orders (P88).
     """
     flagged = "Encumbrance Flag" in e.frame.columns
     flag = _col(e, "Encumbrance Flag", _label)
+    vendor = _col(e, _first(e, ("Vendor (Ledger Entry Description)", "Vendor")), _vendor)
+    status = flag.map(lambda f: ENCUMBRANCE_FLAGS.get(f, "")) if flagged else "n/a"
+    if flagged:
+        status = status.where(~vendor.astype(str).str.match(INTERNAL_PO_VENDOR), "internal")
     df = pd.DataFrame(
         {
             "account": _col(e, "Account Number", code_str),
@@ -792,9 +819,9 @@ def canon_po(e: Export) -> pd.DataFrame:
             "po_number": _col(e, "PO Number", code_str),
             "frs_po_number": _col(e, "FRS PO Number", code_str),
             "object_code": _col(e, "Object Code", lambda v: code_str(v, 4)),
-            "vendor": _col(e, _first(e, ("Vendor (Ledger Entry Description)", "Vendor")), _vendor),
+            "vendor": vendor,
             "flag_label": flag,
-            "status": flag.map(lambda f: ENCUMBRANCE_FLAGS.get(f, "")) if flagged else "n/a",
+            "status": status,
             "transaction_date": _col(e, "Transaction Date", _iso),
             "available": _col(e, "Available Balance of Encumbrance", money).astype(float).round(2),
             "liquidated": _col(e, "Liquidated Encumbrance", money).astype(float).round(2),
@@ -818,8 +845,13 @@ def _empty(role: str) -> pd.DataFrame:
     return _CANON[role](e)
 
 
-def _row_key(df: pd.DataFrame) -> pd.Series:
-    """Make one string per row from every column but the source ones.
+#: Payroll columns read only to tell two lines apart (P88). The separate payroll reports do not
+#: have them, so they count in the row key only among exports that all do (:func:`_union`).
+KEY_ONLY = ("earn_date", "pay_document", "pay_document_type")
+
+
+def _row_key(df: pd.DataFrame, without=()) -> pd.Series:
+    """Make one string per row from every column but the source ones and ``without``.
 
     Equal keys are copies of one row.
     """
@@ -827,7 +859,7 @@ def _row_key(df: pd.DataFrame) -> pd.Series:
         c
         for c in df.columns
         if not c.startswith("src_")
-        and c not in ("period_label", "balance_type_label", "flag_label")
+        and c not in ("period_label", "balance_type_label", "flag_label", *without)
     ]
     key = df[content].apply(
         lambda col: col.map(str)
@@ -841,39 +873,71 @@ def _row_key(df: pd.DataFrame) -> pd.Series:
     )
 
 
-def _stretches(df: pd.DataFrame) -> pd.Series:
+#: How a pasted report is recognized inside one export, per stream (P71, P88): the smallest step
+#: back in months that starts a new stretch, and whether a date going back within one period
+#: does. The PO report runs in date order within each period, so a date going back is a new
+#: report. The general ledger and the payroll reports run in post-date order with lines for a
+#: just-closed period posted among the next period's, so a one-month step back, and a date going
+#: back, happen hundreds of times inside one report and start nothing; a repeated header always
+#: starts a stretch. Any other stream takes the PO report's rule, the strictest.
+COPY_RULES = {"po_ledger": (1, True), "gl": (2, False), "payroll": (2, False)}
+
+
+def _stretches(
+    df: pd.DataFrame,
+    header_rows=(),
+    min_step: int = 1,
+    by_date: bool = True,
+    period_13: str = "merge",
+) -> pd.Series:
     """Label each row's stretch with a running number (P71).
 
-    A new stretch starts where the fiscal period, or the date within one period, goes back.
+    A new stretch starts where the fiscal period goes back by at least ``min_step`` months, where
+    (with ``by_date``) the date within one period goes back, and at each of ``header_rows`` (the
+    file rows where the header is repeated, :attr:`Export.header_repeats`).
 
     A sheet built by pasting reports one after another (the data dump) starts its order again at
-    each
-    report; a report may start in the period the one above it ended in, so a date going back within
-    one period also starts a stretch. A row with no period (a balance brought forward) takes the
-    period
-    of the row before; a row with no date starts nothing by its date.
+    each report; a report may start in the period the one above it ended in, so a date going back
+    within one period can start a stretch too (:data:`COPY_RULES` says for which streams). A row
+    with no period (a balance brought forward) takes the period of the row before; a row with no
+    date starts nothing by its date.
+
+    ``period_13`` (``[project] period_13``) says how the year-end close period is counted. With
+    ``"merge"`` it counts as period 12: going from period 13 to 12, or back from the next year's
+    period 1 to either, is at most one month back. With ``"split"`` it is a period of its own
+    between period 12 and the next year's period 1: 13 to 12 is one month back, and the next
+    year's period 1 back to period 12 is two. Either way a row keeps its own period in the data;
+    only where a stretch starts changes.
     """
-    o = (
-        pd.to_numeric(df["fiscal_year"], errors="coerce") * 100
-        + pd.to_numeric(df["fiscal_period"], errors="coerce")
-    ).ffill()
-    new = o.diff() < 0
+    year, period = (
+        pd.to_numeric(df[c], errors="coerce") for c in ("fiscal_year", "fiscal_period")
+    )
+    o = (year * 13 + period if period_13 == "split" else year * 12 + period.clip(upper=12)).ffill()
+    new = o.diff() <= -min_step
     col = next((c for c in ("transaction_date", "post_date") if c in df.columns), None)
-    if col:
+    if by_date and col:
         d = df[col].astype(str).where(df[col].astype(str).str.match(r"\d{4}-\d{2}-\d{2}"))
         prev = d.shift()
         new |= o.eq(o.shift()) & d.notna() & prev.notna() & (d < prev)
+    if len(header_rows) and "src_row" in df.columns:
+        row = pd.to_numeric(df["src_row"], errors="coerce")
+        before = row.shift()
+        for h in header_rows:
+            new |= (row > h) & (before < h)
     return new.cumsum()
 
 
-def _drop_copies(df: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
+def _drop_copies(
+    df: pd.DataFrame, header_rows=(), stream: str = "", period_13: str = "merge"
+) -> tuple[pd.DataFrame, pd.DataFrame]:
     """Keep each row of one export as often as it appears in one stretch (:func:`_stretches`; P71).
 
     A row repeated inside one stretch is taken as separate transactions and kept (D4); a row
-    repeated
-    in a later stretch is a copy from a report pasted again, and is dropped. As across exports
-    (D4), a
-    row appearing ``n_k`` times in stretch ``k`` is kept ``max(n_k)`` times.
+    repeated in a later stretch is a copy from a report pasted again, and is dropped. As across
+    exports (D4), a row appearing ``n_k`` times in stretch ``k`` is kept ``max(n_k)`` times.
+    ``stream`` picks the stretch rule (:data:`COPY_RULES`; a stream not listed there, or none,
+    takes the PO report's, the strictest); ``header_rows`` are the export's repeated headers;
+    ``period_13`` is passed to :func:`_stretches`.
 
     Returns
     -------
@@ -882,7 +946,8 @@ def _drop_copies(df: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
     """
     if not len(df) or "fiscal_year" not in df.columns:
         return df, df.iloc[:0].assign(stretches=pd.Series(dtype=int))
-    key, seg = _row_key(df), _stretches(df)
+    min_step, by_date = COPY_RULES.get(stream, COPY_RULES["po_ledger"])
+    key, seg = _row_key(df), _stretches(df, header_rows, min_step, by_date, period_13)
     dup = (key + "\x1e" + df.groupby([key, seg], sort=False).cumcount().astype(str)).duplicated()
     return (
         df[~dup].reset_index(drop=True),
@@ -893,7 +958,9 @@ def _drop_copies(df: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
 def _union(frames: list[pd.DataFrame]) -> tuple[pd.DataFrame, pd.DataFrame]:
     """Concatenate one stream's exports, keeping a row repeated in another export once (D4).
 
-    Each export has already lost its copies (:func:`_drop_copies`). Across exports, a row appearing
+    Rows are compared on every content column, less any of :data:`KEY_ONLY` that some export
+    lacks. Each export has already lost its copies (:func:`_drop_copies`). Across exports, a row
+    appearing
     ``n_i`` times in
     export ``i`` appears ``max(n_i)`` times in the union, whatever the order of the exports. An
     export
@@ -909,8 +976,13 @@ def _union(frames: list[pd.DataFrame]) -> tuple[pd.DataFrame, pd.DataFrame]:
     df = pd.concat(frames, ignore_index=True)
     if not len(df):
         return df, df.assign(kept_in=pd.Series(dtype=object), whole_export=pd.Series(dtype=bool))
-    key = _row_key(df)
     export = df["src_file"] + ":" + df["src_sheet"]
+    # A column only some exports carry cannot tell their rows apart: a line in the data dump and
+    # the same line in a payroll report without the document columns must still be one line.
+    partial = [
+        c for c in KEY_ONLY if c in df.columns and not df[c].ne("").groupby(export).any().all()
+    ]
+    key = _row_key(df, without=partial)
     counts = pd.crosstab(key, export)
     if counts.shape[1] > 1:
         arr = counts.to_numpy()
@@ -1072,7 +1144,12 @@ def _split_unknown(df: pd.DataFrame, stream: str) -> tuple[pd.DataFrame, pd.Data
     return ok.reset_index(drop=True), unk
 
 
-def read_month(folder: str | Path, name: str | None = None, fy_start_month: int = 7) -> Month:
+def read_month(
+    folder: str | Path,
+    name: str | None = None,
+    fy_start_month: int = 7,
+    period_13: str = "merge",
+) -> Month:
     """Read every export in one month-end folder.
 
     Parameters
@@ -1082,6 +1159,9 @@ def read_month(folder: str | Path, name: str | None = None, fy_start_month: int 
         Month label (default: the folder's name).
     fy_start_month : int, optional
         First month of the fiscal year, to read ``ME<MM><YY>`` codes (7 for UA).
+    period_13 : str, optional
+        ``"merge"`` (default) or ``"split"``: how period 13 is counted when looking for a report
+        pasted again inside one export (:func:`_stretches`; ``[project] period_13``).
 
     Returns
     -------
@@ -1098,7 +1178,7 @@ def read_month(folder: str | Path, name: str | None = None, fy_start_month: int 
         e.periods = _span(df)
     copies = []
     for i, (e, df) in enumerate(canon):
-        kept, gone = _drop_copies(df)
+        kept, gone = _drop_copies(df, e.header_repeats, e.role, period_13)
         canon[i] = (e, kept)
         if len(gone):
             copies.append(gone.assign(stream=e.role))
@@ -1154,7 +1234,9 @@ def _month_dirs(root: Path) -> list[Path]:
     return sorted(d for d in root.iterdir() if d.is_dir() and not d.name.startswith((".", "_")))
 
 
-def read_months(root: str | Path, fy_start_month: int = 7) -> list[Month]:
+def read_months(
+    root: str | Path, fy_start_month: int = 7, period_13: str = "merge"
+) -> list[Month]:
     """Read ``[paths] ua_reports``: one :class:`Month` per sub-folder, or the folder itself.
 
     Returns
@@ -1168,9 +1250,9 @@ def read_months(root: str | Path, fy_start_month: int = 7) -> list[Month]:
         raise FileNotFoundError(f"UA Analytics reports folder not found: {root}")
     dirs = _month_dirs(root)
     months = (
-        [read_month(d, d.name, fy_start_month) for d in dirs]
+        [read_month(d, d.name, fy_start_month, period_13) for d in dirs]
         if dirs
-        else [read_month(root, root.name, fy_start_month)]
+        else [read_month(root, root.name, fy_start_month, period_13)]
     )
     months.sort(key=lambda m: (m.ord, m.name))
     ords = [m.ord for m in months]
@@ -1206,6 +1288,23 @@ def _combined(exports: list[Export], rows: int) -> dict:
 SRC = ["src_file", "src_sheet", "src_row", "src_sha256"]
 
 
+def encumbrance_lines(month: Month) -> pd.DataFrame:
+    """Return the general-ledger lines that make up the open encumbrances (P88).
+
+    Every ``EX`` line (purchase orders: issues less reliefs, from inception), and the ``IE`` lines
+    (payroll and F&A, :data:`YEARLY_ENCUMBRANCES`) of the as-of fiscal year only: UA closes those
+    at each year end and sets them up again, so an earlier year's lines are no longer open. With no
+    as-of (no balances file and no ``ME`` code), every line is kept.
+    """
+    gl = month.gl
+    en = gl[gl["balance_type"].isin(["EX", "IE"])]
+    if month.as_of is None:
+        return en
+    fy = pd.to_numeric(en["fiscal_year"], errors="coerce")
+    stale = en["balance_type"].isin(YEARLY_ENCUMBRANCES) & fy.lt(month.as_of[0])
+    return en[~stale]
+
+
 def to_ledger(months: list[Month]) -> Ledger:
     """Fill the generic ledger: detail from the newest month, control totals from every month.
 
@@ -1218,8 +1317,9 @@ def to_ledger(months: list[Month]) -> Ledger:
     -------
     Ledger
         ``actuals``: GL ``AC`` lines that are not labor (every ``Category Description`` kept).
-        ``encumbrances``: GL ``EX`` and ``IE`` lines, ``amount`` = Encumbrance Amount (issue +,
-        relief -). ``payroll``: the payroll reports after D4. ``control_totals``: the balances
+        ``encumbrances``: GL ``EX`` and ``IE`` lines (:func:`encumbrance_lines`: ``IE`` of the
+        as-of fiscal year only), ``amount`` = Encumbrance Amount (issue +, relief -).
+        ``payroll``: the payroll reports after D4. ``control_totals``: the balances
         file of every month; an account-period pulled twice takes the newer pull. Fiscal year and
         period are text, as :func:`finrep.ledger.read_ledger` gives them. ``purchase_orders``: the
         newest month's PO report rows when it has an ``Encumbrance Flag`` (else None).
@@ -1245,7 +1345,7 @@ def to_ledger(months: list[Month]) -> Ledger:
             "wbs": "",
         }
     ).join(ac[SRC])
-    en = gl[gl["balance_type"].isin(["EX", "IE"])]
+    en = encumbrance_lines(new)
     enc = pd.DataFrame(
         {
             "fiscal_year": en["fiscal_year"].astype(str),
@@ -1751,6 +1851,58 @@ def check_po1(month: Month) -> CheckResult:
     )
 
 
+def check_enc1(month: Month) -> CheckResult:
+    """ENC1: open encumbrances = the balances file's encumbrances, per account.
+
+    The balances file's column is ``Encumbrances and Pre-Encumbrances``.
+
+    Ours are :func:`encumbrance_lines` through the as-of: external (``EX``) from inception plus
+    internal (``IE``) of the as-of year. WARN on any difference, split into the two kinds so the
+    side that differs shows (the internal side is re-set by UA each July, P88).
+    """
+    title = f"Open encumbrances = balances file, per account — {month.label}"
+    ctl = month.control
+    if not len(ctl) or ctl["open_encumbrance"].isna().all():
+        return CheckResult(
+            "ENC1", "ENC1", title, "INFO", "not run: no Encumbrances column in a balances file"
+        )
+    ctl = ctl[
+        (pd.to_numeric(ctl["fiscal_year"]) * 100 + pd.to_numeric(ctl["fiscal_period"])).eq(
+            month.ord
+        )
+    ]
+    en = _through(encumbrance_lines(month), month.ord)
+    by = en.groupby(["account", "balance_type"])["enc_amount"].sum().unstack(fill_value=0.0)
+    t = (
+        pd.DataFrame(
+            {
+                "balances_file": ctl.groupby("account")["open_encumbrance"].sum(),
+                "external": by["EX"] if "EX" in by else 0.0,
+                "internal": by["IE"] if "IE" in by else 0.0,
+            }
+        )
+        .fillna(0.0)
+        .round(2)
+    )
+    t.index.name = "account"
+    t["ours"] = (t["external"] + t["internal"]).round(2)
+    t["diff"] = (t["ours"] - t["balances_file"]).round(2)
+    bad = t["diff"].abs() > CENT
+    summ = (
+        f"{len(t) - int(bad.sum())} of {len(t)} accounts tie to the cent: "
+        f"Σ ours {_money(t['ours'].sum())}, Σ balances file {_money(t['balances_file'].sum())}"
+        + "".join(
+            f"; ours {word} by {_money(abs(t.loc[side, 'diff'].sum()))} on "
+            + ", ".join(t.index[side])
+            for word, side in (("higher", t["diff"] > CENT), ("lower", t["diff"] < -CENT))
+            if side.any()
+        )
+    )
+    return CheckResult(
+        "ENC1", "ENC1", title, "WARN" if bad.any() else "PASS", summ, t.reset_index()
+    )
+
+
 def _actuals_by_period(m: Month) -> pd.Series:
     key = ["account", "fiscal_year", "fiscal_period"]
     g = m.gl[m.gl["balance_type"].eq("AC") & ~m.gl["consolidation"].isin(LABOR_CONSOLIDATIONS)]
@@ -2218,8 +2370,8 @@ def checks(
     Returns
     -------
     list of CheckResult
-        UA0, UA1, BAL1 (per month), R9 and PO1 (newest month), UA2 (per pair of consecutive
-        months),
+        UA0, UA1, BAL1 (per month), R9, PO1 and ENC1 (newest month), UA2 (per pair of
+        consecutive months),
         CHK25, CHK31, CHK26, CHK27, CHK30, FA1 (+ CHK24), PRIV. The generic R2 then reconciles
         detail to every balances file.
     """
@@ -2227,6 +2379,7 @@ def checks(
     res += check_bal1(months)
     res.append(check_r9(months[-1]))
     res.append(check_po1(months[-1]))
+    res.append(check_enc1(months[-1]))
     res += check_ua2(months)
     res += [
         check_f25(months),
@@ -2278,7 +2431,7 @@ def read_ua_analytics(project: Project) -> tuple[Ledger, list[CheckResult]]:
         UA1 and PRIV, which are about the files.
     """
     root = project.path("ua_reports")
-    months = read_months(root, project.fy_start_month)
+    months = read_months(root, project.fy_start_month, project.period_13)
     only = project.filter_accounts
     return to_ledger(months), checks(
         [only_accounts(m, only) for m in months] if only else months, project, loose_files(root)

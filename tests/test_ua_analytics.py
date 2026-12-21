@@ -464,6 +464,190 @@ def test_a_report_pasted_below_one_ending_in_the_same_period():
     ].tolist() == [6, 7, 8]
 
 
+def _gl_rows(rows, **cols):
+    return pd.DataFrame(
+        [
+            dict(account="1000001", fiscal_year=y, fiscal_period=p, post_date=d, amount=a, **cols)
+            for y, p, d, a in rows
+        ]
+    ).assign(src_file="dump.xlsx", src_sheet="GL", src_row=range(2, 2 + len(rows)))
+
+
+def test_one_gl_report_in_post_date_order_keeps_its_repeated_lines():
+    """P88: a GL report runs in post-date order, with a just-closed period's lines among the next.
+
+    The one-month step back and the date going back start nothing for the GL and payroll, so two
+    identical charges in that report are both kept. The PO report's rule (also the default of
+    :func:`_drop_copies`) would have dropped the second.
+    """
+    rows = [
+        (2026, 9, "2026-04-02", 5.0),  # a March charge posted in April
+        (2026, 10, "2026-04-03", 7.0),
+        (2026, 9, "2026-04-06", 1.0),  # another late March line: one month back
+        (2026, 9, "2026-04-02", 5.0),  # the same charge again, date back within the period
+    ]
+    df = _gl_rows(rows)
+    assert UA._stretches(df, (), *UA.COPY_RULES["gl"]).tolist() == [0, 0, 0, 0]
+    kept, gone = UA._drop_copies(df, stream="gl")
+    assert len(kept) == 4 and not len(gone)
+    assert UA._drop_copies(df)[1]["src_row"].tolist() == [5]  # the PO report's rule
+
+
+def test_a_gl_report_pasted_again_is_still_dropped():
+    """P88: a repeated header, or a step back of two months or more, still starts a stretch."""
+    one = [
+        (2026, 8, "2026-02-03", 5.0),
+        (2026, 9, "2026-03-03", 6.0),
+        (2026, 10, "2026-04-02", 7.0),
+    ]
+    restart = _gl_rows(one + one)  # 2026 P10 back to P8: two months
+    kept, gone = UA._drop_copies(restart, stream="gl")
+    assert kept["amount"].tolist() == [5.0, 6.0, 7.0] and gone["src_row"].tolist() == [5, 6, 7]
+    short = _gl_rows(one[1:] + one[1:])  # P10 back to P9: one month, so only the header tells
+    short["src_row"] = [2, 3, 5, 6]  # the header is repeated on file row 4
+    assert not len(UA._drop_copies(short, stream="gl")[1])
+    kept, gone = UA._drop_copies(short, header_rows=[4], stream="gl")
+    assert len(kept) == 2 and gone["src_row"].tolist() == [5, 6]
+
+
+def test_period_13_counts_as_12_or_as_its_own_period():
+    """``[project] period_13``: ``merge`` (the default) or ``split``, in the search for copies."""
+    close = _gl_rows([(2026, 13, "", 1.0), (2026, 12, "", 2.0), (2026, 13, "", 1.0)])
+    po, gl = UA.COPY_RULES["po_ledger"], UA.COPY_RULES["gl"]
+    # merged, 13 to 12 is no step back; split, it is one month back: a new stretch for the PO
+    # report
+    assert UA._stretches(close, (), *po).tolist() == [0, 0, 0]
+    assert UA._stretches(close, (), *po, period_13="split").tolist() == [0, 1, 1]
+    assert not len(UA._drop_copies(close, stream="po_ledger")[1])
+    kept, gone = UA._drop_copies(close, stream="po_ledger", period_13="split")
+    assert kept["amount"].tolist() == [1.0, 2.0] and gone["src_row"].tolist() == [4]
+    # the general ledger needs two months back: split, a June line among July's is two (12, 13, 1)
+    july = _gl_rows(
+        [
+            (2026, 12, "2026-06-28", 1.0),
+            (2026, 13, "2026-07-02", 3.0),  # forward in both
+            (2027, 1, "2026-07-03", 2.0),
+            (2026, 13, "2026-07-10", 3.0),  # one month back in both
+            (2027, 1, "2026-07-12", 4.0),
+            (2026, 12, "2026-06-28", 1.0),  # merged: one month back; split: two
+        ]
+    )
+    assert UA._stretches(july, (), *gl).tolist() == [0] * 6
+    assert UA._stretches(july, (), *gl, period_13="split").tolist() == [0, 0, 0, 0, 0, 1]
+    assert len(UA._drop_copies(july, stream="gl")[0]) == 6
+    assert len(UA._drop_copies(july, stream="gl", period_13="split")[0]) == 5
+    # a row keeps its own period either way
+    assert UA._drop_copies(close, stream="gl", period_13="split")[0]["fiscal_period"].max() == 13
+
+
+def test_period_13_setting_reaches_the_reader_and_is_checked(tmp_path, monkeypatch):
+    seen = []
+    real = UA._drop_copies
+
+    def spy(df, header_rows=(), stream="", period_13="merge"):
+        seen.append(period_13)
+        return real(df, header_rows, stream, period_13)
+
+    monkeypatch.setattr(UA, "_drop_copies", spy)
+    toml = make_project(tmp_path / "p", {"2026-10": 4}, "2026-10")
+    project = load_project(toml)
+    assert project.period_13 == "merge"  # the default
+    UA.read_ua_analytics(project)
+    assert seen and set(seen) == {"merge"}
+    seen.clear()
+    text = toml.read_text().replace("[project]\n", '[project]\nperiod_13 = "split"\n', 1)
+    toml.write_text(text)
+    project = load_project(toml)
+    merged_hash = load_project(make_project(tmp_path / "q", {"2026-10": 4}, "2026-10"))
+    assert project.build_settings_sha256 != merged_hash.build_settings_sha256  # report sees it
+    UA.read_ua_analytics(project)
+    assert seen and set(seen) == {"split"}
+    toml.write_text(text.replace('period_13 = "split"', 'period_13 = "thirteen"'))
+    with pytest.raises(ConfigError, match=r"\[R7\] project.period_13: period_13 = 'thirteen'"):
+        load_project(toml)
+
+
+def test_payroll_lines_that_differ_only_in_document_or_earn_date_are_kept():
+    """P88: two pay lines alike in every read column but the document are two transactions.
+
+    The header repeated between them makes them two stretches; without the document in the row
+    key the second would be dropped as a copy of the first.
+    """
+    df = _gl_rows([(2026, 9, "2026-03-05", 100.0)] * 2, earn_date="2026-02-20")
+    df["src_row"] = [2, 4]  # header repeated on file row 3
+    two_docs = df.assign(pay_document=["A1", "A2"])
+    kept, gone = UA._drop_copies(two_docs, header_rows=[3], stream="payroll")
+    assert len(kept) == 2 and not len(gone)
+    one_doc = df.assign(pay_document="A1")
+    assert len(UA._drop_copies(one_doc, header_rows=[3], stream="payroll")[1]) == 1
+
+
+def test_internal_encumbrances_count_from_the_as_of_year():
+    """P88: UA re-sets payroll and F&A encumbrances each July; purchase orders carry over."""
+    gl = pd.DataFrame(
+        [
+            dict(balance_type=b, fiscal_year=y, fiscal_period=p, account="1", enc_amount=a)
+            for b, y, p, a in [
+                ("EX", 2026, 5, 1000.0),  # last year's order: still open
+                ("IE", 2026, 5, 300.0),  # last year's payroll encumbrance: closed at the year end
+                ("IE", 2027, 1, 250.0),  # set up again in period 1
+                ("AC", 2027, 2, 9.0),
+            ]
+        ]
+    )
+    m = SimpleNamespace(gl=gl, as_of=(2027, 4))
+    assert UA.encumbrance_lines(m)["enc_amount"].tolist() == [1000.0, 250.0]
+    assert len(UA.encumbrance_lines(SimpleNamespace(gl=gl, as_of=None))) == 3
+
+
+def test_enc1_ties_encumbrances_to_the_balances_file():
+    """ENC1 (P88): EX from inception + IE of the as-of year = Encumbrances and Pre-Encumbrances."""
+    gl = pd.DataFrame(
+        [
+            dict(balance_type=b, fiscal_year=y, fiscal_period=p, account=acct, enc_amount=a)
+            for b, y, p, acct, a in [
+                ("EX", 2026, 5, "1", 1000.0),
+                ("IE", 2026, 5, "1", 300.0),
+                ("IE", 2027, 1, "1", 250.0),
+                ("EX", 2027, 2, "2", 40.0),
+                ("EX", 2027, 5, "2", 999.0),  # after the as-of: not yet
+            ]
+        ]
+    )
+    ctl = pd.DataFrame(
+        dict(account=["1", "2"], fiscal_year=[2027, 2027], fiscal_period=[4, 4])
+    ).assign(open_encumbrance=[1250.0, 50.0])
+    m = SimpleNamespace(gl=gl, control=ctl, as_of=(2027, 4), ord=202704, label="Oct 2026")
+    r = UA.check_enc1(m)
+    assert r.status == "WARN" and "1 of 2 accounts tie" in r.summary
+    t = r.table.set_index("account")
+    assert t.loc["1", "diff"] == 0 and t.loc["2", "diff"] == -10.0
+    m.control = ctl.assign(open_encumbrance=[1250.0, 40.0])
+    assert UA.check_enc1(m).status == "PASS"
+
+
+def test_fa_on_labor_pre_encumbrances_is_not_a_purchase_order():
+    """P88: ``ICR Encumbrance LLPE`` PO-report lines are internal; F&A on an order is not."""
+    frame = pd.DataFrame(
+        {
+            "Account Number": ["1000001"] * 3,
+            "PO Number": ["", "", "835202"],
+            "Object Code": ["7950", "7950", "7950"],
+            "Vendor (Ledger Entry Description)": [
+                "ICR Encumbrance LLPE 20260705200001",
+                "ICR Encumbrance LLPR 20260403100001",
+                "ICR Encumbrance PO 835202",
+            ],
+            "Encumbrance Flag": ["Y", "Y", "Y"],
+            "Available Balance of Encumbrance": [100.0, 5.0, 30.0],
+            "Liquidated Encumbrance": [0.0, 0.0, 0.0],
+            "_src_row": [2, 3, 4],
+        }
+    )
+    e = UA.Export("2026-10", Path("dump.xlsx"), "PO Data", "po_ledger", "", frame=frame)
+    assert UA.canon_po(e)["status"].tolist() == ["internal", "internal", "open"]
+
+
 def test_pasted_reports_in_the_dump_build_like_the_separate_exports(tmp_path):
     """The real dump's pattern: last month's report pasted above this month's in each sheet.
 

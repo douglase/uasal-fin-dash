@@ -60,6 +60,7 @@ per export.
 | [`canon_payroll`](#canon_payroll) | Payroll report -> canonical columns. |
 | [`canon_po`](#canon_po) | PO report -> canonical columns; `status` is `open`/`closed` from `Encumbrance Flag`. |
 | [`check_bal1`](#check_bal1) | BAL1, per month: Budget − Expense − Encumbrances = Balance Available; Percent Used ties. |
+| [`check_enc1`](#check_enc1) | ENC1: open encumbrances = the balances file's encumbrances, per account. |
 | [`check_f25`](#check_f25) | CHK25: rows dropped because another export of the same stream already holds them (D4). |
 | [`check_f26`](#check_f26) | CHK26: rows outside the crosswalks (balance type, fiscal period), kept out of the ledger. |
 | [`check_f27`](#check_f27) | CHK27: `Category Description` other than EXPENSES (kept in the ledger). |
@@ -73,6 +74,7 @@ per export.
 | [`check_ua1`](#check_ua1) | UA1: the as-of agrees across the balances file, `ME<MM><YY>` names and `finrep.toml`. |
 | [`check_ua2`](#check_ua2) | UA2: prior-period changes between consecutive months. |
 | [`checks`](#checks) | Every UA-specific check on the raw reports. |
+| [`encumbrance_lines`](#encumbrance_lines) | Return the general-ledger lines that make up the open encumbrances (P88). |
 | [`loose_files`](#loose_files) | List files directly in `ua_reports` when it has month sub-folders (UA0; never read). |
 | [`me_code`](#me_code) | Return the fiscal period of an `ME<MM><YY>` (month-end) code in a file name. |
 | [`only_accounts`](#only_accounts) | Copy `month` keeping only the listed accounts' rows. |
@@ -110,7 +112,11 @@ per export.
 - `LABOR_CONSOLIDATIONS` = `['PERS', 'PERSONAL SERVICES']`
 - `EXPENSE_CATEGORY` = `'EXPENSES'`
 - `FA_OBJECT` = `'7950'`
+- `INTERNAL_PO_VENDOR` = `'(?i)ICR Encumbrance LLP[A-Z]\\b'`
+- `YEARLY_ENCUMBRANCES` = `['IE']`
 - `DOLLARS` = `{'control': 'cum_expense', 'gl': 'amount', 'payroll': 'amount', 'po_ledger': 'available'}`
+- `KEY_ONLY` = `('earn_date', 'pay_document', 'pay_document_type')`
+- `COPY_RULES` = `{'po_ledger': (1, True), 'gl': (2, False), 'payroll': (2, False)}`
 - `SRC` = `['src_file', 'src_sheet', 'src_row', 'src_sha256']`
 
 ### canon_balances
@@ -141,7 +147,10 @@ finrep.ua_analytics.canon_payroll(e: 'Export') -> 'pd.DataFrame'
 Payroll report -> canonical columns.
 
 `person_id` is the raw Employee Id: it is hashed with the project salt when `fact_cost`
-is built and never written out.
+is built and never written out. `earn_date`, `pay_document` and `pay_document_type`
+only tell apart two lines that agree on everything else (a correction posted with the
+original, two pay periods paid on one day): they are part of the row key (D4, P71) and never
+reach the ledger (P88). A report without those columns gives `""`.
 
 ### canon_po
 
@@ -153,6 +162,8 @@ PO report -> canonical columns; `status` is `open`/`closed` from `Encumbrance Fl
 
 `status` is `""` for a flag outside `ENCUMBRANCE_FLAGS` (CHK26) and `"n/a"` when
 the report has no flag column (the older PO History), whose rows are listed but never used.
+It is `"internal"` for F&A on labor pre-encumbrances (`INTERNAL_PO_VENDOR`): the
+general ledger carries them as internal encumbrances, so they are not purchase orders (P88).
 
 ### check_bal1
 
@@ -163,6 +174,20 @@ finrep.ua_analytics.check_bal1(months: 'list[Month]') -> 'list[CheckResult]'
 BAL1, per month: Budget − Expense − Encumbrances = Balance Available; Percent Used ties.
 
 Percent Used must equal used ÷ Budget to its printed decimals.
+
+### check_enc1
+
+```python
+finrep.ua_analytics.check_enc1(month: 'Month') -> 'CheckResult'
+```
+
+ENC1: open encumbrances = the balances file's encumbrances, per account.
+
+The balances file's column is `Encumbrances and Pre-Encumbrances`.
+
+Ours are `encumbrance_lines` through the as-of: external (`EX`) from inception plus
+internal (`IE`) of the as-of year. WARN on any difference, split into the two kinds so the
+side that differs shows (the internal side is re-set by UA each July, P88).
 
 ### check_f25
 
@@ -321,7 +346,20 @@ Every UA-specific check on the raw reports.
 
 **Returns**
 
-- **list of CheckResult**: UA0, UA1, BAL1 (per month), R9 and PO1 (newest month), UA2 (per pair of consecutive months), CHK25, CHK31, CHK26, CHK27, CHK30, FA1 (+ CHK24), PRIV. The generic R2 then reconciles detail to every balances file.
+- **list of CheckResult**: UA0, UA1, BAL1 (per month), R9, PO1 and ENC1 (newest month), UA2 (per pair of consecutive months), CHK25, CHK31, CHK26, CHK27, CHK30, FA1 (+ CHK24), PRIV. The generic R2 then reconciles detail to every balances file.
+
+### encumbrance_lines
+
+```python
+finrep.ua_analytics.encumbrance_lines(month: 'Month') -> 'pd.DataFrame'
+```
+
+Return the general-ledger lines that make up the open encumbrances (P88).
+
+Every `EX` line (purchase orders: issues less reliefs, from inception), and the `IE` lines
+(payroll and F&A, `YEARLY_ENCUMBRANCES`) of the as-of fiscal year only: UA closes those
+at each year end and sets them up again, so an earlier year's lines are no longer open. With no
+as-of (no balances file and no `ME` code), every line is kept.
 
 ### loose_files
 
@@ -362,7 +400,7 @@ The rows of `gl`, `payroll`, `control`, `po`, `duplicates`, `unknown` and
 ### read_month
 
 ```python
-finrep.ua_analytics.read_month(folder: 'str | Path', name: 'str | None' = None, fy_start_month: 'int' = 7) -> 'Month'
+finrep.ua_analytics.read_month(folder: 'str | Path', name: 'str | None' = None, fy_start_month: 'int' = 7, period_13: 'str' = 'merge') -> 'Month'
 ```
 
 Read every export in one month-end folder.
@@ -372,6 +410,7 @@ Read every export in one month-end folder.
 - **folder** (*str or pathlib.Path*)
 - **name** (*str, optional*): Month label (default: the folder's name).
 - **fy_start_month** (*int, optional*): First month of the fiscal year, to read `ME<MM><YY>` codes (7 for UA).
+- **period_13** (*str, optional*): `"merge"` (default) or `"split"`: how period 13 is counted when looking for a report pasted again inside one export (`_stretches`; `[project] period_13`).
 
 **Returns**
 
@@ -380,7 +419,7 @@ Read every export in one month-end folder.
 ### read_months
 
 ```python
-finrep.ua_analytics.read_months(root: 'str | Path', fy_start_month: 'int' = 7) -> 'list[Month]'
+finrep.ua_analytics.read_months(root: 'str | Path', fy_start_month: 'int' = 7, period_13: 'str' = 'merge') -> 'list[Month]'
 ```
 
 Read `[paths] ua_reports`: one `Month` per sub-folder, or the folder itself.
@@ -433,7 +472,7 @@ Fill the generic ledger: detail from the newest month, control totals from every
 
 **Returns**
 
-- **Ledger**: `actuals`: GL `AC` lines that are not labor (every `Category Description` kept). `encumbrances`: GL `EX` and `IE` lines, `amount` = Encumbrance Amount (issue +, relief -). `payroll`: the payroll reports after D4. `control_totals`: the balances file of every month; an account-period pulled twice takes the newer pull. Fiscal year and period are text, as `finrep.ledger.read_ledger` gives them. `purchase_orders`: the newest month's PO report rows when it has an `Encumbrance Flag` (else None).
+- **Ledger**: `actuals`: GL `AC` lines that are not labor (every `Category Description` kept). `encumbrances`: GL `EX` and `IE` lines (`encumbrance_lines`: `IE` of the as-of fiscal year only), `amount` = Encumbrance Amount (issue +, relief -). `payroll`: the payroll reports after D4. `control_totals`: the balances file of every month; an account-period pulled twice takes the newer pull. Fiscal year and period are text, as `finrep.ledger.read_ledger` gives them. `purchase_orders`: the newest month's PO report rows when it has an `Encumbrance Flag` (else None).
 
 ### Export
 
