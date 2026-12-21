@@ -658,7 +658,7 @@ def write_month(
     me : bool
         Prefix file names with the ``ME<MM><YY>_`` month-end code.
     desc : bool
-        Add the GL line-description column (FA1, F24).
+        Add the GL line-description column (FA1, CHK24).
     balances_file : bool
         Write the balances workbook.
     """

@@ -25,8 +25,8 @@ Input files (paths from ``[paths]`` in ``finrep.toml``; all columns read as text
 
 WBS assignment, in order of precedence: an explicit ``wbs`` on the row; the purchase order's
 pdmbomgen spec (``po_map`` -> ``costs.csv`` ``WBS``); the person's ``team_map`` row (labor);
-the account's ``default_wbs``. Unmapped rows are warnings F01/F02/F04 and fail R4 when the
-account is in scope. Rows posted after the as-of month are dropped with warning F19 (the extract
+the account's ``default_wbs``. Unmapped rows are warnings CHK01/CHK02/CHK04 and fail R4 when the
+account is in scope. Rows posted after the as-of month are dropped with warning CHK19 (the extract
 may run past the last closed month; actuals for open months are never reported).
 """
 
@@ -85,7 +85,7 @@ WBS_RULES = {
     "row": "the row's own wbs column",
     "po_map": "po_map.csv order -> costs.csv spec WBS",
     "team_map": "the person's team_map.csv row",
-    "unmapped": "the account's default_wbs (person not in team_map, F04)",
+    "unmapped": "the account's default_wbs (person not in team_map, CHK04)",
     "default": "the account's default_wbs in accounts.csv",
 }
 
@@ -186,7 +186,7 @@ def filter_accounts(ledger: Ledger, accounts: list[str]) -> tuple[Ledger, pd.Dat
         A copy whose four frames (and ``purchase_orders``) hold only the listed accounts' rows;
         ``files`` is unchanged.
     left_out : pandas.DataFrame
-        One row per other account found (check F28): ``account``, ``rows``, and the dollars left
+        One row per other account found (check CHK28): ``account``, ``rows``, and the dollars left
         out: ``actuals``, ``payroll`` and ``encumbrances`` (sums of ``amount``) and ``control``
         (the
         account's latest cumulative expense in ``control_totals``).
@@ -334,7 +334,7 @@ def split_labor(lab: pd.DataFrame, shares: pd.DataFrame) -> pd.DataFrame:
     original
     amount; ``hours`` and ``fte`` in proportion. A person with one row keeps the line whole; a
     person
-    with none gets empty ``team``/``wbs`` (the account's default WBS follows, check F04).
+    with none gets empty ``team``/``wbs`` (the account's default WBS follows, check CHK04).
 
     Parameters
     ----------
@@ -409,12 +409,13 @@ def _id_shape(s: pd.Series) -> pd.Series:
 def unmapped_people(payroll: pd.DataFrame, team_map: pd.DataFrame) -> pd.DataFrame:
     """List the people whose payroll falls back to their account's ``default_wbs``, one row each.
 
-    These are the subjects of warning F04.
+    These are the subjects of warning CHK04.
 
     The join is :func:`build_fact_actuals`'s, through :func:`split_labor`, so the people listed are
-    exactly the ones F04 counts: a ``person_id`` absent from ``team_map``, or present only on rows
-    with no ``wbs``. The table holds raw Employee Ids and is for fixing ``team_map`` locally: never
-    write it to ``out/`` or anywhere git tracks. It holds no names (finrep never reads them, plan
+    exactly the ones CHK04 counts: a ``person_id`` absent from ``team_map``, or present only on
+    rows with no ``wbs``. The table holds raw Employee Ids and is for fixing ``team_map`` locally:
+    never write it to ``out/`` or anywhere git tracks. It holds no names (finrep never reads them,
+    plan
     §9).
 
     Parameters
@@ -574,7 +575,7 @@ def _place_labor(lab: pd.DataFrame, ac: pd.DataFrame, tm: pd.DataFrame) -> pd.Da
         ``labor_category`` and ``wbs_rule``; people not in ``team_map`` fall to the account's
         ``default_wbs`` with team ``(unmapped)``.
     f04 : pandas.DataFrame
-        Warning F04: distinct unmapped ``people`` per ``account``.
+        Warning CHK04: distinct unmapped ``people`` per ``account``.
     """
     if len(tm):
         lab = split_labor(lab, team_map_shares(tm)[0])
@@ -643,7 +644,7 @@ def _payroll_rows(
         Rows with ``person_key`` (``person_id`` dropped), ``fte`` from ``SALARY`` hours, the
         placement from :func:`_place_labor`, blank order columns and the optional ``post_date``.
     f04 : pandas.DataFrame
-        Warning F04 from :func:`_place_labor`.
+        Warning CHK04 from :func:`_place_labor`.
     """
     lab = ledger.payroll.copy()
     lab["source"], lab["kind"] = "ledger_payroll", "actual"
@@ -743,7 +744,7 @@ def _assemble(
 def _drop_open_months(
     fc: pd.DataFrame, as_of_ord: int, warn: dict[str, pd.DataFrame]
 ) -> pd.DataFrame:
-    """Drop rows posted after the as-of month, recording them as warning F19.
+    """Drop rows posted after the as-of month, recording them as warning CHK19.
 
     Parameters
     ----------
@@ -752,7 +753,7 @@ def _drop_open_months(
     as_of_ord : int
         :attr:`Project.as_of_ord`; rows with a later ``period_ord`` are dropped.
     warn : dict of str to pandas.DataFrame
-        Gets ``F19``: count and sum of the dropped amounts per ``kind`` and ``account``.
+        Gets ``CHK19``: count and sum of the dropped amounts per ``kind`` and ``account``.
 
     Returns
     -------
@@ -760,7 +761,7 @@ def _drop_open_months(
         The remaining rows, reindexed from 0.
     """
     post = fc["period_ord"] > as_of_ord
-    warn["F19"] = (
+    warn["CHK19"] = (
         fc[post].groupby(["kind", "account"])["amount"].agg(["count", "sum"]).reset_index()
     )
     return fc[~post].reset_index(drop=True)
@@ -769,7 +770,7 @@ def _drop_open_months(
 def _unmapped_warnings(
     fc: pd.DataFrame, hw: pd.DataFrame | None, has_enc: bool, warn: dict[str, pd.DataFrame]
 ) -> None:
-    """Record warnings F01, F02 and (with a hardware model and encumbrances) F18.
+    """Record warnings CHK01, CHK02 and (with a hardware model and encumbrances) CHK18.
 
     Parameters
     ----------
@@ -778,24 +779,24 @@ def _unmapped_warnings(
     hw : pandas.DataFrame or None
         The hardware model indexed by ``spec``; its WBS set identifies hardware elements.
     has_enc : bool
-        Whether the ledger had encumbrance rows (F18 is only computed then).
+        Whether the ledger had encumbrance rows (CHK18 is only computed then).
     warn : dict of str to pandas.DataFrame
-        Gets ``F01`` (object codes with no ``eoc``, per account), ``F02`` (accounts not in
-        ``accounts.csv``) and ``F18`` (encumbrances on a hardware WBS with no ``po_map`` spec).
+        Gets ``CHK01`` (object codes with no ``eoc``, per account), ``CHK02`` (accounts not in
+        ``accounts.csv``) and ``CHK18`` (encumbrances on a hardware WBS with no ``po_map`` spec).
     """
-    warn["F01"] = (
+    warn["CHK01"] = (
         fc[fc["eoc"].isna()]
         .groupby(["account", "object_code"])["amount"]
         .agg(["count", "sum"])
         .reset_index()
     )
-    warn["F02"] = (
+    warn["CHK02"] = (
         fc[fc["contract"].isna()].groupby("account")["amount"].agg(["count", "sum"]).reset_index()
     )
     if hw is not None and has_enc:
         hw_wbs = set(hw["wbs"])
         e = fc[(fc["kind"] == "encumbrance") & fc["wbs"].isin(hw_wbs) & fc["spec"].eq("")]
-        warn["F18"] = e.groupby(["account", "doc_number"])["amount"].sum().reset_index()
+        warn["CHK18"] = e.groupby(["account", "doc_number"])["amount"].sum().reset_index()
 
 
 def build_fact_actuals(
@@ -820,7 +821,7 @@ def build_fact_actuals(
         Where the per-project hashing salt lives (default ``<project>/data/.salt``, git-ignored).
     explain : bool, optional
         Add a ``wbs_rule`` column saying how each row got its WBS (see :data:`WBS_RULES`); used
-        by ``finrep build --explain-wbs`` and check F33. Off by default, so ``fact_cost.csv`` is
+        by ``finrep build --explain-wbs`` and check CHK33. Off by default, so ``fact_cost.csv`` is
         unchanged.
 
     Returns
@@ -829,8 +830,8 @@ def build_fact_actuals(
         Columns :data:`FACT_COLUMNS` (plus ``wbs_rule`` with ``explain``). Labor rows are
         person-keyed (salted hash) and must stay local; every published view aggregates them.
     warnings : dict of str to pandas.DataFrame
-        ``F01`` unmapped object codes, ``F02`` unmapped accounts, ``F04`` people not in
-        ``team_map``, ``F18`` hardware-WBS encumbrances with no ``po_map`` spec.
+        ``CHK01`` unmapped object codes, ``CHK02`` unmapped accounts, ``CHK04`` people not in
+        ``team_map``, ``CHK18`` hardware-WBS encumbrances with no ``po_map`` spec.
 
     Notes
     -----
@@ -848,7 +849,7 @@ def build_fact_actuals(
     warn: dict[str, pd.DataFrame] = {}
 
     gl = _actual_rows(ledger, ac, po, hw)
-    lab, warn["F04"] = _payroll_rows(ledger, ac, tm, salt)
+    lab, warn["CHK04"] = _payroll_rows(ledger, ac, tm, salt)
     enc = _encumbrance_rows(ledger, ac, po, hw)
 
     parts = [gl, lab] + ([enc] if len(enc) else [])

@@ -27,7 +27,7 @@ of waivers.csv to let the build finish: an approved waiver -> WAIVED, an unappro
 | [`check_control_totals_row`](#check_control_totals_row) | R2a: each control sheet's 'Account Totals' row = Σ account rows, per column. |
 | [`check_control_vs_detail`](#check_control_vs_detail) | R2b/R8: each snapshot's control 'Total Expense' = ITD detail at its extraction time. |
 | [`check_encumbrances`](#check_encumbrances) | Compare control encumbrances with the GL EX+IE detail. |
-| [`check_f20`](#check_f20) | F20: the payroll sheets' two `Account Number` columns (E and AA) agree (Q8 guard). |
+| [`check_f20`](#check_f20) | CHK20: the payroll sheets' two `Account Number` columns (E and AA) agree (Q8 guard). |
 | [`check_fa`](#check_fa) | Check the F&A lines (object 7950): rate, base and the excluded-base warning. |
 | [`check_fact`](#check_fact) | Check the finished `fact_cost` table: R1 (views agree), R4 and R10 (WBS placement). |
 | [`check_fact_wbs`](#check_fact_wbs) | R10: every fact row lands on a chargeable, active WBS element. |
@@ -99,7 +99,7 @@ R2b/R8: each snapshot's control 'Total Expense' = ITD detail at its extraction t
 
 For a snapshot without its own ITD GL sheet, the detail is the LATER ITD sheet replayed to
 this snapshot's extract date (R8: consistency between consecutive snapshots). Accounts
-with derived pre-window history (F22) are shown separately: they match by construction.
+with derived pre-window history (CHK22) are shown separately: they match by construction.
 
 ### check_encumbrances
 
@@ -118,7 +118,7 @@ comparison meaningless).
 finrep.checks.check_f20(asm: 'Assembly') -> 'list[CheckResult]'
 ```
 
-F20: the payroll sheets' two `Account Number` columns (E and AA) agree (Q8 guard).
+CHK20: the payroll sheets' two `Account Number` columns (E and AA) agree (Q8 guard).
 
 Only rows from sheets that carry the second column are compared. When no payroll sheet has
 it the check is INFO "not applicable": a missing column is not a mismatch.
@@ -202,7 +202,7 @@ One check's outcome with its numbers (the receipt).
 **Attributes**
 
 - **check_id** (*str*): Unique id, `rule` plus a scope, e.g. `"R2:JO-7120-03:197206"`.
-- **rule** (*str*): The rule family (`R2`, `F16`, ...).
+- **rule** (*str*): The rule family (`R2`, `CHK16`, ...).
 - **title, summary** (*str*): What the check proves and what it found, in words with numbers.
 - **status** (*str*): `PASS`, `INFO`, `WARN`, `FAIL`, or `WAIVED` / `DRAFT` once a waiver applied.
 - **table** (*pandas.DataFrame, optional*): The rows behind the finding.

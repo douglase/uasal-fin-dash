@@ -31,13 +31,18 @@ columns 7 to 10 with the form's definitions (decision P73; each column's trace i
 |---|---|
 | [`cum_by_wbs`](#cum_by_wbs) | Cumulative cost per leaf WBS element and month. |
 | [`eac_by_fy`](#eac_by_fy) | Actuals through the as-of month plus forecast beyond it, per reporting fiscal year. |
+| [`funding_by_month`](#funding_by_month) | Return the funding available, by the month each `funding.csv` row becomes available. |
+| [`funding_runway`](#funding_runway) | Set cumulative cost against cumulative funding month by month, and find where it runs out. |
 | [`monthly_series`](#monthly_series) | Per-month actual, forecast and plan totals with cumulative columns (F1 and F2 inputs). |
 | [`nf533m`](#nf533m) | T2 laid out as NASA Form 533M (SEP 11), columns 6 to 10, in whole dollars. |
 | [`open_encumbrances`](#open_encumbrances) | Σ encumbrance transactions through the as-of month = open commitments (T1 footer, F7). |
 | [`open_purchase_orders`](#open_purchase_orders) | Open purchase orders at the as-of: one row per order. |
+| [`part_of`](#part_of) | Map an `eoc` column onto the `PARTS` labels. |
 | [`parts_by_pay_period`](#parts_by_pay_period) | Actual cost per part of cost in each of the last pay periods, by transaction date. |
 | [`parts_month`](#parts_month) | Return the S-curve's values as a table: NF 533 columns per part of cost for the as-of month. |
 | [`pay_period_label`](#pay_period_label) | `Nov 13 – Nov 26, 1971` for a `(first_day, last_day)` pair. |
+| [`runway_notes`](#runway_notes) | Return the runway in words, for the cost report: its tile, decision line and paragraph. |
+| [`signed_usd`](#signed_usd) | Format a change in whole dollars with its sign: `+$1,485` or `−$310`. |
 | [`t1`](#t1) | T1: NF 533M columns by element of cost, in `EOC_ORDER`, with a `TOTAL` row. |
 | [`t2`](#t2) | T2: NF 533M columns by WBS at the `report_in_t2` depth, in WBS code order, with titles. |
 | [`t3`](#t3) | T3: time-phased ETC by element of cost (NF 533Q analog). |
@@ -48,11 +53,13 @@ columns 7 to 10 with the form's definitions (decision P73; each column's trace i
 | [`t8`](#t8) | T8: the data-quality ledger from `checks.json`. |
 | [`top_expenses`](#top_expenses) | Return the `n` largest expense lines in a window, with payroll rolled up per team. |
 | [`top_wbs`](#top_wbs) | Leaf WBS codes that together make up at least `share` of the EAC, largest first. |
+| [`variance_by_month`](#variance_by_month) | Cumulative variance against plan per work element (`report_in_t2` depth) and month. |
 | [`wbs_budget`](#wbs_budget) | Return the budget by WBS: every element of `wbs.csv`, leaf costs rolled up to ancestors. |
 | [`workforce`](#workforce) | Long workforce table by team and month: headcount, FTE-months and labor $. |
 
 ## Module constants
 
+- `CENT` = `0.005`
 - `EOC_ORDER` = `['LABOR_DIRECT', 'FRINGE', 'INDIRECT', 'SUBCONTRACT', 'MATERIALS', 'EQUIPMENT', 'TRAVEL', 'OTHER_DIRECT']`
 - `LABOR_EOCS` = `['LABOR_DIRECT', 'FRINGE']`
 - `HARDWARE_EOCS` = `['SUBCONTRACT', 'MATERIALS', 'EQUIPMENT']`
@@ -63,6 +70,8 @@ columns 7 to 10 with the form's definitions (decision P73; each column's trace i
 - `EOC_LABEL` = `{'LABOR_DIRECT': 'Direct labor', 'FRINGE': 'Fringe (leave & benefits)', 'INDIRECT': 'Indirect (overhead, G&A)', 'SUBCONTRACT': 'Subcontracts', 'MATERIALS': '...`
 - `OPEN_PO_COLUMNS` = `['account', 'po_number', 'vendor', 'object_codes', 'available', 'fa_available', 'liquidated', 'last_transaction', 'lines']`
 - `NF533M_COLUMNS` = `[('7. COST INCURRED/HOURS WORKED', 'DURING MONTH', 'ACTUAL a.'), ('7. COST INCURRED/HOURS WORKED', 'DURING MONTH', 'PLANNED b.'), ('7. COST INCURRED/HOURS WO...`
+- `RUNWAY_COLUMNS` = `['period_ord', 'month', 'funding', 'cum_funding', 'cum_cost', 'cum_run_rate', 'gap']`
+- `VARIANCE_COLUMNS` = `['wbs', 'label', 'period_ord', 'month', 'phase', 'cum_plan', 'cum_cost', 'variance', 'budget', 'variance_pct']`
 
 ### cum_by_wbs
 
@@ -85,6 +94,41 @@ finrep.tables.eac_by_fy(fact: 'pd.DataFrame', project: 'Project') -> 'pd.Series'
 ```
 
 Actuals through the as-of month plus forecast beyond it, per reporting fiscal year.
+
+### funding_by_month
+
+```python
+finrep.tables.funding_by_month(project: 'Project') -> 'tuple[pd.DataFrame, float]'
+```
+
+Return the funding available, by the month each `funding.csv` row becomes available.
+
+A row lands in its `available_from` month (`YYYY-MM`, an optional column) or, without
+one, in the first month of its reporting fiscal year. A row available before `period_start`
+lands in the first month.
+
+**Returns**
+
+- **monthly** (*pandas.DataFrame*): `period_ord, month, funding, cum_funding` for every month of the project.
+- **later** (*float*): The funding that becomes available only after `period_end`, left out of `monthly`.
+
+### funding_runway
+
+```python
+finrep.tables.funding_runway(fact: 'pd.DataFrame', project: 'Project') -> 'tuple[pd.DataFrame, dict]'
+```
+
+Set cumulative cost against cumulative funding month by month, and find where it runs out.
+
+Two cost lines are compared with the funding of `funding_by_month`: the report's own
+(actual through the as-of month, the forecast after it) and the **run rate**, the average
+total cost of the last `[forecast] run_rate_months` closed months (3 unless set) held every
+month after the as-of month. Open purchase orders are not cost and are not counted.
+
+**Returns**
+
+- **monthly** (*pandas.DataFrame*): `RUNWAY_COLUMNS`. `cum_run_rate` is NaN before the as-of month, and `gap` is `cum_cost − cum_funding` where positive, else 0.
+- **summary** (*dict*): `short_month`: the first month cumulative cost exceeds cumulative funding (`""` when it never does); `funded_through`: the month before it, else the project's last month; `rr_short_month`: the same first month at the run rate; `run_rate` (USD a month) and `run_rate_months`; `funding_later`: funding available only after `period_end`.
 
 ### monthly_series
 
@@ -150,6 +194,14 @@ F&A part shown apart. Lines with no PO number (`-`, such as F&A on a labor pre-e
 
 - **pandas.DataFrame**: `OPEN_PO_COLUMNS`, largest `available` first: the lines of `finrep.ledger.open_po_lines` (open, through the as-of, from the latest balances brought forward on) summed per order. `vendor` is that of the order's largest line that is not F&A; `object_codes` lists every object code; `fa_available` is the part of `available` on the `[[indirect]]` object codes. Empty when `po` is None.
 
+### part_of
+
+```python
+finrep.tables.part_of(eoc: 'pd.Series') -> 'pd.Series'
+```
+
+Map an `eoc` column onto the `PARTS` labels.
+
 ### parts_by_pay_period
 
 ```python
@@ -187,6 +239,26 @@ finrep.tables.pay_period_label(start, end) -> 'str'
 ```
 
 `Nov 13 – Nov 26, 1971` for a `(first_day, last_day)` pair.
+
+### runway_notes
+
+```python
+finrep.tables.runway_notes(runway: 'pd.DataFrame', summary: 'dict') -> 'dict'
+```
+
+Return the runway in words, for the cost report: its tile, decision line and paragraph.
+
+**Returns**
+
+- **dict**: `tile`: the *Funded through* tile's `(value, note)`; `decision`: the line for *Decisions requested*, `""` when the forecast stays within the funding; `text`: the paragraph under F18.
+
+### signed_usd
+
+```python
+finrep.tables.signed_usd(value: 'float') -> 'str'
+```
+
+Format a change in whole dollars with its sign: `+$1,485` or `−$310`.
 
 ### t1
 
@@ -293,6 +365,21 @@ finrep.tables.top_wbs(budget: 'pd.DataFrame', share: 'float' = 0.8, cap: 'int' =
 Leaf WBS codes that together make up at least `share` of the EAC, largest first.
 
 At most `cap` codes.
+
+### variance_by_month
+
+```python
+finrep.tables.variance_by_month(fact: 'pd.DataFrame', project: 'Project') -> 'pd.DataFrame'
+```
+
+Cumulative variance against plan per work element (`report_in_t2` depth) and month.
+
+The heat map F19's data. Cost is actual through the as-of month and the forecast after it, so
+the last month's variance is the variance at completion (9b − 9a).
+
+**Returns**
+
+- **pandas.DataFrame**: `VARIANCE_COLUMNS`, in WBS code order, then month. `label` is the code and its title; `variance` is `cum_plan − cum_cost` (negative = over plan, the sign of VAC); `budget` is the element's 9b and `variance_pct` the variance as a percentage of it, NaN for an element with no budget.
 
 ### wbs_budget
 

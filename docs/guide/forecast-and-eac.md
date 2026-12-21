@@ -9,10 +9,10 @@ authorized changes). `finrep.model.columns_533` turns them into the NF 533 colum
 
 - **Named people** use their trailing three-month actual rate (Σ salary ÷ Σ charged FTE over the last three closed months,
   with the fringe ratio observed in the same window). People without trailing actuals fall back to `rates.csv` by labor category
-  and fiscal year, listed in warning F11.
+  and fiscal year, listed in warning CHK11.
 - **To-be-hired** ids (`TBH-*`) always use `rates.csv`.
 - Fringe is added as separate `FRINGE` rows.
-- Forecast rows at or before the as-of month are ignored (warning F13): actuals win, never a blend.
+- Forecast rows at or before the as-of month are ignored (warning CHK13): actuals win, never a blend.
 
 Because the forecast is entered in FTE, nobody types salaries into a shared file (decision P4).
 
@@ -29,7 +29,7 @@ the labor of the last `run_rate_months` closed months (3 unless set) is assumed 
   and the end of a phase are not in a run rate;
 - indirect cost is added by `indirect_etc` as for the detailed forecast.
 
-Check F32 (information) lists the months averaged and gives the monthly labor and fringe, the FTE, the months to the
+Check CHK32 (information) lists the months averaged and gives the monthly labor and fringe, the FTE, the months to the
 end, the total, and, when `labor_forecast.csv` can be rated, the detailed forecast's total for comparison. The run rate
 is a cross-check on the detailed forecast, or a forecast for a project without one; it is not a plan.
 
@@ -95,8 +95,16 @@ Three variances per row: month (7b − 7a), cumulative (7d − 7c), at completio
 `require_both = true`, the default; set `false` for either).
 Breaches become T6 with the remarks from `narratives.csv`.
 
-## Funding (`funding_by_fy`, warning F16)
+## Funding (`funding_by_fy`, warning CHK16)
 
 EAC per reporting fiscal year (actuals through the as-of month, forecast after it) against `funding.csv`, cumulatively. Any
 year in which cumulative EAC exceeds cumulative funding is a shortfall, listed in the findings and under *Decisions
 requested* in section A of the report.
+
+`finrep.tables.funding_runway` makes the same comparison by month (chart F18). Each `funding.csv` row lands in its
+`available_from` month, or the first month of its reporting fiscal year (`funding_by_month`). Cumulative cost is
+compared with cumulative funding twice: at the forecast, and at the run rate, the average total cost of the last
+`[forecast] run_rate_months` closed months (3 unless set) held every month after the as-of month. The first month
+either exceeds the funding is where it runs out. With `available_from`, a month can be short inside a fiscal year
+that ends funded, which check CHK16 does not report; the cost report lists it under *Decisions requested*. Open purchase
+orders are not cost and are not counted.

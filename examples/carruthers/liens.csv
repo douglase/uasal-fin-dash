@@ -1,0 +1,8 @@
+id,kind,wbs,task,justification,cost,schedule_days,encumbered,opened,closed,note
+L-01,lien,5.1.8,Rework the electrographic tube after the engineering-model vacuum test,The tube arced at operating voltage in the vacuum test; the flight tube needs the same fix,30000,21,30000,1971-08,1971-11,Realized as the change order on PO-71-0388; in the estimate since November
+L-02,lien,5.1.7,Refigure the f/1.0 primary mirror,The first figure missed the image-quality requirement in the optical shop's test,8500,10,8500,1971-09,1971-11,Realized as the change order on PO-71-0412
+L-03,lien,5.1.8,Repeat the acceptance test of the second backup tube,The first acceptance run was stopped by a high-voltage supply fault,12000,14,12000,1971-11,,
+L-04,lien,10.1,One more crew training session at MSC,The crew asked for a second session with the flight-like training unit,4000,0,,1971-12,,Not yet encumbered: waiting for the MSC training schedule
+T-01,threat,5.1.6,Rework of the signal electronics after the vibration test,,18000,30,,1971-07,,Watched until the flight unit passes vibration in January 1972
+T-02,threat,5.1.8,Film transport jam in thermal vacuum,,9000,14,,1971-10,,
+T-03,threat,9.1,Microdensitometer vendor delay,,5000,0,,1971-12,,

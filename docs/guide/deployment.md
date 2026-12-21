@@ -9,6 +9,7 @@ finrep (GitHub, public)                  the code: pip-installable, with the thr
 project data repository (GitLab, private)
   finrep.toml, wbs.csv, accounts.csv, ...  the project's tables
   ua/2026-10/, ua/2026-11/, ...            each month's UA Analytics downloads, unchanged
+  history/2026-10.csv, ...                 each report's headline numbers, written by the build and committed
   requirements.txt                         finrep @ git+https://github.com/douglase/uasal-fin-dash.git@main
   .gitlab-ci.yml                           build + report on every push, merge request and schedule
 ```
@@ -36,11 +37,21 @@ CI/CD variables:
 |---|---|---|
 | `FINREP_SALT` | yes | the hashing salt for person keys ([Privacy](privacy.md)); masked and protected, never changed |
 | `PUBLISH_PAGES` | no | `1` builds the Pages site from the default branch |
+| `HISTORY_PUSH_TOKEN` | no | a project access token that may push to the default branch; lets the pipeline commit each month's history file (next section) |
 | `FINDASH_TOKEN` | no | a read-only GitHub token, only while finrep's repository is private |
 
 Without `FINREP_SALT`, `finrep` would make a random salt in each fresh runner, and every person would get a new key on
 every run; the job stops instead. A person-keyed `labor_forecast.csv` only lines up with the actuals while the salt
 stays the same.
+
+## Keeping the report history
+
+A pipeline starts from a fresh checkout, so the month's snapshot ([Report history and trend](history.md)) must be
+committed to be there next month. `scripts/build_reports.sh` copies the folder `[paths] history` names to
+`out/history/`, so the file is in the job's artifacts. On the default branch, with `HISTORY_PUSH_TOKEN` set, it also
+commits that folder, and nothing else, and pushes the commit back; the message carries `[skip ci]`, so no pipeline
+starts. The token is a project access token with the `write_repository` scope and a role allowed to push to the
+default branch, stored masked and protected. Without it, someone uploads the month's file from the artifacts.
 
 ## Who can see what
 

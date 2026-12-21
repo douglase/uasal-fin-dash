@@ -90,7 +90,7 @@ def test_split_labor_is_exact_to_the_cent():
     assert tuple(out.loc[out.person_id.eq("Z"), ["team", "wbs"]].iloc[0]) == (
         "",
         "",
-    )  # unmapped: F04 follows
+    )  # unmapped: CHK04 follows
     assert round(out["amount"].sum(), 2) == round(lab["amount"].sum(), 2)
 
 
@@ -124,5 +124,5 @@ def test_split_person_end_to_end(tmp_path):
     assert shares == [0.0, 0.25, 0.5]
     assert lab.groupby("team")["person_key"].nunique().to_dict() == {"PMO": 3, "Science": 2}
     chk = {c["check_id"]: c for c in json.load(open(out / "checks.json"))["checks"]}
-    assert chk["R1"]["status"] == "PASS" and chk["F04"]["status"] == "PASS"
+    assert chk["R1"]["status"] == "PASS" and chk["CHK04"]["status"] == "PASS"
     assert chk["R9"]["status"] == "PASS" and chk["R2"]["status"] in ("PASS", "INFO")

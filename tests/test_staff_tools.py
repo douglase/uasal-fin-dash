@@ -309,7 +309,7 @@ def test_unmapped_people_are_the_ones_f04_counts(tmp_path):
         "P06": "P06 ",
     }
     _, warn = build_fact_actuals(project, ledger, salt_file=tmp_path / ".salt")
-    assert int(warn["F04"]["people"].sum()) == len(people)
+    assert int(warn["CHK04"]["people"].sum()) == len(people)
     pay = ledger.payroll
     for r in people.itertuples():
         mine = pay[pay.person_id.eq(r.person_id)]
@@ -334,7 +334,7 @@ def test_unmapped_staff_prints_names_and_drafts_team_map_rows(tmp_path, capsys):
     wb.save(tmp_path / "payroll.xlsx")
     assert US.main([str(work / "finrep.toml"), str(names), str(tmp_path / "payroll.xlsx")]) == 0
     out = capsys.readouterr().out
-    assert "3 of 15 people in the payroll are not mapped (F04)" in out
+    assert "3 of 15 people in the payroll are not mapped (CHK04)" in out
     row = {line.split()[0]: line for line in out.splitlines() if line[:3] in ("P04", "P05", "P06")}
     assert (
         "Ada Invented" in row["P04"] and "Invented,Bo" in row["P05"] and US.NO_NAME in row["P06"]

@@ -25,6 +25,12 @@ A team with fewer than three people (the `min_cell_headcount` setting) would rev
 hides those dollars and, if needed, the next-smallest team's too, so that nobody can recover the hidden figure by
 subtracting from the total. Full-time equivalents (FTE) are still shown, and a headcount under three prints as `<3`.
 
+## How does the report know what last month's estimate was?
+
+From the report history: one small file per monthly report that the build writes and the project keeps with its
+other files. Without those files the report still builds; it shows no trend and says why. See
+[Editing the inputs](editing-inputs.md#the-report-history-history).
+
 ## Why are open purchase orders not part of the cost?
 
 Because they are not cost yet. NASA's reporting rules call them unfilled orders and ask for them as management
@@ -59,7 +65,7 @@ authorizes a change.
 
 Because the estimate never drops below what is already spent plus on order for that specification. A new figure
 below that floor brings the estimate at completion down only to the floor (not at all, if it was already there), and
-the report flags the specification as a stale estimate (check F23).
+the report flags the specification as a stale estimate (check CHK23).
 
 ## We moved money between tasks. How does the report show it?
 
@@ -86,7 +92,7 @@ Export the four generic CSV files, or ask a developer to write an adapter; see
 
 ## Money shows up on a work element we never budgeted. Where does it come from?
 
-Check F33 in the data-quality ledger lists every work element that has spending, open orders or a forecast but no
+Check CHK33 in the data-quality ledger lists every work element that has spending, open orders or a forecast but no
 budget, with the dollars and how they got there. A charge lands on a work element in one of four ways: the
 accounting row names the element; the purchase order is mapped to a hardware item in `po_map.csv`, whose element
 comes from engineering's `costs.csv`; the person is mapped in `team_map.csv`; or, failing those, the account's default

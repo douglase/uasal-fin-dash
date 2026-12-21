@@ -1,6 +1,6 @@
 """Checks with receipts for the generic (ledger) pipeline.
 
-R1, R2, R3, R4, R6, R10, F16 and warnings.
+R1, R2, R3, R4, R6, R10, CHK16 and warnings.
 
 The UA workbook pipeline has its own checks in :mod:`finrep.checks` (R2 control sheets, R8
 replay, R9, W1-W3, X1). This module reuses its :class:`~finrep.checks.CheckResult` and
@@ -214,7 +214,7 @@ def check_r6(r6: dict) -> CheckResult:
 
 
 def check_f16(eac_by_fy: pd.Series, funding: pd.DataFrame) -> CheckResult:
-    """F16: EAC by fiscal year vs funding available (cumulative); WARN on any shortfall."""
+    """CHK16: EAC by fiscal year vs funding available (cumulative); WARN on any shortfall."""
     f = (
         funding.set_index("fiscal_year")["amount_available"]
         if len(funding)
@@ -234,8 +234,8 @@ def check_f16(eac_by_fy: pd.Series, funding: pd.DataFrame) -> CheckResult:
         )
     )
     return CheckResult(
-        "F16",
-        "F16",
+        "CHK16",
+        "CHK16",
         "Funding vs estimate at completion by fiscal year",
         status,
         summ,
@@ -244,24 +244,24 @@ def check_f16(eac_by_fy: pd.Series, funding: pd.DataFrame) -> CheckResult:
 
 
 _WARN_TITLES = {
-    "F01": "Object codes with no element of cost",
-    "F02": "Accounts not in accounts.csv",
-    "F04": "People charged but not in team_map (fell back to the account's default WBS)",
-    "F11": "Labor forecast rows rated from the rates table (no trailing actuals)",
-    "F13": "Labor forecast rows in closed periods (ignored; actuals win)",
-    "F13_nonlabor": "Non-labor forecast rows in closed periods (ignored)",
-    "F14": "Hardware specs with no cost (uncosted; never shown as $0)",
-    "F15": "Hardware specs with no WBS",
-    "F17": "Negative actuals (credits) by WBS",
-    "F18": "Encumbrances on hardware WBS elements with no po_map spec",
-    "F19": "Rows posted after the as-of month (dropped; reported next month)",
-    "F23": "Hardware specs whose actual + open orders already exceed Best (stale WAG/ROM/Quote in "
-    "costs.csv)",
+    "CHK01": "Object codes with no element of cost",
+    "CHK02": "Accounts not in accounts.csv",
+    "CHK04": "People charged but not in team_map (fell back to the account's default WBS)",
+    "CHK11": "Labor forecast rows rated from the rates table (no trailing actuals)",
+    "CHK13": "Labor forecast rows in closed periods (ignored; actuals win)",
+    "CHK13_nonlabor": "Non-labor forecast rows in closed periods (ignored)",
+    "CHK14": "Hardware specs with no cost (uncosted; never shown as $0)",
+    "CHK15": "Hardware specs with no WBS",
+    "CHK17": "Negative actuals (credits) by WBS",
+    "CHK18": "Encumbrances on hardware WBS elements with no po_map spec",
+    "CHK19": "Rows posted after the as-of month (dropped; reported next month)",
+    "CHK23": "Hardware specs whose actual + open orders already exceed Best (stale WAG/ROM/Quote "
+    "in costs.csv)",
 }
 
 
 def check_f28(left_out: pd.DataFrame) -> CheckResult:
-    """F28: accounts in the accounting data but not in ``[filter] accounts``.
+    """CHK28: accounts in the accounting data but not in ``[filter] accounts``.
 
     They are left out of the build with their dollars.
 
@@ -270,15 +270,15 @@ def check_f28(left_out: pd.DataFrame) -> CheckResult:
     title = "Accounts outside [filter] accounts (left out of this report)"
     if not len(left_out):
         return CheckResult(
-            "F28", "F28", title, "PASS", "the accounting data holds no other account"
+            "CHK28", "CHK28", title, "PASS", "the accounting data holds no other account"
         )
     parts = [
         f"{r.account} ({r.rows:,} rows; actuals ${r.actuals:,.2f}, payroll ${r.payroll:,.2f})"
         for r in left_out.itertuples()
     ]
     return CheckResult(
-        "F28",
-        "F28",
+        "CHK28",
+        "CHK28",
         title,
         "WARN",
         f"{len(left_out)} other account(s) left out: " + "; ".join(parts),
@@ -287,7 +287,7 @@ def check_f28(left_out: pd.DataFrame) -> CheckResult:
 
 
 def check_f29(project) -> CheckResult:
-    """F29: top-level keys of ``finrep.toml`` that finrep does not read.
+    """CHK29: top-level keys of ``finrep.toml`` that finrep does not read.
 
     Their settings have no effect.
 
@@ -302,7 +302,7 @@ def check_f29(project) -> CheckResult:
     unknown = project.unknown_tables
     if not unknown:
         return CheckResult(
-            "F29", "F29", title, "PASS", "every top-level table is one finrep reads"
+            "CHK29", "CHK29", title, "PASS", "every top-level table is one finrep reads"
         )
     parts = []
     for k in unknown:
@@ -313,8 +313,8 @@ def check_f29(project) -> CheckResult:
         )
     t = pd.DataFrame({"key": unknown})
     return CheckResult(
-        "F29",
-        "F29",
+        "CHK29",
+        "CHK29",
         title,
         "WARN",
         f"{len(unknown)} ignored: "
@@ -325,7 +325,7 @@ def check_f29(project) -> CheckResult:
 
 
 def check_f33(fact: pd.DataFrame, rule: pd.Series, as_of_ord: int) -> CheckResult:
-    """F33: WBS elements with cost (actuals, open orders or forecast) but no budget (9b = 0).
+    """CHK33: WBS elements with cost (actuals, open orders or forecast) but no budget (9b = 0).
 
     Money on an element that ``baseline.csv`` and ``changes.csv`` never budgeted is usually a row
     placed by a fallback: an account's ``default_wbs``, a purchase order's ``po_map`` spec, a
@@ -352,7 +352,9 @@ def check_f33(fact: pd.DataFrame, rule: pd.Series, as_of_ord: int) -> CheckResul
     ]
     cost = cost[~cost["wbs"].map(plan).fillna(0.0).abs().gt(0.005)]
     if not len(cost):
-        return CheckResult("F33", "F33", title, "PASS", "every WBS element with cost has a budget")
+        return CheckResult(
+            "CHK33", "CHK33", title, "PASS", "every WBS element with cost has a budget"
+        )
     rows = []
     for w, g in cost.groupby("wbs"):
         how = g.groupby(["_rule", "account"])["amount"].sum().abs().sort_values(ascending=False)
@@ -369,8 +371,8 @@ def check_f33(fact: pd.DataFrame, rule: pd.Series, as_of_ord: int) -> CheckResul
     t = pd.DataFrame(rows)
     tot = t[["actual", "encumbrance", "forecast"]].sum()
     return CheckResult(
-        "F33",
-        "F33",
+        "CHK33",
+        "CHK33",
         title,
         "WARN",
         f"{len(t)} element(s) with no budget carry ${tot['actual']:,.2f} actual, "
@@ -385,7 +387,7 @@ def check_f33(fact: pd.DataFrame, rule: pd.Series, as_of_ord: int) -> CheckResul
 def check_f32(
     project, rows: pd.DataFrame, receipt: pd.DataFrame, detailed: float | None
 ) -> CheckResult:
-    """F32: the labor forecast is the run rate of the last closed months.
+    """CHK32: the labor forecast is the run rate of the last closed months.
 
     Applies when ``[forecast] labor = "run_rate"``.
 
@@ -417,7 +419,7 @@ def check_f32(
     )
     if detailed is not None:
         summary += f" (the detailed forecast would be ${detailed:,.0f})"
-    return CheckResult("F32", "F32", title, "INFO", summary, receipt)
+    return CheckResult("CHK32", "CHK32", title, "INFO", summary, receipt)
 
 
 def check_r11(ledger, accounts: list[str]) -> CheckResult:

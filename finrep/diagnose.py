@@ -217,7 +217,7 @@ def team_map_lines(project: Project, ledger: Ledger) -> list[str]:
     miss_dollars = dollars[~pid.isin(known)].sum()
     lines.append(
         f"join: {int(hit.sum()):,} of {len(people):,} payroll people found in team_map; "
-        f"{int((~hit).sum()):,} not found (${miss_dollars:,.2f}, shown as (unmapped), check F04)"
+        f"{int((~hit).sum()):,} not found (${miss_dollars:,.2f}, shown as (unmapped), check CHK04)"
     )
     unused = len(known - set(people))
     if unused:
@@ -292,8 +292,8 @@ def _where(r) -> str:
 def duplicate_lines(ledger: Ledger, limit: int = 10) -> list[str]:
     """Rows identical to another row of the same frame in every column but their source row.
 
-    The UA Analytics adapter has already dropped copies across exports (D4, F25) and copies from
-    reports pasted one after another into one sheet (P71, F31); what is left here is kept, as
+    The UA Analytics adapter has already dropped copies across exports (D4, CHK25) and copies from
+    reports pasted one after another into one sheet (P71, CHK31); what is left here is kept, as
     separate transactions. These lines count them with their
     dollars and, for the general ledger, list the documents involved so they can be looked up.
     """
@@ -676,7 +676,7 @@ def wbs_lines(
     lines.append(
         f"budget (9b) on {code} and below: ${plan:,.2f}"
         + (
-            "  <- no budget: every dollar below is unbudgeted (check F33)"
+            "  <- no budget: every dollar below is unbudgeted (check CHK33)"
             if abs(plan) < 0.005
             else ""
         )

@@ -38,7 +38,7 @@ transaction lands when nothing more specific (a purchase-order map or a person's
 
 `object_code, object_name, eoc, ...`. `eoc` (element of cost) is one of `LABOR_DIRECT`, `FRINGE`, `MATERIALS`,
 `SUBCONTRACT`, `EQUIPMENT`, `TRAVEL`, `OTHER_DIRECT`, or `INDIRECT`. A code that is missing here shows up as warning
-F01 and fails check R4 if it carries project money.
+CHK01 and fails check R4 if it carries project money.
 
 ### `team_map.csv`: people mapped to team, account, and work element
 
@@ -51,7 +51,7 @@ format the column as Text before typing or pasting ids, or Excel drops the zeros
 A person who works on several work elements gets one row for each, with their share of time in `alloc_pct` (for
 example 50 and 50, or 75 and 25); their pay is divided across those rows in the same proportion. A person with a
 single row needs no `alloc_pct`. Anyone paid but not found here is shown as
-"(unmapped)" on their account's default work element, and warning F04 counts them. To fix them, ask whoever runs the
+"(unmapped)" on their account's default work element, and warning CHK04 counts them. To fix them, ask whoever runs the
 build for the unmapped-staff listing. It shows, on their own screen only, each unmapped person's name and Employee Id,
 the reason (not in this file; in it with no work element; or the id typed differently here, for example without its
 leading zeros), their accounts and months, and the rows to add, without names. It never shows anyone's pay. It can
@@ -75,11 +75,11 @@ actuals and for to-be-hired positions. They are never published.
 `person_id, team, wbs, labor_category, period, fte, note`. One row per person per month for the open months. Enter
 full-time equivalents (FTE), not dollars: the software prices them, so no salaries are typed into a shared file. A
 to-be-hired position uses an id such as `TBH-IT-01` and needs a `labor_category`. Rows for closed months are ignored
-(warning F13): actuals win.
+(warning CHK13): actuals win.
 
 Instead of this file, the project's settings can ask for a **run rate**: the average labor of the last three closed
 months (or another number of months) is assumed to continue every month until the end of the project. This file is
-then not used for the forecast, and check F32 says so, with the run rate's monthly cost and total and this file's
+then not used for the forecast, and check CHK32 says so, with the run rate's monthly cost and total and this file's
 total beside it. A run rate has no planned hires, departures or end of a phase; use it as a cross-check, or until a
 staffing forecast exists. See [Configuration](../guide/configuration.md#forecast).
 
@@ -114,14 +114,43 @@ file is the budget (9b); it is not the estimate (see
 or elements of cost. Moving money between tasks is two rows whose amounts cancel; an award increase is positive rows
 only.
 
-### `funding.csv` and `milestones.csv`
+### `funding.csv`: the money available, and when
 
-`fiscal_year, source, amount_available, note` and `milestone, planned, actual, status, note`.
+`fiscal_year, source, amount_available, available_from, note`. One row per funding increment. `available_from` is
+optional: the month (`2027-01`) the increment can first be spent. Leave it blank, or leave the column out, and the
+increment counts from the first month of its fiscal year. Fill it in when an increment arrives partway through a
+year: the funding runway (chart F18) then shows the months before it arrives as unfunded if the cost gets there first,
+which the fiscal-year comparison cannot see. Enter only money the sponsor has made available or firmly committed;
+an increment that is requested but not yet obligated belongs in `note` until it is.
+
+### `milestones.csv`
+
+`milestone, planned, actual, status, note`.
+
+### The report history: `history/`
+
+Nobody edits these files. Each build writes one, `history/<year>-<month>.csv`, with the report's headline numbers
+and nothing about people. Next month's report reads it to show how the estimate moved (charts F16 and F17), so it
+must be kept with the project's other files: a data repository on GitLab can commit it automatically (its front
+page says how); otherwise download it from the pipeline's artifacts (`out/history/`) and upload it into
+`history/`. A month whose file is missing is a gap in the trend, nothing worse.
 
 ### `po_map.csv`: purchase orders mapped to hardware specifications
 
 `doc_number, spec, note`. Ties invoices and open purchase orders (PO) in the accounting extract to the engineering
 budget's specification ids, so the hardware table can show actual against estimate per specification.
+
+### `liens.csv`: liens and threats against the reserve
+
+`id, kind, wbs, task, justification, cost, schedule_days, encumbered, opened, closed, note`. One row per item the
+project manager is carrying against the reserve. A **threat** (`kind` is `threat`) is a risk that might happen and
+is being watched. A **lien** (`kind` is `lien`) is one that is likely to happen or already has: it must name the
+task, say why (`justification`), and give its cost and its schedule impact in days. `encumbered` is the part of
+the reserve already set aside for a lien. `opened` is the month the item went on the list; fill in `closed` when
+it comes off, and leave the row in the file. When a lien is realized, put its cost in the forecast (or the new
+quote in `costs.csv`) and close the lien in the same month, so it is not counted twice. The reserve itself is one
+number in the settings file. Section K of the report shows the list against it; see
+[Reserve, liens and threats](../guide/reserve.md) for the definitions, which are NASA's.
 
 ### `narratives.csv`: the variance remarks
 
@@ -174,7 +203,7 @@ and comparing consecutive months shows charges posted late to an earlier month. 
 remove title rows, totals rows or footers; the adapter recognises each report by its column headings and skips those
 rows itself, counting them in the inventory (check UA0). Don't add blank rows inside a sheet either: anything below a
 blank row is read only if the column headings are repeated there, and rows that look like data below a blank row are
-listed with their dollars (check F30). Names, supervisors, pay rates, position numbers and leave types are never read.
+listed with their dollars (check CHK30). Names, supervisors, pay rates, position numbers and leave types are never read.
 Like everything in `data/`, these files stay on your machine and are never committed.
 
 If a report is missing, or comes from a different month, the findings at the top of `checks.md` say which file and what
@@ -196,6 +225,6 @@ These figures are the current best estimate for hardware: they move the estimate
 budget (9b). A higher quote raises the estimate at completion by the increase plus any indirect rate on it, in the
 specification's `Need By` month.
 
-A specification whose actuals plus open orders already exceed its estimate is flagged (check F23, listed in the
+A specification whose actuals plus open orders already exceed its estimate is flagged (check CHK23, listed in the
 findings): update the `WAG`, `ROM`, or `Quote` value. Write `[closed]` in the `Note` column when a procurement is
 finished so that no remainder is forecast.

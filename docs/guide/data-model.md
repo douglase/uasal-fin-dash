@@ -54,3 +54,6 @@ anyway, every period, by three routes.
 | `tables/T1.csv` … `T7_changes.csv`, `workforce.csv`, `monthly.csv`, `eac_by_fy.csv` | the report tables | yes (labor tables are suppressed) |
 | `checks.md`, `checks.json` | receipts | yes (aggregates only) |
 | `meta.json` | provenance: hashes, as-of, git commit, pdmbomgen upstream commit | yes |
+
+With `[paths] history`, the build also writes the as-of month's snapshot **outside** `out/`; see
+[Report history and trend](history.md).

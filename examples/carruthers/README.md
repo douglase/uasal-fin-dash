@@ -6,6 +6,7 @@ what is invented, is `docs/guide/example-carruthers.md` (published under *User g
 
 ```bash
 python3 make_data.py                 # regenerate data/, labor_forecast.csv, baseline.csv (deterministic)
+python3 make_history.py              # regenerate history/1971-07.csv .. 1971-11.csv, the reports before this one
 finrep build  -c finrep.toml         # -> out/ (fact_cost.csv is local only)
 finrep report -c finrep.toml         # -> out/ledger_*.html (cost report, budget by WBS, recent expenses)
 finrep wbs-doc -c finrep.toml        # -> out/WBS_DICTIONARY.md

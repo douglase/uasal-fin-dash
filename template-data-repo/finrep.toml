@@ -32,6 +32,9 @@ funding = "funding.csv"
 milestones = "milestones.csv"
 waivers = "waivers.csv"
 narratives = "narratives.csv"
+liens = "liens.csv"                 # liens and threats against the reserve (section K of the cost report)
+history = "history"                 # one small snapshot per report month, written by the build and committed:
+                                    # how the report knows what last month's estimate was (README.md, step 6)
 out = "out"                         # built by CI; never committed (.gitignore)
 
 # [budget]                          # optional: the pdmbomgen budget tables (hardware cost model of record).
@@ -42,6 +45,10 @@ out = "out"                         # built by CI; never committed (.gitignore)
 
 [checks]
 waivers = false                     # true: every waivable failure needs an approved row in waivers.csv
+
+[reserve]                           # the reserve the project holds; with liens.csv, section K and check CHK34
+amount = 0                          # REPLACE: dollars available now
+guideline_pct = 25                  # unencumbered reserve to hold, as a percentage of the cost to go
 
 [thresholds]
 var_pct = 10                        # a variance needs a remark when BOTH thresholds are exceeded

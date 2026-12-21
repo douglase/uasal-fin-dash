@@ -2,7 +2,7 @@
 
 Checks with receipts for the generic (ledger) pipeline.
 
-R1, R2, R3, R4, R6, R10, F16 and warnings.
+R1, R2, R3, R4, R6, R10, CHK16 and warnings.
 
 The UA workbook pipeline has its own checks in `finrep.checks` (R2 control sheets, R8
 replay, R9, W1-W3, X1). This module reuses its `finrep.checks.CheckResult` and
@@ -12,11 +12,11 @@ replay, R9, W1-W3, X1). This module reuses its `finrep.checks.CheckResult` and
 
 | Function | Summary |
 |---|---|
-| [`check_f16`](#check_f16) | F16: EAC by fiscal year vs funding available (cumulative); WARN on any shortfall. |
-| [`check_f28`](#check_f28) | F28: accounts in the accounting data but not in `[filter] accounts`. |
-| [`check_f29`](#check_f29) | F29: top-level keys of `finrep.toml` that finrep does not read. |
-| [`check_f32`](#check_f32) | F32: the labor forecast is the run rate of the last closed months. |
-| [`check_f33`](#check_f33) | F33: WBS elements with cost (actuals, open orders or forecast) but no budget (9b = 0). |
+| [`check_f16`](#check_f16) | CHK16: EAC by fiscal year vs funding available (cumulative); WARN on any shortfall. |
+| [`check_f28`](#check_f28) | CHK28: accounts in the accounting data but not in `[filter] accounts`. |
+| [`check_f29`](#check_f29) | CHK29: top-level keys of `finrep.toml` that finrep does not read. |
+| [`check_f32`](#check_f32) | CHK32: the labor forecast is the run rate of the last closed months. |
+| [`check_f33`](#check_f33) | CHK33: WBS elements with cost (actuals, open orders or forecast) but no budget (9b = 0). |
 | [`check_r1`](#check_r1) | R1: Σ by WBS = Σ by element of cost = grand total, per period and cumulative (actuals). |
 | [`check_r10`](#check_r10) | R10: WBS integrity (codes, parents, levels, chargeable leaves, enumerations). |
 | [`check_r11`](#check_r11) | R11: every account in `[filter] accounts` has rows in the accounting data (non-waivable). |
@@ -39,7 +39,7 @@ replay, R9, W1-W3, X1). This module reuses its `finrep.checks.CheckResult` and
 finrep.controls.check_f16(eac_by_fy: 'pd.Series', funding: 'pd.DataFrame') -> 'CheckResult'
 ```
 
-F16: EAC by fiscal year vs funding available (cumulative); WARN on any shortfall.
+CHK16: EAC by fiscal year vs funding available (cumulative); WARN on any shortfall.
 
 ### check_f28
 
@@ -47,7 +47,7 @@ F16: EAC by fiscal year vs funding available (cumulative); WARN on any shortfall
 finrep.controls.check_f28(left_out: 'pd.DataFrame') -> 'CheckResult'
 ```
 
-F28: accounts in the accounting data but not in `[filter] accounts`.
+CHK28: accounts in the accounting data but not in `[filter] accounts`.
 
 They are left out of the build with their dollars.
 
@@ -59,7 +59,7 @@ They are left out of the build with their dollars.
 finrep.controls.check_f29(project) -> 'CheckResult'
 ```
 
-F29: top-level keys of `finrep.toml` that finrep does not read.
+CHK29: top-level keys of `finrep.toml` that finrep does not read.
 
 Their settings have no effect.
 
@@ -72,7 +72,7 @@ ignored without a word; the summary suggests the closest known table.
 finrep.controls.check_f32(project, rows: 'pd.DataFrame', receipt: 'pd.DataFrame', detailed: 'float | None') -> 'CheckResult'
 ```
 
-F32: the labor forecast is the run rate of the last closed months.
+CHK32: the labor forecast is the run rate of the last closed months.
 
 Applies when `[forecast] labor = "run_rate"`.
 
@@ -93,7 +93,7 @@ the total; the table has one row per averaged month.
 finrep.controls.check_f33(fact: 'pd.DataFrame', rule: 'pd.Series', as_of_ord: 'int') -> 'CheckResult'
 ```
 
-F33: WBS elements with cost (actuals, open orders or forecast) but no budget (9b = 0).
+CHK33: WBS elements with cost (actuals, open orders or forecast) but no budget (9b = 0).
 
 Money on an element that `baseline.csv` and `changes.csv` never budgeted is usually a row
 placed by a fallback: an account's `default_wbs`, a purchase order's `po_map` spec, a

@@ -25,19 +25,24 @@ in order of importance:
    isolated in an adapter that produces `fact_cost` columns. Three ship: the University of Arizona monthly financial workbook
    (the original), a generic ledger-CSV adapter, and the raw UA Analytics reports feeding the generic pipeline.
 
+What these rules cover, set against wider cost-control practice, and what is proposed next, is in the
+[cost-control feature matrix](../development/feature-matrix.md).
+
 ## Package layout
 
 | Module | Role |
 |---|---|
 | `finrep.config` | `finrep.toml` loader, fiscal-period helpers, rule R7 |
 | `finrep.ledger` | generic ledger adapter → `fact_cost` actuals and encumbrances |
-| `finrep.ua_analytics` | the raw UA Analytics reports → the generic `Ledger`, with checks UA0–UA2, BAL1, R9, F25–F27, FA1/F24, PRIV |
+| `finrep.ua_analytics` | the raw UA Analytics reports → the generic `Ledger`, with checks UA0–UA2, BAL1, R9, CHK25–CHK27, FA1/CHK24, PRIV |
 | `finrep.workbook`, `finrep.actuals`, `finrep.build`, `finrep.checks` | the University of Arizona workbook adapter and its checks (unchanged by the generic pipeline) |
 | `finrep.pdmbom` | the pdmbomgen bridge: hardware cost model, R6, remaining-to-complete |
 | `finrep.forecast` | labor, non-labor and indirect estimate-to-complete; baseline and change rows |
 | `finrep.risk` | Monte Carlo on the EAC: labor by WBS element and hardware by spec, pdmbomgen's conventions ([Cost risk](cost-risk.md)) |
+| `finrep.history` | the report history: one snapshot per report month, the EAC trend and the bridge from the report before ([Report history](history.md)) |
+| `finrep.reserve` | the reserve against the open liens and threats, check CHK34 ([Reserve, liens and threats](reserve.md)) |
 | `finrep.model` | assembly, WBS roll-up, the NF 533 column arithmetic, variances |
-| `finrep.tables`, `finrep.figures` | T1–T8 and F1–F8 as pure functions |
+| `finrep.tables`, `finrep.figures` | T1–T8 and F1–F21 as pure functions |
 | `finrep.controls` | checks with receipts for the generic pipeline |
 | `finrep.project` | `finrep build -c` / `finrep report -c` drivers, provenance, WBS dictionary |
 | `finrep/notebooks/` | the three ledger reports, package data named by `[notebooks]` |

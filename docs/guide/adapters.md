@@ -13,14 +13,14 @@ Reads four flat CSV files, listed in [Editing the inputs](../howto/editing-input
 - **WBS assignment**, in order: an explicit `wbs` on the row; the purchase order's pdmbomgen spec (`po_map` → `costs.csv`
   `WBS`); the person's `team_map` rows (payroll: a person with several rows has each payroll line split across them
   by `alloc_pct`, to the cent, decision P69); the account's `default_wbs`. People who fell back to the default are
-  reported (warning F04). Non-labor rows on the default WBS are not warned about as such, so keep `po_map` and the
-  `wbs` column of the extract complete; when they land on an element with no budget, F33 lists it, and
+  reported (warning CHK04). Non-labor rows on the default WBS are not warned about as such, so keep `po_map` and the
+  `wbs` column of the extract complete; when they land on an element with no budget, CHK33 lists it, and
   `finrep build --explain-wbs CODE` shows which rule placed each row ([Getting started](getting-started.md#why-is-money-on-this-wbs-element)).
 - **People** are hashed with a per-project salt; see [Privacy](privacy.md).
 - **Full-time equivalents (FTE)** on salary rows are `hours / 173.33` (2080 h/yr ÷ 12; decision P15); employee-related
   expense (ERE, the fringe) rows carry no FTE.
 - **Encumbrances** are transactions: issue (+) and relief (−). Summing them to a date gives the open balance.
-- **Post-as-of rows** are dropped with warning F19 (an extract may run past the last closed month).
+- **Post-as-of rows** are dropped with warning CHK19 (an extract may run past the last closed month).
 - **Control totals** feed rule R2: cumulative detail per account and period must equal the system's own `cum_expense` to the cent.
 
 ```python
@@ -40,8 +40,8 @@ The original adapter, for UA's monthly financial report workbooks (one `.xlsx` p
 header signature rather than name, treats monthly sheets as posting windows and inception-to-date (ITD) sheets as
 complete by period, derives admin-account history only with evidence, and never reads names, pay rates, or position
 numbers. Its checks (R2 and R2a control sheets, R8 replay of a later ITD sheet to an earlier extract date, R9 payroll =
-the general ledger's PERS lines, W1–W3 posting windows, X1 against UA's own pivot, FA1 and F24 on facilities and
-administrative (F&A) charges, F20, ENC, PO) were verified on the first real files; the receipts are in the project's
+the general ledger's PERS lines, W1–W3 posting windows, X1 against UA's own pivot, FA1 and CHK24 on facilities and
+administrative (F&A) charges, CHK20, ENC, PO) were verified on the first real files; the receipts are in the project's
 verification log, kept with its data.
 
 It runs with `finrep build` and `finrep report` with no `-c`, exactly as before the generic pipeline existed; its code paths
@@ -72,7 +72,7 @@ recognised by its headers like a separate report, so the dump goes into the mont
 sheet and its name carries no `ME<MM><YY>` code, so the Current Account Balances report must be downloaded beside it
 (or added to it as a sheet): without it the as-of is unknown and UA1 stops the build, and R2 has nothing to reconcile.
 In the dump, Monthly Payroll Data is contained in ITD Payroll Data and Transactions Data in Transactions & Payroll Data;
-D4 reads each row once and F25 lists the two sheets as information (decision P65).
+D4 reads each row once and CHK25 lists the two sheets as information (decision P65).
 
 **Inception-to-date (decision D1).** Every report is inception-to-date, so the newest month alone supplies all detail.
 Earlier months supply their balances files, which become the control history that R2 reconciles month by month, and
@@ -87,7 +87,7 @@ the comparison UA2. There is no posting-window logic, derived history or replay,
   skipped the same way; UA0's note gives the rows.
 - Rows whose `Account Number` is not all digits (totals rows, `Filters: …` footers, titles, pasted pivots) are dropped
   and counted in UA0. Rows below a table's end whose `Account Number` *is* all digits may be data cut off by a stray
-  blank row: they are not read, and F30 lists them with their dollars.
+  blank row: they are not read, and CHK30 lists them with their dollars.
 - CSV files may be UTF-8 (with or without a byte-order mark), UTF-16 or cp1252, comma- or tab-delimited.
 - Every sheet of an `.xlsx` is tried; a sheet that is not a table is skipped. A value written once as a cell merged
   down a column (the balances file's Fiscal Year and Period Number) is read on every row it covers, as Excel shows
@@ -119,20 +119,20 @@ per frame and one `ua:<month>/<file>[:<sheet>]` entry per export.
 **Crosswalks** (module constants). Balance types: `ACTUALS (BALANCE SHEET)` and `ACTUALS` → AC, `INTERNAL ENCUMBRANCE`
 → IE, `EXTERNAL ENCUMBRANCE` → EX, and the codes AC, IE, EX themselves. Labor consolidations: `PERSONAL SERVICES`, `PERS`.
 A row with any other balance type, or a fiscal period outside 1–13, is kept out of the ledger and reported with its
-dollars (F26). Every `Category Description` is kept; those other than `EXPENSES` are reported (F27). Encumbrance
+dollars (CHK26). Every `Category Description` is kept; those other than `EXPENSES` are reported (CHK27). Encumbrance
 flag (`ENCUMBRANCE_FLAGS`): `Y`, `YES`, `O`, `OPEN` → open; `N`, `NO`, `C`, `CLOSED` → closed; any other value keeps
-the PO line out of the open purchase orders and is reported with its available balance (F26). These values are
-assumed until a real dump is read: a value F26 reports belongs in the crosswalk once UA confirms its meaning.
+the PO line out of the open purchase orders and is reported with its available balance (CHK26). These values are
+assumed until a real dump is read: a value CHK26 reports belongs in the crosswalk once UA confirms its meaning.
 
 **Duplicates across files (D4).** Within a month, a row of one stream that also appears in another export (the ITD
-payroll file repeats rows of the monthly one) is kept once and reported (F25). The result is the same whatever order
+payroll file repeats rows of the monthly one) is kept once and reported (CHK25). The result is the same whatever order
 the files are read in. An export that adds no row (each of its rows appears at least as often in another export) is
-read last, so its rows are the ones dropped; F25 lists it as information. F25 warns only when exports overlap in part.
+read last, so its rows are the ones dropped; CHK25 lists it as information. CHK25 warns only when exports overlap in part.
 
 **Copies inside one export (P71).** The data dump's sheets are several reports pasted one below another, so the same
 transaction can appear three to eight times in one sheet. Each report runs in fiscal-period order, so a new one shows
 as the period going back, or, when a report starts in the period the one above it ended in, as the date going back
-within that period. A row repeated after such a restart is a copy and is dropped. F31 reports the copies with
+within that period. A row repeated after such a restart is a copy and is dropped. CHK31 reports the copies with
 their dollars, by stream and sheet. A row repeated inside one stretch is kept, because it can be a real second
 transaction (two identical card charges in a month). A row with no fiscal period (a balance brought forward) starts
 nothing.
@@ -151,7 +151,7 @@ pre-encumbrance, `ICR Encumbrance LLPE <document>`) are listed one per document.
 balances file, it comes from the `ME<MM><YY>` month-end code in the file names, when they all agree; UA1 then warns,
 because R2 has no control total for that month. UA1 fails if a balances file covers more than one period, if any
 `ME<MM><YY>` code disagrees, if a month's as-of is unknown, or if `finrep.toml` `as_of` doesn't match. Fiscal years and
-periods are read as the workbook readers read them (`4`, `04`, `4.0`, `2,027`); anything else is F26.
+periods are read as the workbook readers read them (`4`, `04`, `4.0`, `2,027`); anything else is CHK26.
 
 **Checks.** They are added to the build's checks before waivers are applied.
 
@@ -163,18 +163,18 @@ periods are read as the workbook readers read them (`4`, `04`, `4.0`, `2,027`); 
 | R9 | GL labor lines (AC, labor consolidation) = payroll reports, per account and period up to the as-of, newest month; says so when the GL detail starts after the payroll (not inception-to-date, so R2 cannot tie) | PASS / WARN |
 | UA2 | per pair of consecutive months: changes to actuals (GL AC + payroll) per account-period through the earlier as-of | INFO |
 | PO1 | only with a PO report that has an `Encumbrance Flag`: the open orders' available balance (from the latest balances brought forward, P71) = the GL's external encumbrances (EX, issues less reliefs) per account through the as-of, newest month; also lists closed lines with money still available | PASS / WARN / INFO |
-| F31 | rows dropped as copies inside one export (a row repeated after the fiscal periods start again: reports pasted one after another), with dollars, by stream and sheet | PASS / WARN |
-| F25 | rows dropped as copies of rows in another export, with dollars, by stream and file; an export wholly contained in another is information | PASS / INFO / WARN |
-| F26 | rows outside the crosswalks, with dollars | PASS / WARN |
-| F27 | GL categories other than `EXPENSES`, with dollars | PASS / INFO |
-| F30 | rows with an account number below a table's end (after a blank row not followed by the header), not read, with dollars | PASS / WARN |
-| FA1 / F24 | only with a line-description column: F&A lines (object 7950) recompute from `CHG <rate>% ON <obj> (<n>) <base>` at the `[[indirect]]` rate; F24 lists F&A charged on bases whose `object_codes.fa_base` is not True. Otherwise FA1 is INFO "not run" | PASS / WARN / INFO |
+| CHK31 | rows dropped as copies inside one export (a row repeated after the fiscal periods start again: reports pasted one after another), with dollars, by stream and sheet | PASS / WARN |
+| CHK25 | rows dropped as copies of rows in another export, with dollars, by stream and file; an export wholly contained in another is information | PASS / INFO / WARN |
+| CHK26 | rows outside the crosswalks, with dollars | PASS / WARN |
+| CHK27 | GL categories other than `EXPENSES`, with dollars | PASS / INFO |
+| CHK30 | rows with an account number below a table's end (after a blank row not followed by the header), not read, with dollars | PASS / WARN |
+| FA1 / CHK24 | only with a line-description column: F&A lines (object 7950) recompute from `CHG <rate>% ON <obj> (<n>) <base>` at the `[[indirect]]` rate; CHK24 lists F&A charged on bases whose `object_codes.fa_base` is not True. Otherwise FA1 is INFO "not run" | PASS / WARN / INFO |
 | PRIV | the columns dropped at read time | PASS |
 
 The generic R2 then reconciles the newest month's detail to every month's balances file.
 
 **Open questions and the defaults in force** (the plan's decisions P57, P65 and P66): the data dump's general ledger
-has the line description (`Description`, the first of two columns of that name, confirmed by Ed), so FA1 and F24 run
+has the line description (`Description`, the first of two columns of that name, confirmed by Ed), so FA1 and CHK24 run
 on it; every sheet of the dump is inception-to-date (confirmed); labor categories still come from `team_map`, although
 the dump's payroll carries `ABOR Code Description`; the reports may carry descriptions or codes, and the crosswalks take
 both; the dump's PO Data has an `Encumbrance Flag`, which gives the open purchase orders (PO1, the cost report's open-PO
@@ -215,10 +215,10 @@ Then set `team_map = "team_map.csv"` in `[paths]` and check the join with `finre
 
 ### Finding the people `team_map` misses
 
-Warning F04 counts the people paid but not placed on the WBS; `tools/unmapped_staff.py` names them, so `team_map` can
+Warning CHK04 counts the people paid but not placed on the WBS; `tools/unmapped_staff.py` names them, so `team_map` can
 be fixed in one pass (decision P74). It reads the accounting data as the build does (`finrep.project.read_accounting`:
 the adapter, then `[filter] accounts`), takes the people from `finrep.ledger.unmapped_people` (the build's own join, so
-the list is exactly what F04 counts) and looks up each Employee Id's name in payroll exports or a `staff_ids.csv`:
+the list is exactly what CHK04 counts) and looks up each Employee Id's name in payroll exports or a `staff_ids.csv`:
 
 ```bash
 python tools/unmapped_staff.py project/finrep.toml          # names from data/staff_ids.csv and the as-of month's reports
@@ -227,7 +227,7 @@ python tools/unmapped_staff.py project/finrep.toml --add  # also append the draf
 ```
 
 ```
-INSTR, as of Oct 2026: 3 of 70 people in the payroll are not mapped (F04): 24 payroll lines, $45,588.00 in all, ...
+INSTR, as of Oct 2026: 3 of 70 people in the payroll are not mapped (CHK04): 24 payroll lines, $45,588.00 in all, ...
 names from: ME1026_ITD_Payroll_with_SET.csv
 
 person_id  name             reason                                                       accounts  months               lines  hours

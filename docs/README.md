@@ -16,7 +16,7 @@ One [**monthly cost report**](example/ledger_cost_report.html ':ignore') in two 
 
 | Part | Who reads it | What it answers |
 |---|---|---|
-| **A. At a glance** (one page) | performer and customer management | Will it cost more than planned? Where is the variance, and why? Is it funded? What decisions are needed this month? |
+| **A. At a glance** (one page) | performer and customer management | Will it cost more than planned? Has the estimate moved since last month, and what moved it? Where is the variance, and why? Is it funded, and through which month? What decisions are needed this month? |
 | **B–J. The detail** | the customer's financial management office and the project office | What did the project spend this month and to date, by element of cost and by work element? What will the rest cost, and when? Every variance with its explanation, the hardware by specification, the workforce, and the data-quality ledger. |
 
 A second page, [**Budget by WBS**](example/ledger_budget_report.html ':ignore'), lists the complete budget by work
@@ -74,4 +74,6 @@ structure works whether the funding is federal, private, or internal.
 The work breakdown structure uses the NASA standard Level 2 elements (NPR 7120.5) with MIL-STD-881 payload elements
 beneath them. Data-reliability practice follows GAO-20-283G. The controls follow the GAO Green Book. Published labor
 figures use small-cell suppression (FCSM Statistical Policy Working Paper 22) so that no individual's pay can be
-inferred. The design decisions are in the [decision log](development/decisions.md).
+inferred. The design decisions are in the [decision log](development/decisions.md). The
+[cost-control feature matrix](development/feature-matrix.md) sets the report against wider cost-control practice and
+ranks the additions proposed next.

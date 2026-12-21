@@ -19,7 +19,7 @@ Rules implemented here
   the cost model still expects, but never less than what is already on order (open purchase
   orders become cost when invoiced). It is phased into the `Need By` month (or the month after
   the as-of date if that is already past); a `Note` containing `[closed]` zeroes the
-  remainder. A spec whose `actual + encumbered` already exceeds `Best` is warning F23: the
+  remainder. A spec whose `actual + encumbered` already exceeds `Best` is warning CHK23: the
   WAG/ROM/Quote in `costs.csv` is stale and the budget repository should update it.
 * The WAG/ROM/Quote maturity travels to the report as *estimate confidence* (T5, F5).
 
@@ -127,7 +127,7 @@ Per-spec actuals, open encumbrance and remaining estimate-to-complete (T5).
 
 **Returns**
 
-- **pandas.DataFrame**: `spec, wbs, eoc, maturity, best, actual, encumbered, remaining, need_by, in_bom, closed, vendor, note, over_best`. `remaining` is `max(best - actual, encumbered)`, 0 for closed specs, the open encumbrance for uncosted specs that have one and NaN otherwise (never 0; warning F14). `over_best` (F23) flags `actual + encumbered > best`.
+- **pandas.DataFrame**: `spec, wbs, eoc, maturity, best, actual, encumbered, remaining, need_by, in_bom, closed, vendor, note, over_best`. `remaining` is `max(best - actual, encumbered)`, 0 for closed specs, the open encumbrance for uncosted specs that have one and NaN otherwise (never 0; warning CHK14). `over_best` (CHK23) flags `actual + encumbered > best`.
 
 ### parse_money
 

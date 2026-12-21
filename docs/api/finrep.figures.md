@@ -1,6 +1,6 @@
 # `finrep.figures`
 
-Figures F1-F15 as Vega-Altair charts (plan §2.2), following the dataviz method.
+Figures F1-F21 as Vega-Altair charts (plan §2.2), following the dataviz method.
 
 Conventions (from the dataviz skill's reference palette, validated for colour-vision deficiency):
 one axis per chart (never a dual axis); categorical hues assigned in **fixed slots** (an element
@@ -21,7 +21,13 @@ render them offline through `vega_bundle_html` and `embed_html`.
 | [`f12_risk_spaghetti`](#f12_risk_spaghetti) | F12/F13: cumulative cost per Monte Carlo trial, one thin line per trial and curve. |
 | [`f14_eac_distribution`](#f14_eac_distribution) | F14: the estimate at completion over all trials as a cumulative probability. |
 | [`f15_risk_ranges`](#f15_risk_ranges) | F15: each labor WBS group and hardware spec's risk range, ordered by variance share. |
+| [`f16_eac_trend`](#f16_eac_trend) | F16: the estimate at completion, the budget and the funding in every report so far. |
+| [`f17_eac_bridge`](#f17_eac_bridge) | F17: what moved the estimate at completion since the report before, as a waterfall. |
+| [`f18_funding_runway`](#f18_funding_runway) | F18: cumulative cost against cumulative funding by month, and where the funding runs out. |
+| [`f19_variance_heatmap`](#f19_variance_heatmap) | F19: cumulative variance against plan per work element and month, as a heat map. |
 | [`f1_scurve`](#f1_scurve) | F1: cumulative S-curve of the total, with its five parts beneath it. |
+| [`f20_reserve`](#f20_reserve) | F20: the reserve beside the open liens and threats, as three bars on one dollar axis. |
+| [`f21_reserve_trend`](#f21_reserve_trend) | F21: the reserve, what is left of it unencumbered, and the liens and threats, by report. |
 | [`f2_monthly_eoc`](#f2_monthly_eoc) | F2: monthly cost by element of cost. |
 | [`f3_overall`](#f3_overall) | F3: all teams together: FTE-months charged and headcount by month. |
 | [`f4_teams`](#f4_teams) | F4: FTE-months charged per team, every team on one full-width chart. |
@@ -47,6 +53,8 @@ render them offline through `vega_bundle_html` and `embed_html`.
 - `MATURITY_COLOR` = `{'Quote': '#257de0', 'ROM': '#00b894', 'WAG': '#f2a600', 'uncosted': '#b8bcc2'}`
 - `RISK_COLOR` = `{'Labor': '#6a4ce2', 'Hardware': '#f2a600', 'Total': '#257de0'}`
 - `REALIZED_COLOR` = `{'Labor': '#4c37a3', 'Hardware': '#ae7800', 'Total': '#1b5aa1'}`
+- `RESERVE_PARTS` = `['Reserve', 'Lien, encumbered', 'Lien, not encumbered', 'Threat']`
+- `RESERVE_COLORS` = `['#257de0', '#6a4ce2', '#f2a600', '#f47230']`
 
 ### embed_html
 
@@ -106,7 +114,7 @@ the budget and funding as dashed rules (F13).
 ### f14_eac_distribution
 
 ```python
-finrep.figures.f14_eac_distribution(eac, point: 'float', budget: 'float', funding: 'float | None' = None, realized: 'float | None' = None)
+finrep.figures.f14_eac_distribution(eac, point: 'float', budget: 'float', funding: 'float | None' = None, realized: 'float | None' = None, initial: 'tuple[str, float] | None' = None, initial_curve: 'pd.DataFrame | None' = None)
 ```
 
 F14: the estimate at completion over all trials as a cumulative probability.
@@ -116,6 +124,10 @@ The S-curve of confidence.
 Each vertical rule (point estimate, budget, funding, and the EAC with every uncertainty
 realized at its stated upside when `realized` is given) is labelled with the share of
 trials at or below it: the confidence that the project finishes within that amount.
+`initial` is `(report, eac)`, the first report in the history and its estimate at
+completion (`finrep.history.initial_projection`), drawn as one more rule.
+`initial_curve` is that report's own distribution, `eac, p`
+(`finrep.history.initial_distribution`), drawn as a dotted curve named at its top.
 
 ### f15_risk_ranges
 
@@ -128,10 +140,81 @@ F15: each labor WBS group and hardware spec's risk range, ordered by variance sh
 P16-P84 range (bar), P50 (tick), point estimate (dot) and, when `groups` has a
 `realized` column, the group with every uncertainty realized (hollow diamond).
 
+### f16_eac_trend
+
+```python
+finrep.figures.f16_eac_trend(trend: 'pd.DataFrame')
+```
+
+F16: the estimate at completion, the budget and the funding in every report so far.
+
+One point per report month (`finrep.history.trend`). The scale does not start at zero:
+the chart is read for movement, and the three series sit close together.
+
+**Parameters**
+
+- **trend** (*pandas.DataFrame*): `report, eac, budget, funding` per report, in report order.
+
+### f17_eac_bridge
+
+```python
+finrep.figures.f17_eac_bridge(steps: 'pd.DataFrame')
+```
+
+F17: what moved the estimate at completion since the report before, as a waterfall.
+
+The first and last rows of `finrep.history.bridge` are drawn as ticks (the two
+estimates) and each step between them as a floating bar from `start` to `end`, an
+increase in the overrun colour and a decrease in the underrun colour, with its amount.
+The scale does not start at zero, so the steps stay legible beside the estimates.
+
+**Parameters**
+
+- **steps** (*pandas.DataFrame*): `finrep.history.bridge` output with at least two rows.
+
+### f18_funding_runway
+
+```python
+finrep.figures.f18_funding_runway(runway: 'pd.DataFrame', summary: 'dict', project)
+```
+
+F18: cumulative cost against cumulative funding by month, and where the funding runs out.
+
+Cost is solid through the as-of month and dashed for the forecast; the run rate of the last
+closed months is a second dashed line from the as-of month; the funding is a step line that
+rises in the month each increment becomes available. A ring marks the first month the
+forecast exceeds the funding.
+
+**Parameters**
+
+- **runway** (*pandas.DataFrame*): The monthly frame of `finrep.tables.funding_runway`.
+- **summary** (*dict*): Its summary (`short_month` places the ring).
+- **project** (*Project*)
+
+### f19_variance_heatmap
+
+```python
+finrep.figures.f19_variance_heatmap(variance: 'pd.DataFrame', project, cap: 'float' = 25.0)
+```
+
+F19: cumulative variance against plan per work element and month, as a heat map.
+
+One cell per element and month, coloured on a diverging scale by the variance as a percentage
+of the element's budget: the overrun colour below zero, the underrun colour above, neutral
+at zero. The scale is symmetric and stops at `cap` percent (larger values take the end
+colour), so one extreme element does not wash out the rest. Cells of an element with no
+budget are grey. Months right of the as-of rule use the forecast.
+
+**Parameters**
+
+- **variance** (*pandas.DataFrame*): `finrep.tables.variance_by_month` output.
+- **project** (*Project*)
+- **cap** (*float, optional*): The percentage at which the colour scale saturates.
+
 ### f1_scurve
 
 ```python
-finrep.figures.f1_scurve(monthly: 'pd.DataFrame', project, budget: 'float | None' = None, title: 'str | None' = None)
+finrep.figures.f1_scurve(monthly: 'pd.DataFrame', project, budget: 'float | None' = None, title: 'str | None' = None, initial: 'tuple[str, pd.DataFrame] | None' = None)
 ```
 
 F1: cumulative S-curve of the total, with its five parts beneath it.
@@ -149,6 +232,34 @@ completion.
 - **project** (*Project*)
 - **budget** (*float, optional*): Current budget (planned at completion), drawn as a dashed rule.
 - **title** (*str, optional*)
+- **initial** (*tuple, optional*): `finrep.history.initial_projection` output, `(report, curve)`: the cumulative cost curve of the first report in the history, drawn as a dotted line of its own, named at its end with that report's month and estimate at completion.
+
+### f20_reserve
+
+```python
+finrep.figures.f20_reserve(status: 'dict')
+```
+
+F20: the reserve beside the open liens and threats, as three bars on one dollar axis.
+
+The liens bar is stacked: the part already encumbered (a hold placed against the reserve),
+then the rest. A lien bar longer than the reserve bar is a reserve that will not cover them.
+
+**Parameters**
+
+- **status** (*dict*): `finrep.reserve.status` output.
+
+### f21_reserve_trend
+
+```python
+finrep.figures.f21_reserve_trend(trend: 'pd.DataFrame')
+```
+
+F21: the reserve, what is left of it unencumbered, and the liens and threats, by report.
+
+**Parameters**
+
+- **trend** (*pandas.DataFrame*): `finrep.history.trend` output; reports with no reserve figures are left out.
 
 ### f2_monthly_eoc
 

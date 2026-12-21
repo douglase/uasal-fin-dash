@@ -55,7 +55,7 @@ complete, the estimate at completion printed at its end, the budget (9b) as a ti
 elements are laid out as NASA Form 533M, columns 7a to 10.
 
 The drivers, each with a remark in `narratives.csv`: the electrographic detector (a WAG of $120,000 that has already cost
-$135,000 with $45,000 more on order, flagged F23 as a stale estimate), the optics (an $85,000 ROM that ran to $105,500 after a
+$135,000 with $45,000 more on order, flagged CHK23 as a stale estimate), the optics (an $85,000 ROM that ran to $105,500 after a
 refigure), partly offset by instrument integration and test running under plan. CR-02, a Skylab reflight study, is under consideration and
 listed but not counted. One December travel voucher was keyed to January by the accounting office: the December control
 total therefore differs from the detail by $1,860 and check R2 fails for that account-period: a *waivable* failure, listed
@@ -65,7 +65,7 @@ first. `waivers.csv` carries an approved waiver for it that applies only with wa
 
 `finrep build -c examples/carruthers/finrep.toml --explain-wbs 5.1.3` lists every row on Thermal Control and how it got
 there: a $4,500 hardware remainder from `costs.csv` spec `RFQ-THERMAL-001` and $270 of G&A on it, against a $4,770
-budget from `baseline.csv`. Check F33, which lists elements that carry cost but no budget, passes on the example; the tests
+budget from `baseline.csv`. Check CHK33, which lists elements that carry cost but no budget, passes on the example; the tests
 blank the `wbs` column on one account's rows to see it fire.
 
 ## Trying the labor run rate
@@ -73,8 +73,8 @@ blank the `wbs` column on one account's rows to see it fire.
 `finrep.toml` carries a commented-out `[forecast]` table. With `labor = "run_rate"` the labor forecast is no longer
 `labor_forecast.csv` but the average of the last three closed months, October to December 1971 ($18,051 a month of
 salary and $2,527 of fringe, 11.93 FTE), held for the nine months to September 1972: $185,206 before indirect, against
-$101,641 from the staffing plan. Check F32 (information) gives those numbers. With indirect on top, the estimate at
-completion rises to $1,341,144, the variance at completion to −$163,102, and the FY1973 funding shortfall (F16) to
+$101,641 from the staffing plan. Check CHK32 (information) gives those numbers. With indirect on top, the estimate at
+completion rises to $1,341,144, the variance at completion to −$163,102, and the FY1973 funding shortfall (check CHK16) to
 $191,144. The staffing plan winds the team down after delivery; a run rate cannot, which is why it is a cross-check
 and not the forecast here.
 
@@ -91,7 +91,7 @@ labor, the data reduction.
 ## What the example does not show
 
 The example reads the generic ledger extracts, so the University of Arizona adapters' features do not appear in it:
-copies inside a UA Analytics export (F31), the open-purchase-order list one row per order with its F&A, and check PO1
+copies inside a UA Analytics export (CHK31), the open-purchase-order list one row per order with its F&A, and check PO1
 are exercised by synthetic tests (`tests/test_ua_analytics.py`, `tests/ua_synth.py`) instead. Nor does it start from a
 routing workbook; that conversion is a design record kept with the project's data.
 
@@ -109,6 +109,9 @@ routing workbook; that conversion is a design record kept with the project's dat
 | `po_map.csv`, `narratives.csv`, `waivers.csv` | purchase orders → specs; variance remarks; an approved waiver (applied only with waivers on) |
 | `budget/` | pdmbomgen's own Carruthers FUVC tables (`fuvc_pdmout.csv`, `specs.csv`, `bomgen.toml`, `costs.csv`; upstream commit in `UPSTREAM_COMMIT.txt`) with `WBS`, `EOC`, and `Need By` added to `costs.csv` and one cost-only row, `RFQ-FILTER-001` (corrector plates not yet in the CAD export) |
 | `data/` | the generated ledger: 478 transactions, 1,106 payroll lines (553 salary, 553 fringe), 19 commitment events, 72 control rows |
+| `liens.csv` | four liens and three threats against the `[reserve]` of $45,000; two liens were realized and closed in November 1971 ([Reserve, liens and threats](reserve.md)) |
+| `history/` | the report history: one snapshot per report, July to December 1971 ([Report history](history.md)). December's is written by the build |
+| `make_history.py` | writes the five earlier snapshots by building the example as of each earlier month, with labor forecast at the planned FTE and the purchase orders open that month (a test asserts the committed files are byte-identical) |
 | `make_data.py` | the deterministic generator (fixed seed; a test asserts the committed files are byte-identical) |
 | `README.md` | a short pointer to this page |
 

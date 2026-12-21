@@ -49,7 +49,7 @@ class CheckResult:
     check_id : str
         Unique id, ``rule`` plus a scope, e.g. ``"R2:JO-7120-03:197206"``.
     rule : str
-        The rule family (``R2``, ``F16``, ...).
+        The rule family (``R2``, ``CHK16``, ...).
     title, summary : str
         What the check proves and what it found, in words with numbers.
     status : str
@@ -153,7 +153,7 @@ def check_control_vs_detail(asm: Assembly) -> list[CheckResult]:
 
     For a snapshot without its own ITD GL sheet, the detail is the LATER ITD sheet replayed to
     this snapshot's extract date (R8: consistency between consecutive snapshots). Accounts
-    with derived pre-window history (F22) are shown separately: they match by construction.
+    with derived pre-window history (CHK22) are shown separately: they match by construction.
     """
     out = []
     derived_accts = (
@@ -169,7 +169,7 @@ def check_control_vs_detail(asm: Assembly) -> list[CheckResult]:
         t["detail"] = det.reindex(t.index).fillna(0.0).round(2)
         t["diff"] = (t["detail"] - t["control"]).round(2)
         t["basis"] = [
-            "derived pre-window F&A (F22)"
+            "derived pre-window F&A (CHK22)"
             if a in derived_accts
             else ("own ITD sheet" if "itd" in s.gl else "later ITD sheet replayed to extract date")
             for a in t.index
@@ -368,7 +368,7 @@ def check_r9(asm: Assembly) -> list[CheckResult]:
 
 
 def check_f20(asm: Assembly) -> list[CheckResult]:
-    """F20: the payroll sheets' two ``Account Number`` columns (E and AA) agree (Q8 guard).
+    """CHK20: the payroll sheets' two ``Account Number`` columns (E and AA) agree (Q8 guard).
 
     Only rows from sheets that carry the second column are compared. When no payroll sheet has
     it the check is INFO "not applicable": a missing column is not a mismatch.
@@ -388,8 +388,8 @@ def check_f20(asm: Assembly) -> list[CheckResult]:
     if not n:
         return [
             CheckResult(
-                "F20",
-                "F20",
+                "CHK20",
+                "CHK20",
                 title,
                 "INFO",
                 "not applicable: no payroll sheet has a second "
@@ -401,8 +401,8 @@ def check_f20(asm: Assembly) -> list[CheckResult]:
     )
     return [
         CheckResult(
-            "F20",
-            "F20",
+            "CHK20",
+            "CHK20",
             title,
             "PASS" if bad == 0 else "WARN",
             f"{bad} of {n:,} payroll rows differ{note}",
@@ -452,8 +452,8 @@ def check_fa(asm: Assembly, object_codes: pd.DataFrame, fa_rate: float) -> list[
         t["capital_class"] = t["base_object"].map(oc["capital_class"]).fillna("")
     res.append(
         CheckResult(
-            "F24",
-            "F24",
+            "CHK24",
+            "CHK24",
             "F&A charged on bases the seed excludes (A1-A3)",
             "WARN" if len(t) else "PASS",
             (

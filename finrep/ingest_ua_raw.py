@@ -75,7 +75,7 @@ def load_ua_analytics_export(
     3. dtype=str for all ID/code columns; exclude FORBIDDEN_HEADERS via usecols.
     4. Stop at first blank row where configured (SOBO pasted pivots).
     5. Periods: keep fiscal_year/fiscal_period; P13 and PO 'BB' per decision P11.
-    6. Labor: assert Account Number col E == col AA, else F20 (open Q8).
+    6. Labor: assert Account Number col E == col AA, else CHK20 (open Q8).
     7. GL: drop Consolidation PERS rows (labor comes from labor stream, R9).
     8. Encumbrance: detect layout by column set (July Open/Closed/Outstanding vs
        Sept Available/Liquidated); only the former feeds T1 (decision P15).

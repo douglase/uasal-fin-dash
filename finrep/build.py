@@ -131,8 +131,8 @@ def build(
     below = [(s.path.name[:9], i.name, i.n_below) for s in snaps for i in s.infos if i.n_below]
     results.append(
         C.CheckResult(
-            "F08",
-            "F08",
+            "CHK08",
+            "CHK08",
             "Presentation content not ingested (pivots, pasted tables)",
             "INFO",
             f"{len(ignored)} pivot/summary sheets used as cross-checks only; "
@@ -158,8 +158,8 @@ def build(
     d = asm.dropped_post_asof
     results.append(
         C.CheckResult(
-            "F19",
-            "F19",
+            "CHK19",
+            "CHK19",
             "Rows after the report as-of dropped",
             "INFO" if len(d) else "PASS",
             "; ".join(
@@ -176,8 +176,8 @@ def build(
     )
     results.append(
         C.CheckResult(
-            "F09",
-            "F09",
+            "CHK09",
+            "CHK09",
             "Prior-period changes between snapshots",
             "WARN" if len(asm.adjustments) else "PASS",
             f"{len(asm.adjustments)} (account, object code, period) differences",
@@ -187,8 +187,8 @@ def build(
     dv = asm.derived
     results.append(
         C.CheckResult(
-            "F22",
-            "F22",
+            "CHK22",
+            "CHK22",
             "Pre-window history derived from a verified control total",
             ("WARN" if len(dv) and dv["accepted"].all() else "FAIL") if len(dv) else "PASS",
             "accounts with no ITD GL detail: residual (control − detail) accepted only when it "
@@ -196,11 +196,11 @@ def build(
             dv.drop(columns=["snapshot"]) if len(dv) else None,
         )
     )
-    f04 = warn["F04"]
+    f04 = warn["CHK04"]
     results.append(
         C.CheckResult(
-            "F04",
-            "F04",
+            "CHK04",
+            "CHK04",
             "People in payroll not in team_map",
             "WARN" if len(f04) else "PASS",
             f"{int(f04['people'].sum()) if len(f04) else 0} person-account pairs fall back to the "
@@ -208,13 +208,13 @@ def build(
             f04,
         )
     )
-    for code in ("F01", "F02"):
+    for code in ("CHK01", "CHK02"):
         w = warn[code]
         results.append(
             C.CheckResult(
                 code,
                 code,
-                {"F01": "Unmapped object codes", "F02": "Unmapped accounts"}[code],
+                {"CHK01": "Unmapped object codes", "CHK02": "Unmapped accounts"}[code],
                 "WARN" if len(w) else "PASS",
                 f"{len(w)} unmapped",
                 w if len(w) else None,

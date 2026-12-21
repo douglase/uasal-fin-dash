@@ -7,6 +7,30 @@ Dates are ISO; decision ids (`P<n>`) refer to the [decision log](docs/developmen
 
 ### New Features
 
+- **The report remembers** (decisions P81, P82). With `history = "history"` under `[paths]`, each successful
+  `finrep build -c` writes a small snapshot, `history/<YYYY-MM>.csv`, to be committed with the project's data; see
+  the guide page *Report history and trend*. The monthly cost report gains:
+  - chart **F16**, the estimate at completion, budget and funding report by report, and chart **F17**, a waterfall
+    of what moved the estimate since the last report (`finrep.history`);
+  - the **initial projection**: the first report's cumulative cost curve, dotted, on F1, and its estimate marked on
+    F14 of the cost-risk page;
+  - chart **F18**, the funding runway by month, with a *Funded through* tile; `funding.csv` takes an optional
+    `available_from` column (`finrep.tables.funding_runway`);
+  - chart **F19**, a heat map of cumulative variance by work element and month
+    (`finrep.tables.variance_by_month`).
+
+  - **Liens and threats against the reserve** (decision P85): `liens.csv` and `[reserve] amount` give section K of
+    the cost report, with chart **F20** (the reserve beside the open liens and threats), chart **F21** (their
+    trend) and check **CHK34**. The terms are the NASA Project Planning and Control Handbook's, quoted in the
+    guide page *Reserve, liens and threats* (`finrep.reserve`).
+  - The first report's own **probability curve on F14**: each snapshot now keeps the cost-risk distribution of the
+    estimate (decision P86).
+
+  The data-repository template sets the `history` key, and its `scripts/build_reports.sh` commits the month's
+  snapshot from the default branch when `HISTORY_PUSH_TOKEN` is set. An existing data repository needs the key and
+  `scripts/update_from_template.sh` for the trend; F18 and F19 need neither.
+- The documentation has a **cost-control feature matrix** (`docs/development/feature-matrix.md`): what cost-control
+  practice asks for, what finrep does about it, and a ranked proposal of additions (decision P80).
 - The code is published at `douglase/uasal-fin-dash`, formatted and linted with ruff (PEP 8 at 99 columns,
   numpydoc docstrings), with a `lint` job and a 90% coverage floor in CI (decision P79).
 - Every cost-risk chart carries the **all uncertainties realized** curve: each item at its point estimate plus its
@@ -21,7 +45,7 @@ Dates are ISO; decision ids (`P<n>`) refer to the [decision log](docs/developmen
   waivers in its own data repository; without it the checkout's `inputs/` is read as before. The UA workbook report
   notebook is `notebooks/ua_workbook_report.ipynb`.
 
-- `tools/unmapped_staff.py project/finrep.toml` lists the people warning F04 counts (paid, but not placed on the
+- `tools/unmapped_staff.py project/finrep.toml` lists the people warning CHK04 counts (paid, but not placed on the
   WBS by `team_map`) with their Employee Id and the name the payroll exports or `staff_ids.csv` give for it, why the
   join missed (not in `team_map`, no `wbs` there, or the id spelt differently), their accounts, months, lines and
   hours, and drafts the `team_map` rows to add, without names; `--add` appends them to the project's (git-ignored)
@@ -34,12 +58,12 @@ Dates are ISO; decision ids (`P<n>`) refer to the [decision log](docs/developmen
   forecast and budget row on it or below it, grouped by account and by how the row got its WBS (the row's own `wbs`,
   a `po_map` order's `costs.csv` spec, the person's `team_map` row, the account's `default_wbs`, or the forecast or
   budget file), with dollars, object codes and orders, and the accounts whose `default_wbs` points there. New check
-  F33 (warning) lists every WBS element that carries cost but has no budget. `fact_cost.csv` is unchanged
+  CHK33 (warning) lists every WBS element that carries cost but has no budget. `fact_cost.csv` is unchanged
   (`finrep.diagnose.wbs_lines`, `finrep.diagnose.wbs_placement`, `finrep.ledger.WBS_RULES`; decision P76).
 
 - `[forecast] labor = "run_rate"` in `finrep.toml` forecasts labor at the run rate in place of `labor_forecast.csv`:
   the average labor of the last three closed months (`run_rate_months` sets another number), per person, account,
-  WBS and element of cost, held every month to `period_end`, with indirect cost added as before. Check F32
+  WBS and element of cost, held every month to `period_end`, with indirect cost added as before. Check CHK32
   (information) gives the months averaged, the monthly cost, the FTE and the total beside the detailed forecast's,
   and the report banner says the run rate is in use. Without `[forecast]`, the labor forecast is as before
   (`finrep.forecast.labor_run_rate`; decision P75).
@@ -83,7 +107,7 @@ Dates are ISO; decision ids (`P<n>`) refer to the [decision log](docs/developmen
   Sheets that repeat the header below a blank row (one block per account) are read whole (decision P65).
 - Open purchase orders from the dump's PO Data `Encumbrance Flag`: `out/tables/open_pos.csv`, a list of the largest
   open orders in the cost report's section B, and check PO1, which ties their available balance to the general
-  ledger's external encumbrances per account. Flag values outside the crosswalk are reported with their dollars (F26;
+  ledger's external encumbrances per account. Flag values outside the crosswalk are reported with their dollars (CHK26;
   decision P66).
 
 - finrep runs as an installed library, so a project's data can live in its own (private) repository and its CI can
@@ -98,12 +122,12 @@ Dates are ISO; decision ids (`P<n>`) refer to the [decision log](docs/developmen
   The job refuses to run without the `FINREP_SALT` variable. New guide page *Public code, private data* (decision P62).
 - `[filter] accounts` in `finrep.toml` limits a report to the listed Account Numbers: every other account's rows are
   left out as soon as the accounting data is read, so every table, figure and check covers only the listed accounts.
-  Warning F28 names each account left out with its rows and dollars; R11 (non-waivable) stops the build when a
+  Warning CHK28 names each account left out with its rows and dollars; R11 (non-waivable) stops the build when a
   listed account has no data. The report banner and `checks.md` name the accounts (decision P60).
 - Generic ledger pipeline: `finrep build -c project/finrep.toml` reads four flat accounting extracts (`finrep.ledger`),
   the project's planning tables (`finrep.config`) and a pdmbomgen budget (`finrep.pdmbom`), adds labor, non-labor,
   hardware and indirect estimates to complete and the baseline/change plan (`finrep.forecast`), assembles `fact_cost`
-  (`finrep.model`), runs checks R1, R2, R3, R4, R6, R10, F16 and warnings F01–F23 with receipts (`finrep.controls`) and
+  (`finrep.model`), runs checks R1, R2, R3, R4, R6, R10, CHK16 and warnings CHK01–CHK23 with receipts (`finrep.controls`) and
   writes `out/`. The University of Arizona workbook pipeline is untouched and still runs without `-c`.
 - NF 533 column arithmetic (NF 533M columns 7a–10), time-phased ETC (533Q), threshold variances with narratives, and the
   reconciliation of changes, as pure functions (`finrep.tables`); figures F1–F8 as Vega-Altair charts following the dataviz
@@ -115,7 +139,7 @@ Dates are ISO; decision ids (`P<n>`) refer to the [decision log](docs/developmen
 - `finrep check -c` (load and validate) and `finrep wbs-doc -c` (generated WBS dictionary, plan step 7).
 - pdmbomgen bridge (plan M4): `WBS`, `EOC`, `Need By` pass-through columns in `costs.csv`; Best recomputed; R6 against
   pdmbomgen's own roll-up through its API; cost-only specs carried and excluded (P30); remaining never below open orders;
-  stale-estimate warning F23.
+  stale-estimate warning CHK23.
 - Worked example `examples/carruthers/`: NRL's Apollo 16 Far Ultraviolet Camera/Spectrograph as performer-to-NASA project,
   reported as of December 1971, with a deterministic synthetic ledger (`make_data.py`), pdmbomgen's Carruthers budget tables,
   narratives, a waived data-quality finding and a funding shortfall.
@@ -159,10 +183,14 @@ Dates are ISO; decision ids (`P<n>`) refer to the [decision log](docs/developmen
 - UA Analytics adapter (`finrep.ua_analytics`, decisions P57–P58): with `[project] adapter = "ua_analytics"` and
   `[paths] ua_reports`, `finrep build -c` reads the raw UA Analytics month-end reports, as downloaded, into the generic
   pipeline. Every report is treated as inception-to-date, and each month's balances file is a control total for R2.
-  New checks: UA0 (inventory), UA1 (the as-of agrees; non-waivable), BAL1, R9, UA2, F25–F27, FA1/F24 and PRIV. See
+  New checks: UA0 (inventory), UA1 (the as-of agrees; non-waivable), BAL1, R9, UA2, CHK25–CHK27, FA1/CHK24 and PRIV. See
   *Ingestion adapters* in the user guide.
 
 ### API Changes
+
+- **Check ids `Fnn` are now `CHKnn`** (same numbers: `F16` is `CHK16`), so they no longer share a prefix with the
+  report's figures F1 to F19. `checks.md`, `checks.json`, T8 and the console change accordingly, in both pipelines;
+  anything that reads `check_id` or `rule` from `checks.json` must follow (decision P84).
 
 - T1, T2 and every `finrep.model.columns_533` table now have NASA Form 533M's columns with the form's definitions:
   `COLS_533` is `7a 7b 7c 7d 8a 8b 8c 9a 9b 10`. 8b is the month after 8a (was: the rest of the reporting fiscal
@@ -213,7 +241,7 @@ Dates are ISO; decision ids (`P<n>`) refer to the [decision log](docs/developmen
 - UA Analytics adapter: a transaction that one export lists more than once, because the sheet is several reports
   pasted one below another (as in the data dump), is now counted once. A copy is a row repeated after the fiscal
   periods start again. Rows repeated within one stretch are still kept as separate transactions. The dropped copies
-  are reported with their dollars by the new check F31. The open-PO list and PO1 now start from each fiscal year's
+  are reported with their dollars by the new check CHK31. The open-PO list and PO1 now start from each fiscal year's
   balances brought forward (the PO report's rows with no period) and add that year's rows, instead of adding every
   year's rows on top of them. Before this, the dump's totals were several times too high (decision P71).
   A pasted report that starts in the period the one above it ended in is also caught, by the date going back
@@ -226,11 +254,11 @@ Dates are ISO; decision ids (`P<n>`) refer to the [decision log](docs/developmen
   detail and which folder needs its Current Account Balances report, and skips the misleading `finrep.toml` comparison.
 - `finrep.ua_analytics` stopped reading a sheet at its first blank row, so a second block of data below a blank row
   (as in the data dump) was dropped and only counted in UA0. A repeated header now starts another block, and rows
-  with an account number below a table's end are reported with their dollars (warning F30).
+  with an account number below a table's end are reported with their dollars (warning CHK30).
 - `finrep report -c` rendered whatever `out/` held, so after adding `[filter] accounts` without rebuilding the report
   still showed every account. `finrep build -c` now records a fingerprint of the build settings in `out/meta.json`, and
   `finrep report -c` stops with the command to run when `out/` is missing or was built from other settings (an edit to
-  `[notebooks]` or `[nav]` needs no rebuild). Warning F29 names a top-level table that finrep does not read, such as a
+  `[notebooks]` or `[nav]` needs no rebuild). Warning CHK29 names a top-level table that finrep does not read, such as a
   misspelt `[filters]`, with the table it probably meant (decision P64).
 
 - A project with no pdmbomgen `[budget]`, or with no forecast rows yet, no longer stops the build with a traceback: it
@@ -280,7 +308,7 @@ Dates are ISO; decision ids (`P<n>`) refer to the [decision log](docs/developmen
   cells read from the sheet XML) and stores only the columns a reader uses (`READ_COLUMNS`): the data dump's
   200,000 rows read in about 50 s and 350 MB, where loading the whole workbook took an estimated 3 GB.
   `ERE Rate` and `Earning Description` are dropped at read time and listed in PRIV.
-- F25 is information, not a warning, when an export adds no row of its own (a monthly sheet beside the
+- CHK25 is information, not a warning, when an export adds no row of its own (a monthly sheet beside the
   inception-to-date one); it warns only on a partial overlap. Such an export is the one whose rows are dropped,
   whatever the order of the files.
 

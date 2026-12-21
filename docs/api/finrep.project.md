@@ -23,6 +23,9 @@ Outputs under `<project>/out/` (git-ignored by default)
     Provenance: input hashes, as-of, finrep's version and commit (`code_version`), the
     project repository's commit (`data_commit`), pdmbomgen upstream commit, build time.
 
+With `[paths] history`, `build` also writes the as-of month's snapshot into the project's
+history folder, outside `out/`, to be committed with the project's data (`finrep.history`).
+
 ## Functions
 
 | Function | Summary |

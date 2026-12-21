@@ -1,4 +1,4 @@
-"""Figures F1-F15 as Vega-Altair charts (plan §2.2), following the dataviz method.
+"""Figures F1-F21 as Vega-Altair charts (plan §2.2), following the dataviz method.
 
 Conventions (from the dataviz skill's reference palette, validated for colour-vision deficiency):
 one axis per chart (never a dual axis); categorical hues assigned in **fixed slots** (an element
@@ -16,7 +16,7 @@ import json
 
 import pandas as pd
 
-from finrep.tables import EOC_LABEL, EOC_ORDER
+from finrep.tables import EOC_LABEL, EOC_ORDER, signed_usd
 
 #: Reference categorical palette, light surface, fixed slot order (dataviz skill, validated).
 PALETTE = ["#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac", "#008a17", "#6a4ce2", "#ec4647"]
@@ -96,13 +96,34 @@ def month_axis(order: list[str], title=None):
     )
 
 
+def _asof_rule(project, order: list[str], color: str = INK2):
+    """Return the dotted vertical rule at the as-of month of a month-axis chart."""
+    return (
+        _alt()
+        .Chart(pd.DataFrame({"month": [project.as_of_label]}))
+        .mark_rule(color=color, strokeDash=[2, 2])
+        .encode(x=_alt().X("month:O", sort=order))
+    )
+
+
+def _phase_dash(title: str | None = None, **kwargs):
+    """Return the stroke-dash encoding of ``phase``: history solid, forecast dashed."""
+    alt = _alt()
+    scale = alt.Scale(domain=["history", "forecast"], range=[[1, 0], [6, 4]])
+    return alt.StrokeDash("phase:N", title=title, scale=scale, **kwargs)
+
+
 def _eoc_scale(present: list[str]):
     alt = _alt()
     return alt.Scale(domain=present, range=[EOC_COLOR[e] for e in present])
 
 
 def f1_scurve(
-    monthly: pd.DataFrame, project, budget: float | None = None, title: str | None = None
+    monthly: pd.DataFrame,
+    project,
+    budget: float | None = None,
+    title: str | None = None,
+    initial: tuple[str, pd.DataFrame] | None = None,
 ):
     """F1: cumulative S-curve of the total, with its five parts beneath it.
 
@@ -121,6 +142,10 @@ def f1_scurve(
     budget : float, optional
         Current budget (planned at completion), drawn as a dashed rule.
     title : str, optional
+    initial : tuple, optional
+        :func:`finrep.history.initial_projection` output, ``(report, curve)``: the cumulative
+        cost curve of the first report in the history, drawn as a dotted line of its own, named
+        at its end with that report's month and estimate at completion.
     """
     alt = _alt()
     order = monthly["month"].tolist()
@@ -178,11 +203,7 @@ def f1_scurve(
         scale=alt.Scale(domain=SERIES, range=COLORS),
         legend=alt.Legend(columns=3, labelLimit=420),
     )
-    dash = alt.StrokeDash(
-        "phase:N",
-        title=None,
-        scale=alt.Scale(domain=["history", "forecast"], range=[[1, 0], [6, 4]]),
-    )
+    dash = _phase_dash()
     base = alt.Chart(long).encode(
         x=month_axis(order),
         y=alt.Y("usd:Q", title="Cumulative cost (USD)", axis=alt.Axis(format="$,.2s")),
@@ -210,12 +231,19 @@ def f1_scurve(
         .mark_text(align="left", dx=6, fontSize=11, color=INK)
         .encode(x=month_axis(order), y="usd:Q", text="label:N")
     )
-    rule = (
-        alt.Chart(pd.DataFrame({"month": [project.as_of_label]}))
-        .mark_rule(color=INK2, strokeDash=[2, 2])
-        .encode(x=alt.X("month:O", sort=order))
-    )
+    rule = _asof_rule(project, order)
     layers = [line, pts, labels, rule]
+    if initial is not None:
+        report, curve = initial
+        curve = curve[curve["period_ord"].isin(monthly["period_ord"])]
+        end = curve.tail(1).assign(label=lambda d: f"Initial ({report}) ${d['cum'].iloc[0]:,.0f}")
+        dotted = alt.Chart(curve).encode(x=month_axis(order), y="cum:Q")
+        layers.append(dotted.mark_line(color=INK, strokeWidth=1.5, strokeDash=[2, 3]))
+        layers.append(
+            alt.Chart(end)
+            .mark_text(align="left", dx=6, fontSize=11, color=INK)
+            .encode(x=month_axis(order), y="cum:Q", text="label:N")
+        )
     if budget:
         b = pd.DataFrame({"budget": [budget], "label": [f"budget ${budget:,.0f}"]})
         layers.append(alt.Chart(b).mark_rule(color=INK2, strokeDash=[4, 3]).encode(y="budget:Q"))
@@ -276,11 +304,7 @@ def f2_monthly_eoc(fact: pd.DataFrame, project, title: str | None = None):
         )
         .transform_calculate(eoc_rank=f"indexof({json.dumps(EOC_ORDER)}, datum.eoc)")
     )
-    asof = (
-        alt.Chart(pd.DataFrame({"month": [project.as_of_label]}))
-        .mark_rule(color=INK2, strokeDash=[2, 2])
-        .encode(x=alt.X("month:O", sort=order))
-    )
+    asof = _asof_rule(project, order)
     return (ch + asof).properties(
         width=640,
         height=280,
@@ -395,11 +419,7 @@ def f4_teams(workforce: pd.DataFrame, project, order: list[str]):
         .mark_point(size=50, filled=True, stroke="#ffffff", strokeWidth=1.5, cursor="pointer")
         .encode(opacity=_highlight_opacity(pick, hover, alt.value(1.0)))
     )
-    rule = (
-        alt.Chart(pd.DataFrame({"month": [project.as_of_label]}))
-        .mark_rule(color=INK2, strokeDash=[2, 2])
-        .encode(x=alt.X("month:O", sort=order))
-    )
+    rule = _asof_rule(project, order)
     ends = w.sort_values("period_ord").groupby("team").tail(1).sort_values("fte")
     # end labels only where they cannot collide (within 0.25 FTE of a neighbour the legend does the
     # work)
@@ -440,16 +460,8 @@ def f3_overall(workforce: pd.DataFrame, project, order: list[str]):
     tot = w.groupby(["period_ord", "month", "phase"], as_index=False).agg(
         fte=("fte", "sum"), headcount=("headcount", "sum")
     )
-    rule = (
-        alt.Chart(pd.DataFrame({"month": [project.as_of_label]}))
-        .mark_rule(color=INK2, strokeDash=[2, 2])
-        .encode(x=alt.X("month:O", sort=order))
-    )
-    dash = alt.StrokeDash(
-        "phase:N",
-        title="Phase",
-        scale=alt.Scale(domain=["history", "forecast"], range=[[1, 0], [6, 4]]),
-    )
+    rule = _asof_rule(project, order)
+    dash = _phase_dash(title="Phase")
 
     def panel(y, ytitle, fmt, title):
         b = alt.Chart(tot).encode(
@@ -766,11 +778,7 @@ def f9_top_wbs(cum: pd.DataFrame, top: list[str], project, order: list[str]):
         )
         .add_params(pick, hover)
     )
-    rule = (
-        alt.Chart(pd.DataFrame({"month": [project.as_of_label]}))
-        .mark_rule(color=INK2, strokeDash=[2, 2])
-        .encode(x=alt.X("month:O", sort=order))
-    )
+    rule = _asof_rule(project, order)
     share = (
         100
         * d[d.phase.eq("forecast")].groupby("wbs")["cum"].last().sum()
@@ -817,11 +825,7 @@ def f10_spaghetti(cum: pd.DataFrame, project, order: list[str]):
             scale=alt.Scale(domain=["history", "forecast"], range=[0.45, 0.25]),
         )
     )
-    rule = (
-        alt.Chart(pd.DataFrame({"month": [project.as_of_label]}))
-        .mark_rule(color=INK2, strokeDash=[2, 2])
-        .encode(x=alt.X("month:O", sort=order))
-    )
+    rule = _asof_rule(project, order)
     n = d["wbs"].nunique()
     return alt.layer(line, rule).properties(
         width=900,
@@ -1012,6 +1016,8 @@ def f14_eac_distribution(
     budget: float,
     funding: float | None = None,
     realized: float | None = None,
+    initial: tuple[str, float] | None = None,
+    initial_curve: pd.DataFrame | None = None,
 ):
     """F14: the estimate at completion over all trials as a cumulative probability.
 
@@ -1020,6 +1026,10 @@ def f14_eac_distribution(
     Each vertical rule (point estimate, budget, funding, and the EAC with every uncertainty
     realized at its stated upside when ``realized`` is given) is labelled with the share of
     trials at or below it: the confidence that the project finishes within that amount.
+    ``initial`` is ``(report, eac)``, the first report in the history and its estimate at
+    completion (:func:`finrep.history.initial_projection`), drawn as one more rule.
+    ``initial_curve`` is that report's own distribution, ``eac, p``
+    (:func:`finrep.history.initial_distribution`), drawn as a dotted curve named at its top.
     """
     import numpy as np
 
@@ -1049,9 +1059,12 @@ def f14_eac_distribution(
             ],
         )
     )
+    LOWEST, STEP = 0.03, 0.09  # the labels' heights on the share axis: stacked up from the foot
     marks = [("9a", "point estimate (9a)", point), ("9b", "budget (9b)", budget)]
     marks += [("funding", "funding", funding)] if funding else []
     marks += [("all realized", "all uncertainties realized", realized)] if realized else []
+    if initial:
+        marks.append(("initial", f"initial projection ({initial[0]} report)", initial[1]))
     r = pd.DataFrame(
         {
             "eac": [v for *_, v in marks],
@@ -1060,7 +1073,7 @@ def f14_eac_distribution(
                 f"{n} ${v:,.0f}: {float((eac <= v + 0.005).mean()):.0%} of trials at or below"
                 for _, n, v in marks
             ],
-            "y": [0.30 - 0.09 * i for i in range(len(marks))],
+            "y": [LOWEST + STEP * (len(marks) - 1 - i) for i in range(len(marks))],
             "x": float(eac.max()),
             "ty": [0.99 - 0.07 * i for i in range(len(marks))],
         }
@@ -1076,7 +1089,17 @@ def f14_eac_distribution(
         .mark_text(align="right", color=INK, fontSize=14)
         .encode(x="x:Q", y="y:Q", text="label:N")
     )
-    return alt.layer(line, rules, tag, text).properties(
+    layers = [line, rules, tag, text]
+    if initial_curve is not None and initial:
+        first = alt.Chart(initial_curve).encode(x="eac:Q", y="p:Q")
+        named = initial_curve.tail(1).assign(label=f"as projected in the {initial[0]} report")
+        layers.append(first.mark_line(color=INK, strokeWidth=1.5, strokeDash=[2, 3]))
+        layers.append(
+            alt.Chart(named)
+            .mark_text(align="right", dy=14, color=INK, fontSize=12)
+            .encode(x="eac:Q", y="p:Q", text="label:N")
+        )
+    return alt.layer(*layers).properties(
         width=900,
         height=340,
         title="F14. Estimate at completion: confidence of finishing at or below each amount",
@@ -1166,3 +1189,363 @@ def f15_risk_ranges(groups: pd.DataFrame):
             subtitleFontSize=13,
         ),
     )
+
+
+def f16_eac_trend(trend: pd.DataFrame):
+    """F16: the estimate at completion, the budget and the funding in every report so far.
+
+    One point per report month (:func:`finrep.history.trend`). The scale does not start at zero:
+    the chart is read for movement, and the three series sit close together.
+
+    Parameters
+    ----------
+    trend : pandas.DataFrame
+        ``report, eac, budget, funding`` per report, in report order.
+    """
+    alt = _alt()
+    SERIES = ["Estimate at completion (9a)", "Budget (9b)", "Funding available"]
+    order = trend["report"].tolist()
+    long = trend.rename(
+        columns={"eac": SERIES[0], "budget": SERIES[1], "funding": SERIES[2]}
+    ).melt(id_vars=["report"], value_vars=SERIES, var_name="series", value_name="usd")
+    base = alt.Chart(long).encode(
+        x=alt.X("report:O", sort=order, title="Report month", axis=alt.Axis(labelAngle=0)),
+        y=alt.Y("usd:Q", title="USD", scale=alt.Scale(zero=False), axis=alt.Axis(format="$,.3s")),
+        color=alt.Color(
+            "series:N",
+            title=None,
+            scale=alt.Scale(domain=SERIES, range=[PALETTE[0], INK2, PALETTE[1]]),
+            legend=alt.Legend(labelLimit=300),
+        ),
+        tooltip=["report:O", "series:N", alt.Tooltip("usd:Q", format="$,.0f")],
+    )
+    dash = alt.StrokeDash(
+        "series:N",
+        legend=None,
+        scale=alt.Scale(domain=SERIES, range=[[1, 0], [1, 0], [6, 4]]),
+    )
+    ends = long[long["report"].eq(order[-1])].assign(
+        label=lambda d: d["usd"].map(lambda v: f"${v:,.0f}")
+    )
+    labels = (
+        alt.Chart(ends)
+        .mark_text(align="left", dx=8, fontSize=11, color=INK)
+        .encode(x=alt.X("report:O", sort=order), y="usd:Q", text="label:N")
+    )
+    return alt.layer(
+        base.mark_line(strokeWidth=2).encode(strokeDash=dash),
+        base.mark_point(size=64, filled=True, stroke="#ffffff", strokeWidth=2),
+        labels,
+    ).properties(
+        width=640,
+        height=260,
+        title="Estimate at completion, budget and funding, report by report",
+    )
+
+
+def f17_eac_bridge(steps: pd.DataFrame):
+    """F17: what moved the estimate at completion since the report before, as a waterfall.
+
+    The first and last rows of :func:`finrep.history.bridge` are drawn as ticks (the two
+    estimates) and each step between them as a floating bar from ``start`` to ``end``, an
+    increase in the overrun colour and a decrease in the underrun colour, with its amount.
+    The scale does not start at zero, so the steps stay legible beside the estimates.
+
+    Parameters
+    ----------
+    steps : pandas.DataFrame
+        :func:`finrep.history.bridge` output with at least two rows.
+    """
+    alt = _alt()
+    s = steps.copy()
+    s["direction"] = [
+        "estimate" if c == "" else ("increase" if d > 0 else "decrease")
+        for c, d in zip(s["cause"], s["delta"])
+    ]
+    s["text"] = [
+        f"${e:,.0f}" if c == "" else signed_usd(d)
+        for c, d, e in zip(s["cause"], s["delta"], s["end"])
+    ]
+    s["high"] = s[["start", "end"]].max(axis=1)
+    order = s["label"].tolist()
+    y = alt.Y("label:N", sort=order, title=None, axis=alt.Axis(labelLimit=360))
+    x = alt.X(
+        "start:Q",
+        title="Estimate at completion (USD)",
+        scale=alt.Scale(zero=False, padding=30),
+        axis=alt.Axis(format="$,.0f", tickCount=5),
+    )
+    color = alt.Color(
+        "direction:N",
+        title=None,
+        scale=alt.Scale(
+            domain=["increase", "decrease", "estimate"], range=[PALETTE[7], PALETTE[0], INK]
+        ),
+    )
+    tip = [
+        "label:N",
+        alt.Tooltip("delta:Q", title="change", format="$,.0f"),
+        alt.Tooltip("end:Q", title="estimate after", format="$,.0f"),
+    ]
+    moves = (
+        alt.Chart(s[s["cause"].ne("")])
+        .mark_bar(size=16, cornerRadius=2)
+        .encode(y=y, x=x, x2="end:Q", color=color, tooltip=tip)
+    )
+    marks = (
+        alt.Chart(s[s["cause"].eq("")])
+        .mark_tick(thickness=3, size=22)
+        .encode(y=y, x=x, color=color, tooltip=tip)
+    )
+    text = (
+        alt.Chart(s)
+        .mark_text(align="left", dx=6, fontSize=11, color=INK)
+        .encode(y=y, x=alt.X("high:Q"), text="text:N")
+    )
+    return alt.layer(moves, marks, text).properties(
+        width=480,
+        height=max(120, 28 * len(s)),
+        title="What moved the estimate at completion since the report before",
+    )
+
+
+def f18_funding_runway(runway: pd.DataFrame, summary: dict, project):
+    """F18: cumulative cost against cumulative funding by month, and where the funding runs out.
+
+    Cost is solid through the as-of month and dashed for the forecast; the run rate of the last
+    closed months is a second dashed line from the as-of month; the funding is a step line that
+    rises in the month each increment becomes available. A ring marks the first month the
+    forecast exceeds the funding.
+
+    Parameters
+    ----------
+    runway : pandas.DataFrame
+        The monthly frame of :func:`finrep.tables.funding_runway`.
+    summary : dict
+        Its summary (``short_month`` places the ring).
+    project : Project
+    """
+    alt = _alt()
+    SERIES = ["Cost: actual, then forecast", "Cost at the run rate", "Funding available"]
+    order = runway["month"].tolist()
+    asof = project.as_of_ord
+    hist, fcst = runway["period_ord"] <= asof, runway["period_ord"] >= asof
+    cols = ["period_ord", "month"]
+    frames = [
+        runway.loc[hist, [*cols, "cum_cost"]]
+        .rename(columns={"cum_cost": "usd"})
+        .assign(series=SERIES[0], phase="history"),
+        runway.loc[fcst, [*cols, "cum_cost"]]
+        .rename(columns={"cum_cost": "usd"})
+        .assign(series=SERIES[0], phase="forecast"),
+        runway.loc[fcst, [*cols, "cum_run_rate"]]
+        .rename(columns={"cum_run_rate": "usd"})
+        .assign(series=SERIES[1], phase="forecast"),
+    ]
+    long = pd.concat(frames).dropna(subset=["usd"])
+    color = alt.Color(
+        "series:N",
+        title=None,
+        scale=alt.Scale(domain=SERIES, range=[PALETTE[0], PALETTE[1], INK]),
+        legend=alt.Legend(labelLimit=300),
+    )
+    yq = alt.Y("usd:Q", title="Cumulative (USD)", axis=alt.Axis(format="$,.2s"))
+    tip = ["series:N", "month:O", alt.Tooltip("usd:Q", title="cumulative", format="$,.0f")]
+    lines = (
+        alt.Chart(long)
+        .mark_line(strokeWidth=2, interpolate="monotone")
+        .encode(
+            x=month_axis(order),
+            y=yq,
+            color=color,
+            detail="phase:N",
+            strokeDash=_phase_dash(legend=None),
+            tooltip=tip,
+        )
+    )
+    fund = runway[[*cols, "cum_funding"]].rename(columns={"cum_funding": "usd"})
+    steps = (
+        alt.Chart(fund.assign(series=SERIES[2]))
+        .mark_line(strokeWidth=2, interpolate="step-after")
+        .encode(x=month_axis(order), y=yq, color=color, tooltip=tip)
+    )
+    rule = _asof_rule(project, order)
+    layers = [steps, lines, rule]
+    if summary["short_month"]:
+        out = runway[runway["month"].eq(summary["short_month"])].assign(
+            label=lambda d: "funding runs out: " + d["month"]
+        )
+        layers.append(
+            alt.Chart(out)
+            .mark_point(size=160, filled=False, stroke=PALETTE[7], strokeWidth=2.5)
+            .encode(x=alt.X("month:O", sort=order), y=alt.Y("cum_cost:Q"))
+        )
+        layers.append(
+            alt.Chart(out)
+            .mark_text(align="left", dx=12, dy=14, fontSize=11, color=INK)
+            .encode(x=alt.X("month:O", sort=order), y=alt.Y("cum_cost:Q"), text="label:N")
+        )
+    return alt.layer(*layers).properties(
+        width=640,
+        height=300,
+        title="Funding runway: cumulative cost against the funding available, by month",
+    )
+
+
+def f19_variance_heatmap(variance: pd.DataFrame, project, cap: float = 25.0):
+    """F19: cumulative variance against plan per work element and month, as a heat map.
+
+    One cell per element and month, coloured on a diverging scale by the variance as a percentage
+    of the element's budget: the overrun colour below zero, the underrun colour above, neutral
+    at zero. The scale is symmetric and stops at ``cap`` percent (larger values take the end
+    colour), so one extreme element does not wash out the rest. Cells of an element with no
+    budget are grey. Months right of the as-of rule use the forecast.
+
+    Parameters
+    ----------
+    variance : pandas.DataFrame
+        :func:`finrep.tables.variance_by_month` output.
+    project : Project
+    cap : float, optional
+        The percentage at which the colour scale saturates.
+    """
+    alt = _alt()
+    order = variance.drop_duplicates("period_ord")["month"].tolist()
+    rows = variance.drop_duplicates("wbs")["label"].tolist()
+    x = month_axis(order)
+    y = alt.Y("label:N", sort=rows, title=None, axis=alt.Axis(labelLimit=300))
+    tip = [
+        "label:N",
+        "month:O",
+        "phase:N",
+        alt.Tooltip("cum_plan:Q", title="plan to date", format="$,.0f"),
+        alt.Tooltip("cum_cost:Q", title="cost to date", format="$,.0f"),
+        alt.Tooltip("variance:Q", title="variance (plan − cost)", format="$,.0f"),
+        alt.Tooltip("variance_pct:Q", title="% of the element's budget", format=".1f"),
+    ]
+    cells = (
+        alt.Chart(variance[variance["variance_pct"].notna()])
+        .mark_rect(stroke="#ffffff", strokeWidth=1.5)
+        .encode(
+            x=x,
+            y=y,
+            color=alt.Color(
+                "variance_pct:Q",
+                title=["Variance to date,", "% of element budget", "(negative = over plan)"],
+                scale=alt.Scale(
+                    domain=[-cap, 0, cap],
+                    range=[PALETTE[7], "#f1f2f4", PALETTE[0]],
+                    interpolate="lab",
+                    clamp=True,
+                ),
+                legend=alt.Legend(gradientLength=140, format="+.0f"),
+            ),
+            tooltip=tip,
+        )
+    )
+    layers = [cells]
+    blank = variance[variance["variance_pct"].isna()]
+    if len(blank):
+        layers.append(
+            alt.Chart(blank)
+            .mark_rect(stroke="#ffffff", strokeWidth=1.5, color=MUTED)
+            .encode(x=x, y=y, tooltip=tip[:6])
+        )
+    layers.append(_asof_rule(project, order, INK))
+    return alt.layer(*layers).properties(
+        width=640,
+        height=max(120, 24 * len(rows)),
+        title="Cumulative variance against plan, by work element and month",
+    )
+
+
+RESERVE_PARTS = ["Reserve", "Lien, encumbered", "Lien, not encumbered", "Threat"]
+RESERVE_COLORS = [PALETTE[0], PALETTE[6], PALETTE[3], PALETTE[1]]
+
+
+def f20_reserve(status: dict):
+    """F20: the reserve beside the open liens and threats, as three bars on one dollar axis.
+
+    The liens bar is stacked: the part already encumbered (a hold placed against the reserve),
+    then the rest. A lien bar longer than the reserve bar is a reserve that will not cover them.
+
+    Parameters
+    ----------
+    status : dict
+        :func:`finrep.reserve.status` output.
+    """
+    alt = _alt()
+    rows = pd.DataFrame(
+        [
+            ("Reserve", RESERVE_PARTS[0], status["reserve"]),
+            ("Liens", RESERVE_PARTS[1], status["encumbered"]),
+            ("Liens", RESERVE_PARTS[2], status["liens"] - status["encumbered"]),
+            ("Threats", RESERVE_PARTS[3], status["threats"]),
+        ],
+        columns=["bar", "part", "usd"],
+    )
+    rows["rank"] = rows["part"].map(RESERVE_PARTS.index)
+    ends = rows.groupby("bar", as_index=False)["usd"].sum()
+    ends["label"] = ends["usd"].map(lambda v: f"${v:,.0f}")
+    y = alt.Y("bar:N", sort=["Reserve", "Liens", "Threats"], title=None)
+    bars = (
+        alt.Chart(rows)
+        .mark_bar(size=22, cornerRadiusEnd=3, stroke="#ffffff", strokeWidth=2)
+        .encode(
+            y=y,
+            x=alt.X("usd:Q", title="USD", axis=alt.Axis(format="$,.2s")),
+            color=alt.Color(
+                "part:N", title=None, scale=alt.Scale(domain=RESERVE_PARTS, range=RESERVE_COLORS)
+            ),
+            order="rank:Q",
+            tooltip=["part:N", alt.Tooltip("usd:Q", format="$,.0f")],
+        )
+    )
+    text = (
+        alt.Chart(ends)
+        .mark_text(align="left", dx=6, fontSize=11, color=INK)
+        .encode(y=y, x="usd:Q", text="label:N")
+    )
+    return alt.layer(bars, text).properties(
+        width=520, height=120, title="The reserve against the open liens and threats"
+    )
+
+
+def f21_reserve_trend(trend: pd.DataFrame):
+    """F21: the reserve, what is left of it unencumbered, and the liens and threats, by report.
+
+    Parameters
+    ----------
+    trend : pandas.DataFrame
+        :func:`finrep.history.trend` output; reports with no reserve figures are left out.
+    """
+    alt = _alt()
+    SERIES = {
+        "reserve": "Reserve",
+        "unencumbered": "Reserve, unencumbered",
+        "liens": "Open liens",
+        "threats": "Open threats",
+    }
+    t = trend.dropna(subset=["reserve"])
+    order = t["report"].tolist()
+    long = t.rename(columns=SERIES).melt(
+        id_vars=["report"], value_vars=list(SERIES.values()), var_name="series", value_name="usd"
+    )
+    base = alt.Chart(long).encode(
+        x=alt.X("report:O", sort=order, title="Report month", axis=alt.Axis(labelAngle=0)),
+        y=alt.Y("usd:Q", title="USD", axis=alt.Axis(format="$,.2s")),
+        color=alt.Color(
+            "series:N",
+            title=None,
+            scale=alt.Scale(
+                domain=list(SERIES.values()),
+                range=[PALETTE[0], PALETTE[2], PALETTE[6], PALETTE[1]],
+            ),
+            legend=alt.Legend(labelLimit=300),
+        ),
+        tooltip=["report:O", "series:N", alt.Tooltip("usd:Q", format="$,.0f")],
+    )
+    return alt.layer(
+        base.mark_line(strokeWidth=2),
+        base.mark_point(size=64, filled=True, stroke="#ffffff", strokeWidth=2),
+    ).properties(width=640, height=240, title="Reserve, liens and threats, report by report")

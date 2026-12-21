@@ -119,7 +119,7 @@ def test_footer_and_totals_rows_dropped_and_counted(tmp_path):
 
 
 def test_data_after_a_blank_row_is_reported_with_its_dollars(tmp_path):
-    """A blank row ends the table; account-numbered rows below it are unread but F30 lists them.
+    """A blank row ends the table; account-numbered rows below it are unread but CHK30 lists them.
 
     The listing carries their dollars.
     """
@@ -305,7 +305,7 @@ def test_plain_actuals_label_is_actuals(tmp_path):
 def test_whole_numbers_as_ua_prints_them(raw, value):
     """Fiscal year and period parse as the workbook readers' int(money(v)) does.
 
-    Anything else goes to F26.
+    Anything else goes to CHK26.
     """
     assert UA._int(raw) == value
 
@@ -343,7 +343,7 @@ def test_union_drops_cross_file_copies_in_either_order(tmp_path):
 
 
 def test_partial_overlap_is_still_a_warning(tmp_path):
-    """Two exports that each add rows: the copies are dropped and F25 warns."""
+    """Two exports that each add rows: the copies are dropped and CHK25 warns."""
     pay, _ = S.ledger(2)
     S.write_csv(tmp_path / "a.csv", S.PAY_H, pay[:5])
     S.write_csv(tmp_path / "b.csv", S.PAY_H, pay[3:])
@@ -467,7 +467,7 @@ def test_a_report_pasted_below_one_ending_in_the_same_period():
 def test_pasted_reports_in_the_dump_build_like_the_separate_exports(tmp_path):
     """The real dump's pattern: last month's report pasted above this month's in each sheet.
 
-    The copies are dropped and reported with their dollars (F31); totals and every tie are as
+    The copies are dropped and reported with their dollars (CHK31); totals and every tie are as
     without them.
     """
     from finrep.project import read_fact_cost
@@ -484,7 +484,7 @@ def test_pasted_reports_in_the_dump_build_like_the_separate_exports(tmp_path):
         assert by[cid]["status"] == "PASS", (cid, by[cid]["summary"])
     pay, _ = S.ledger(4)
     n_pay = sum(1 for r in pay if r[S.P_PER] < 4)
-    f31 = by["F31"]
+    f31 = by["CHK31"]
     assert f31["status"] == "WARN" and f"{n_pay:,} payroll rows (" in f31["summary"]
     assert (
         "2 PO report rows ($8,000.00)" in f31["summary"]
@@ -492,7 +492,7 @@ def test_pasted_reports_in_the_dump_build_like_the_separate_exports(tmp_path):
     )
     ref_f31 = {
         c["check_id"]: c for c in json.load(open(ref.parent / "out" / "checks.json"))["checks"]
-    }["F31"]
+    }["CHK31"]
     assert ref_f31["status"] == "PASS"
 
 
@@ -646,7 +646,7 @@ def test_r9_stops_at_the_as_of(tmp_path):
     m.payroll = pd.concat(
         [m.payroll, m.payroll.iloc[[0]].assign(fiscal_period=5)], ignore_index=True
     )
-    res = UA.check_r9(m)  # a pay line of the next month: F19, not R9
+    res = UA.check_r9(m)  # a pay line of the next month: CHK19, not R9
     assert res.status == "PASS" and res.summary.startswith("8 of 8 account-periods tie")
 
 
@@ -687,7 +687,7 @@ def test_ua2_quiet_when_nothing_changed(tmp_path):
     assert res.summary.startswith("no change to any account-period through FY2027 P03")
 
 
-# ---------------------------------------------------------------- F26, F27
+# ---------------------------------------------------------------- CHK26, CHK27
 
 
 def test_f26_and_f27_report_unknown_values_with_dollars(tmp_path):
@@ -725,7 +725,7 @@ def test_f26_f27_pass_on_clean_data(tmp_path):
     assert UA.check_f26([m]).status == "PASS" and UA.check_f27([m]).status == "PASS"
 
 
-# ---------------------------------------------------------------- FA1, F24
+# ---------------------------------------------------------------- FA1, CHK24
 
 
 def test_fa1_not_run_without_a_line_description(tmp_path):
@@ -946,8 +946,8 @@ def test_end_to_end_build_passes(ua_build):
     assert len(bal1) == n and all(c["status"] == "PASS" for c in bal1)
     assert (
         by["UA1"]["waivable"] is False
-        and by["F25"]["status"] == "INFO"
-        and by["F30"]["status"] == "PASS"
+        and by["CHK25"]["status"] == "INFO"
+        and by["CHK30"]["status"] == "PASS"
     )
     assert by["PO1"]["status"] == "INFO"  # PO History has no Encumbrance Flag
     assert by["UA0"]["status"] == "INFO" and by["FA1"]["status"] == "INFO"
@@ -986,8 +986,8 @@ def test_filter_accounts_scopes_the_ua_checks(tmp_path):
     assert build(toml, quiet=True) == 0
     chk = json.load(open(toml.parent / "out" / "checks.json"))
     by = {c["check_id"]: c for c in chk["checks"]}
-    assert by["R11"]["status"] == "PASS" and by["F28"]["status"] == "WARN"
-    assert by["F28"]["summary"].startswith(f"1 other account(s) left out: {S.ADMIN} (")
+    assert by["R11"]["status"] == "PASS" and by["CHK28"]["status"] == "WARN"
+    assert by["CHK28"]["summary"].startswith(f"1 other account(s) left out: {S.ADMIN} (")
     assert (
         by["R2"]["summary"] == "2 of 2 account-periods tie to the cent"
     )  # P03 and P04, main account only
@@ -1014,7 +1014,7 @@ def test_data_dump_builds_like_the_separate_exports(tmp_path, blank):
     """The five-sheet dump plus the balances file builds like the separate exports.
 
     The fact_cost totals are the same and every UA check passes; the two contained sheets are
-    information (F25), the open PO ties (PO1).
+    information (CHK25), the open PO ties (PO1).
     """
     from finrep.project import read_fact_cost
 
@@ -1030,13 +1030,13 @@ def test_data_dump_builds_like_the_separate_exports(tmp_path, blank):
     out = toml.parent / "out"
     assert _totals(read_fact_cost(out)) == _totals(read_fact_cost(ref.parent / "out"))
     by = {c["check_id"]: c for c in json.load(open(out / "checks.json"))["checks"]}
-    for cid in ("R1", "R2", "R4", "UA1", "R9", "PO1", "F26", "F30", "F31", "FA1", "PRIV"):
+    for cid in ("R1", "R2", "R4", "UA1", "R9", "PO1", "CHK26", "CHK30", "CHK31", "FA1", "PRIV"):
         assert by[cid]["status"] == "PASS", (cid, by[cid]["summary"])
     assert (
-        by["F25"]["status"] == "INFO"
-        and "Monthly Payroll Data in ITD Payroll Data" in by["F25"]["summary"]
+        by["CHK25"]["status"] == "INFO"
+        and "Monthly Payroll Data in ITD Payroll Data" in by["CHK25"]["summary"]
     )
-    assert "Transactions Data in Transactions & Payroll Data" in by["F25"]["summary"]
+    assert "Transactions Data in Transactions & Payroll Data" in by["CHK25"]["summary"]
     po = pd.read_csv(out / "tables" / "open_pos.csv", dtype=str)
     assert po[["account", "po_number", "vendor", "available"]].values.tolist() == [
         [S.MAIN, "P0000101", "Invented Optics Inc", "8000.0"]
@@ -1224,5 +1224,5 @@ def test_unmapped_staff_takes_names_from_the_as_of_months_reports(tmp_path, caps
     toml = make_project(tmp_path / "p", {"2026-10": 4}, "2026-10")
     assert US.main([str(toml)]) == 0
     out = capsys.readouterr().out
-    assert "not mapped (F04)" in out and "names from: " in out and "INVENTED NAME" in out
+    assert "not mapped (CHK04)" in out and "names from: " in out and "INVENTED NAME" in out
     assert US.NO_NAME not in out

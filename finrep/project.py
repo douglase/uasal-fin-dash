@@ -20,6 +20,9 @@ Outputs under ``<project>/out/`` (git-ignored by default)
 ``meta.json``
     Provenance: input hashes, as-of, finrep's version and commit (:func:`code_version`), the
     project repository's commit (:func:`data_commit`), pdmbomgen upstream commit, build time.
+
+With ``[paths] history``, :func:`build` also writes the as-of month's snapshot into the project's
+history folder, outside ``out/``, to be committed with the project's data (:mod:`finrep.history`).
 """
 
 from __future__ import annotations
@@ -37,7 +40,9 @@ import pandas as pd
 from finrep import controls as C
 from finrep import diagnose as D
 from finrep import forecast as F
+from finrep import history as H
 from finrep import pdmbom as B
+from finrep import reserve as V
 from finrep import tables as T
 from finrep.actuals import _salt, person_key
 from finrep.config import NOTEBOOK_DIR, Project, load_project
@@ -195,7 +200,7 @@ def _place_actuals(
     )
     placed = fact_act.pop(
         "wbs_rule"
-    )  # how each row got its WBS: F33 and --explain-wbs, not fact_cost.csv
+    )  # how each row got its WBS: CHK33 and --explain-wbs, not fact_cost.csv
     trace.step("actuals placed on the WBS", lambda: D.fact_lines(fact_act))
     return fact_act, placed, warn
 
@@ -215,7 +220,7 @@ def _hardware_rows(
 def _labor_rows(
     project: Project, fact_act: pd.DataFrame, salt: bytes
 ) -> tuple[pd.DataFrame, dict, list]:
-    """Make the labor forecast rows: detailed (``labor_forecast.csv``) or the run rate (F32)."""
+    """Make the labor forecast rows: detailed (``labor_forecast.csv``) or the run rate (CHK32)."""
 
     def salt_fn(pid):
         return person_key(pid, salt)
@@ -224,7 +229,7 @@ def _labor_rows(
         project.labor_forecast_method == "run_rate"
     ):  # [forecast] labor: labor_forecast.csv is not read
         labor_rows, receipt = F.labor_run_rate(project, fact_act)
-        try:  # the detailed forecast's total, for comparison in F32
+        try:  # the detailed forecast's total, for comparison in CHK32
             detailed = float(F.labor_etc(project, fact_act, salt_fn=salt_fn)[0]["amount"].sum())
         except (
             KeyError,
@@ -298,15 +303,15 @@ def _assemble_fact(
 def _collect_warnings(
     warn: dict, forecast_warnings: dict, hw_status: pd.DataFrame, fact: pd.DataFrame
 ) -> dict:
-    """Add the forecast's and the hardware model's warnings (F14, F15, F23, F17) to ``warn``."""
+    """Add the forecast's and the hardware model's warnings (CHK14, 15, 17, 23) to ``warn``."""
     warn.update(forecast_warnings)
-    warn["F14"] = hw_status[hw_status["maturity"].eq("uncosted")][["spec", "wbs", "note"]]
-    warn["F15"] = hw_status[hw_status["wbs"].eq("")][["spec", "maturity", "best"]]
-    warn["F23"] = hw_status[hw_status["over_best"]][
+    warn["CHK14"] = hw_status[hw_status["maturity"].eq("uncosted")][["spec", "wbs", "note"]]
+    warn["CHK15"] = hw_status[hw_status["wbs"].eq("")][["spec", "maturity", "best"]]
+    warn["CHK23"] = hw_status[hw_status["over_best"]][
         ["spec", "maturity", "best", "actual", "encumbered"]
     ]
     neg = fact[fact["kind"].eq("actual") & (fact["amount"] < 0)]
-    warn["F17"] = neg.groupby("wbs")["amount"].agg(["count", "sum"]).reset_index()
+    warn["CHK17"] = neg.groupby("wbs")["amount"].agg(["count", "sum"]).reset_index()
     return warn
 
 
@@ -358,6 +363,9 @@ def _run_checks(
     results += C.warnings_to_results(warn)
     results += adapter_checks
     results.append(C.check_f33(fact, placement, project.as_of_ord))
+    if project.has("liens") or project.reserve["amount"]:
+        tot = t1.loc["TOTAL"]
+        results.append(V.check(project, V.status(project, tot["9a"], tot["7c"])))
     if project.unknown_tables:
         results.append(C.check_f29(project))
     wv = project.table("waivers") if len(project.table("waivers")) else None
@@ -445,7 +453,11 @@ def _write_outputs(
     meta: dict,
     trace: D.Trace,
 ) -> None:
-    """Write ``fact_cost.csv``, ``hardware.csv``, ``tables/``, the checks and ``meta.json``."""
+    """Write ``fact_cost.csv``, ``hardware.csv``, ``tables/``, the checks and ``meta.json``.
+
+    With ``[paths] history``, also write this month's snapshot into the project's history folder
+    (:mod:`finrep.history`), unless a non-waivable check failed.
+    """
     out = project.out_dir
     fact.to_csv(out / "fact_cost.csv", index=False)
     if open_pos is not None:
@@ -468,6 +480,8 @@ def _write_outputs(
             out / "tables" / f"{name}.csv",
             index=name not in ("T6", "T7", "T7_changes", "workforce", "monthly", "eac_by_fy"),
         )
+    if not meta["failed"]:  # a report that would be wrong is not remembered
+        H.write(project, H.snapshot(fact, project, hw_status))
     C.write_checks(results, meta, out)
     (out / "meta.json").write_text(json.dumps(meta, indent=1, default=str))
     trace.step(f"wrote {out}", [])
