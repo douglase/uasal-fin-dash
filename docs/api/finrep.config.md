@@ -53,6 +53,7 @@ The University of Arizona workbook adapter (`finrep.workbook`, `finrep.actuals`,
 - `CHANGE_STATUSES` = `['authorized', 'negotiated', 'under_consideration']`
 - `LIEN_KINDS` = `('lien', 'threat')`
 - `ADAPTERS` = `('ledger', 'ua_analytics')`
+- `PERIOD_13` = `('merge', 'split')`
 - `TABLES` = `('project', 'paths', 'budget', 'checks', 'thresholds', 'pay_periods', 'indirect', 'filter', 'forecast', 'reserve', 'risk', 'notebooks', 'nav')`
 - `RENDER_TABLES` = `('notebooks', 'nav', 'risk')`
 - `LABOR_FORECASTS` = `('detailed', 'run_rate')`
@@ -302,6 +303,7 @@ Return an input table; an absent optional table is an empty frame with its colum
 - `name`: `[project] name`.
 - `notebooks`: `[notebooks]` entries as files.  A name in `BUILTIN_NOTEBOOKS` is a report shipped with finrep; anything else is a `.ipynb` path relative to the project root.
 - `out_dir`: `[paths] out` resolved against the project root (default `<root>/out`).
+- `period_13`: `[project] period_13`: `"merge"` (default) or `"split"` (`PERIOD_13`).  How the UA Analytics adapter counts the year-end close period when it looks for a report pasted again inside one export (`finrep.ua_analytics.read_month`).
 - `report_fy_start_month`: `[project] report_fy_start_month`: the sponsor's fiscal year start.  Defaults to the project's own `fy_start_month`.
 - `reserve`: `[reserve]`: `amount` (the reserve held, USD; 0 unless set) and `guideline_pct`.  `guideline_pct` is the unencumbered reserve a project should hold, as a percentage of its cost to go (25 unless set).
 - `run_rate_months`: `[forecast] run_rate_months`: closed months the run rate averages (default 3).

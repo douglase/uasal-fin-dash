@@ -7,6 +7,14 @@ Dates are ISO; decision ids (`P<n>`) refer to the [decision log](docs/developmen
 
 ### New Features
 
+- **UA Analytics adapter** (decision P88): genuine repeated transactions in the general ledger and payroll are no
+  longer dropped as pasted copies (a stretch starts at a repeated header or a step back of two months or more; the
+  PO report keeps its rule); the payroll row key adds the earn date and payroll document, among exports that all
+  have them; internal encumbrances count from the as-of fiscal year only; F&A on labor pre-encumbrances in the PO
+  report is not a purchase order; new check **ENC1** ties open encumbrances to the balances file per account.
+- `[project] period_13 = "merge"` (the default) or `"split"`: whether the UA Analytics adapter counts period 13, the
+  year-end close, as period 12 or as a period of its own when it looks for a report pasted again inside one export
+  (decision P87).
 - **The report remembers** (decisions P81, P82). With `history = "history"` under `[paths]`, each successful
   `finrep build -c` writes a small snapshot, `history/<YYYY-MM>.csv`, to be committed with the project's data; see
   the guide page *Report history and trend*. The monthly cost report gains:

@@ -101,6 +101,9 @@ LIEN_KINDS = ("lien", "threat")
 #: (:mod:`finrep.ledger`, the default) or the raw UA Analytics reports
 #: (:mod:`finrep.ua_analytics`).
 ADAPTERS = ("ledger", "ua_analytics")
+#: ``[project] period_13`` values: in the UA Analytics adapter's search for pasted copies, count
+#: period 13 (the year-end close) as period 12, or as a period of its own after it.
+PERIOD_13 = ("merge", "split")
 #: The top-level tables ``finrep.toml`` may hold; check CHK29 names any other key, which finrep
 #: ignores.
 TABLES = (
@@ -295,6 +298,15 @@ class Project:
         f = self.cfg.get("forecast")
         n = f.get("run_rate_months", 3) if isinstance(f, dict) else 3
         return n if isinstance(n, int) and not isinstance(n, bool) and n > 0 else 3
+
+    @property
+    def period_13(self) -> str:
+        """``[project] period_13``: ``"merge"`` (default) or ``"split"`` (:data:`PERIOD_13`).
+
+        How the UA Analytics adapter counts the year-end close period when it looks for a report
+        pasted again inside one export (:func:`finrep.ua_analytics.read_month`).
+        """
+        return str(self.cfg["project"].get("period_13", "merge"))
 
     @property
     def reserve(self) -> dict:
@@ -549,13 +561,21 @@ def _check_sections(cfg: dict, toml_path: Path) -> None:
 
 
 def _check_adapter(p: Project) -> None:
-    """Check ``[project] adapter`` and, for ``ua_analytics``, the ``[paths] ua_reports`` folder.
+    """Check ``[project] adapter`` and ``period_13``, and the ``ua_reports`` folder if needed.
 
     Parameters
     ----------
     p : Project
         Receives R7 issues in :attr:`Project.issues`.
     """
+    if p.period_13 not in PERIOD_13:
+        p.issues.append(
+            Issue(
+                "R7",
+                "project.period_13",
+                f"period_13 = {p.period_13!r}; use one of {list(PERIOD_13)}",
+            )
+        )
     if p.adapter not in ADAPTERS:
         p.issues.append(
             Issue(

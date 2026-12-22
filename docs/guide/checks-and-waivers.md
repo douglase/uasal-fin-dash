@@ -24,6 +24,7 @@ Every build runs a fixed list of checks and writes `checks.md` (human-readable r
 | R10 | WBS integrity (R10.1–R10.6) | `check_r10` |
 | R11 | with `[filter] accounts`, every listed account has at least one row in the accounting data (a typing error or a missing download otherwise) | `check_r11` |
 | R2a, R8, R9, W1–W3, X1, FA1 | University of Arizona (UA) workbook adapter only: control-sheet totals row, replay, payroll = general ledger, windows, pivots, F&A recomputation | `finrep.checks` |
+| ENC1 | UA Analytics adapter only: open encumbrances (purchase orders from inception plus the as-of year's payroll and F&A encumbrances) = the balances file's Encumbrances and Pre-Encumbrances, per account; a warning names the accounts where ours is higher and where lower | `finrep.ua_analytics.check_enc1` |
 | UA0, UA1, BAL1, R9, UA2, FA1, PRIV | UA Analytics adapter only: inventory of the exports; as-of agrees (non-waivable); balances-file arithmetic; payroll = general ledger; prior-period changes between months; F&A recomputation (when the line description exists); columns never read | `finrep.ua_analytics` (see [Ingestion adapters](adapters.md#the-ua-analytics-adapter-finrepua_analytics)) |
 
 ## Warnings (listed in T8; the build continues)

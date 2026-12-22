@@ -129,13 +129,33 @@ payroll file repeats rows of the monthly one) is kept once and reported (CHK25).
 the files are read in. An export that adds no row (each of its rows appears at least as often in another export) is
 read last, so its rows are the ones dropped; CHK25 lists it as information. CHK25 warns only when exports overlap in part.
 
-**Copies inside one export (P71).** The data dump's sheets are several reports pasted one below another, so the same
-transaction can appear three to eight times in one sheet. Each report runs in fiscal-period order, so a new one shows
-as the period going back, or, when a report starts in the period the one above it ended in, as the date going back
-within that period. A row repeated after such a restart is a copy and is dropped. CHK31 reports the copies with
-their dollars, by stream and sheet. A row repeated inside one stretch is kept, because it can be a real second
-transaction (two identical card charges in a month). A row with no fiscal period (a balance brought forward) starts
-nothing.
+**Copies inside one export (P71, P88).** The data dump's sheets are several reports pasted one below another, so the
+same transaction can appear three to eight times in one sheet. A new report starts a new *stretch*, and a row repeated
+in a later stretch is a copy and is dropped. CHK31 reports the copies with their dollars, by stream and sheet. A row
+repeated inside one stretch is kept, because it can be a real second transaction (two identical card charges in a
+month). A row with no fiscal period (a balance brought forward) starts nothing. What starts a stretch depends on how
+the report is sorted:
+
+- **PO report:** in date order within each fiscal period, so the period going back starts a stretch, and so does the
+  date going back within one period (a report that starts in the period the one above it ended in).
+- **General ledger and payroll:** in post-date order, with lines for a just-closed period posted among the next
+  period's. A step back of one month, and a date going back, happen hundreds of times inside one report, so they start
+  nothing. A step back of two months or more does, and so does a repeated header row.
+
+**Period 13 in that count (`[project] period_13`, P87).** Period 13 holds the year-end close. By default
+(`"merge"`) it counts as period 12 when steps back are measured, so a close entry among June's or July's lines is
+at most one month away from them. With `period_13 = "split"` it is a period of its own between period 12 and the
+next year's period 1. Two things then change, and nothing else: in the PO report, going from period 13 back to 12
+starts a stretch, as it did before P88; in the general ledger and payroll, a period-12 line posted among the next
+year's period-1 lines is two months back, so it starts a stretch there too, and a line repeated across that point
+is dropped as a copy. Every row keeps its own period in the data with either setting: the setting moves only where
+a pasted report is taken to begin.
+
+To tell two payroll lines apart, the row key also uses the pay period earn date, the payroll document number and the
+document type (P88). Those columns are read for this only and never reach the outputs. Across exports they count
+only when every payroll export in the month has them: the separate payroll reports do not, so a line that is in
+one of those and in the data dump is still matched and counted once. A stream with no rule of its own (the
+balances file) takes the PO report's.
 
 **Open purchase orders (P71).** At the start of each fiscal year the PO report carries each open order's balance
 forward as a row with that year and no period. The open-PO list and PO1 start from the latest such rows that are not
@@ -162,7 +182,8 @@ periods are read as the workbook readers read them (`4`, `04`, `4.0`, `2,027`); 
 | BAL1 | per month: Budget − Expense − Encumbrances = Budget Balance Available to the cent; Percent Used = (Expense + Encumbrances) ÷ Budget to the decimals UA printed | PASS / FAIL |
 | R9 | GL labor lines (AC, labor consolidation) = payroll reports, per account and period up to the as-of, newest month; says so when the GL detail starts after the payroll (not inception-to-date, so R2 cannot tie) | PASS / WARN |
 | UA2 | per pair of consecutive months: changes to actuals (GL AC + payroll) per account-period through the earlier as-of | INFO |
-| PO1 | only with a PO report that has an `Encumbrance Flag`: the open orders' available balance (from the latest balances brought forward, P71) = the GL's external encumbrances (EX, issues less reliefs) per account through the as-of, newest month; also lists closed lines with money still available | PASS / WARN / INFO |
+| PO1 | only with a PO report that has an `Encumbrance Flag`: the open orders' available balance (from the latest balances brought forward, P71) = the GL's external encumbrances (EX, issues less reliefs) per account through the as-of, newest month; F&A on labor pre-encumbrances (`ICR Encumbrance LLPE`/`LLPR` lines) is internal, not an order, and is left out (P88); also lists closed lines with money still available | PASS / WARN / INFO |
+| ENC1 | open encumbrances = the balances file's Encumbrances and Pre-Encumbrances, per account at the as-of, newest month: external (EX) from inception plus internal (IE: payroll and F&A) of the as-of fiscal year only, since UA closes internal encumbrances at each year end and sets them up again (P88); the table splits the two | PASS / WARN / INFO |
 | CHK31 | rows dropped as copies inside one export (a row repeated after the fiscal periods start again: reports pasted one after another), with dollars, by stream and sheet | PASS / WARN |
 | CHK25 | rows dropped as copies of rows in another export, with dollars, by stream and file; an export wholly contained in another is information | PASS / INFO / WARN |
 | CHK26 | rows outside the crosswalks, with dollars | PASS / WARN |

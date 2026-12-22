@@ -18,6 +18,7 @@ settings and says what changed.
 | `as_of` | yes | last closed month, `YYYY-MM` |
 | `period_start`, `period_end` | yes | the project's first and last month, `YYYY-MM` |
 | `fy_start_month` | no (7) | first month of the accounting fiscal year (7 for the pre-1976 federal year and UA; 10 for the current federal year) |
+| `period_13` | no (`"merge"`) | UA Analytics adapter only: how period 13, the year-end close, is counted when the adapter looks for a report pasted again inside one export. `"merge"` counts it as period 12; `"split"` counts it as a period of its own after 12. Rows keep their own period either way; see [Ingestion adapters](adapters.md). Any other value is an R7 error |
 | `report_fy_start_month` | no (= `fy_start_month`) | fiscal year used for T3's fiscal-year buckets and the EAC and funding by fiscal year (F6) |
 | `currency_note` | no | printed in the banner |
 | `baseline_date` | no | when `baseline.csv` was frozen (printed in T7) |

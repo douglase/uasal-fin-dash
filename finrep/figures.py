@@ -927,7 +927,7 @@ def f12_risk_spaghetti(
             ],
         )
     )
-    realized_layers = []
+    realized_layers, realized_labels = [], []
     if "realized" in pts.columns:
         rl = pts.rename(columns={"usd": "point_usd", "realized": "usd"})
         rl = rl[rl["month"].isin(keep)]
@@ -949,13 +949,17 @@ def f12_risk_spaghetti(
         )
         rend = rl.groupby("curve").tail(1)
         rend = rend.assign(label=rend["usd"].map("all realized ${:,.0f}".format))
-        # Same side as the curve's P50 label (below), one text line further out.
-        rend["dy"] = [-28 if curves.index(c) % 2 == 0 else 32 for c in rend["curve"]]
-        realized_layers += [
-            alt.Chart(rend[rend["dy"].eq(d)])
-            .mark_text(align="right", dx=-6, dy=d, fontSize=12, color=INK2)
-            .encode(x=alt.X("month:O", sort=months), y="usd:Q", text="label:N")
-            for d in sorted(set(rend["dy"]))
+        # Just above the end of its own dashed line. An offset counted in text lines from the
+        # P50 label would put it a fixed number of pixels from that label, which on a tall
+        # dollar axis is far from the line it names (millions of dollars off). A white halo
+        # underneath keeps it legible where another curve's lines run through it (F12).
+        text = dict(align="right", dx=-6, dy=-10, fontSize=12)
+        enc = dict(x=alt.X("month:O", sort=months), y="usd:Q", text="label:N")
+        realized_labels += [
+            alt.Chart(rend)
+            .mark_text(**text, stroke="white", strokeWidth=4, strokeJoin="round")
+            .encode(**enc),
+            alt.Chart(rend).mark_text(**text, color=INK2).encode(**enc),
         ]
     ends = (
         pts.groupby("curve")
@@ -976,6 +980,7 @@ def f12_risk_spaghetti(
         lines,
         *realized_layers,
         point,
+        *realized_labels,  # above every line, so no curve strikes through them
         labels,
         alt.Chart(pd.DataFrame({"month": [as_of_month]}))
         .mark_rule(color=INK2, strokeDash=[2, 2])
