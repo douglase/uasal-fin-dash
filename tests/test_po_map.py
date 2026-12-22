@@ -153,3 +153,12 @@ def test_a_specs_totals_leave_out_the_fa_on_its_order():
     )
     row = B.hardware_status(hw, fact, 202610).iloc[0]
     assert row["encumbered"] == 100.0
+
+
+def test_a_pdm_bom_export_in_utf16_is_read(tmp_path):
+    """SolidWorks PDM writes its BOM export as UTF-16 with a byte-order mark; R6 reads it."""
+    text = "Level,Qty,Number,Name\n1,1,ESC-FA001.SLDASM,Top\n2,2,ESC-FP080.SLDPRT,Isolator\n"
+    for enc in ("utf-16", "utf-8-sig", "utf-8"):
+        path = tmp_path / f"bom-{enc}.csv"
+        path.write_text(text, encoding=enc)
+        assert B.bom_files(path) == {"esc-fa001.sldasm", "esc-fp080.sldprt"}

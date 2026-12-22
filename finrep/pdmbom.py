@@ -129,9 +129,24 @@ def read_specs(path: str | Path) -> pd.DataFrame:
     return df.rename(columns={"File": "file", "Spec": "spec", "Note": "note"})
 
 
+#: Encodings tried, in order, for a PDM BOM export: SolidWorks PDM writes UTF-16 with a byte-order
+#: mark; other tools write UTF-8 (with or without one) or Windows-1252. The order is pdmbomgen's.
+BOM_ENCODINGS = ("utf-8-sig", "utf-16", "cp1252")
+
+
 def bom_files(path: str | Path) -> set[str]:
-    """Filenames (``Number`` column, case-folded, stripped) present in a PDM BOM export."""
-    df = pd.read_csv(path, dtype=str, keep_default_na=False)
+    """Filenames (``Number`` column, case-folded, stripped) present in a PDM BOM export.
+
+    The file is read in the first of :data:`BOM_ENCODINGS` that decodes it.
+    """
+    for enc in BOM_ENCODINGS:
+        try:
+            df = pd.read_csv(path, dtype=str, keep_default_na=False, encoding=enc)
+            break
+        except (UnicodeDecodeError, UnicodeError):
+            continue
+    else:  # cp1252 decodes almost anything; reached only for a file no encoding reads
+        raise ValueError(f"{path}: cannot read the BOM export as {', '.join(BOM_ENCODINGS)}")
     col = "Number" if "Number" in df.columns else df.columns[2]
     return {str(v).strip().lower() for v in df[col] if str(v).strip()}
 
