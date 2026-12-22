@@ -42,7 +42,7 @@ figures, which sit beside its tables T1 to T8; before decision P84 the checks sh
 | CHK14 / CHK15 | hardware specs with no cost / with no WBS |
 | CHK16 | funding shortfall by fiscal year |
 | CHK17 | negative actuals (credits) by WBS |
-| CHK18 | encumbrances on hardware WBS elements with no `po_map` spec |
+| CHK18 | encumbrances on hardware WBS elements with no `po_map` spec (orders `po_map` places there by `wbs` on purpose are left out) |
 | CHK19 | rows posted after the as-of month (dropped) |
 | CHK23 | hardware specs whose actual + open orders already exceed Best |
 | CHK28 | with `[filter] accounts`, the other accounts found in the accounting data, left out of the report, with their rows and dollars |

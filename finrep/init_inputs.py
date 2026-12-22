@@ -44,7 +44,7 @@ EMPTY_TABS = {
     "rates": ["labor_category", "fy", "monthly_loaded_rate", "ere_rate", "escalation_pct"],
     "nonlabor_forecast": ["wbs", "eoc", "period", "amount", "basis", "note"],
     "spec_map": ["spec", "wbs", "eoc", "need_by", "phasing"],
-    "po_map": ["doc_number", "spec", "note"],
+    "po_map": ["doc_number", "spec", "wbs", "account", "pct", "note"],
     "baseline": ["wbs", "eoc", "period", "amount"],
     "changes": ["change_id", "date", "status", "wbs", "eoc", "period", "delta", "description"],
     "funding": ["fy", "source", "amount_available", "committed_total"],

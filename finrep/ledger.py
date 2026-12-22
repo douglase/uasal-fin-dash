@@ -9,7 +9,7 @@ Input files (paths from ``[paths]`` in ``finrep.toml``; all columns read as text
 ``actuals.csv``
     One row per posted non-payroll transaction:
     ``post_date, fiscal_year, fiscal_period, account, object_code, object_name, amount,
-    doc_number, vendor, description[, wbs]``.
+    doc_number, vendor, description[, wbs, po_number]``.
 ``payroll.csv``
     One row per payroll distribution line:
     ``fiscal_year, fiscal_period, account, object_code, person_id, salary_or_ere, hours, amount``.
@@ -18,16 +18,18 @@ Input files (paths from ``[paths]`` in ``finrep.toml``; all columns read as text
 ``encumbrances.csv``
     Encumbrance *transactions* (positive when a commitment is recorded, negative when it is
     relieved): ``fiscal_year, fiscal_period, account, object_code, doc_number, vendor, amount,
-    description``.
+    description[, po_number]``. The optional ``po_number`` names the purchase order a line belongs
+    to (a payment, an amendment, the order's F&A), so ``po_map`` can map the order once (P89).
 ``control_totals.csv``
     The accounting system's own cumulative totals per account and period, used by check R2:
     ``fiscal_year, fiscal_period, account, cum_expense, open_encumbrance``.
 
 WBS assignment, in order of precedence: an explicit ``wbs`` on the row; the purchase order's
-pdmbomgen spec (``po_map`` -> ``costs.csv`` ``WBS``); the person's ``team_map`` row (labor);
-the account's ``default_wbs``. Unmapped rows are warnings CHK01/CHK02/CHK04 and fail R4 when the
-account is in scope. Rows posted after the as-of month are dropped with warning CHK19 (the extract
-may run past the last closed month; actuals for open months are never reported).
+``po_map`` row, by document or purchase order number: its ``wbs`` (split by ``pct`` across
+several rows), else its pdmbomgen spec's (``costs.csv`` ``WBS``); the person's ``team_map`` row
+(labor); the account's ``default_wbs``. Unmapped rows are warnings CHK01/CHK02/CHK04 and fail R4
+when the account is in scope. Rows posted after the as-of month are dropped with warning CHK19
+(the extract may run past the last closed month; actuals for open months are never reported).
 """
 
 from __future__ import annotations
@@ -84,6 +86,7 @@ FACT_COLUMNS = [
 WBS_RULES = {
     "row": "the row's own wbs column",
     "po_map": "po_map.csv order -> costs.csv spec WBS",
+    "po_map_wbs": "po_map.csv order -> its wbs",
     "team_map": "the person's team_map.csv row",
     "unmapped": "the account's default_wbs (person not in team_map, CHK04)",
     "default": "the account's default_wbs in accounts.csv",
@@ -357,31 +360,41 @@ def split_labor(lab: pd.DataFrame, shares: pd.DataFrame) -> pd.DataFrame:
     for c in ("team", "wbs", "labor_category"):
         out[c] = out[c].fillna("")
     out["share"] = out["share"].fillna(1.0)
-    split = out["_line"].duplicated(keep=False)
-    if split.any():
-        amt = pd.to_numeric(out["amount"], errors="coerce").fillna(0.0)
-        part = (amt * out["share"]).round(2)
-        part[~split] = amt[~split]
-        cents = (
-            amt.groupby(out["_line"]).transform("first")
-            - part.groupby(out["_line"]).transform("sum")
-        ).round(2)
-        top = (
-            out.assign(_s=out["share"]).sort_values(["_line", "_s"], ascending=[True, False]).index
-        )
-        first = pd.Series(False, index=out.index)
-        first[top[~out.loc[top, "_line"].duplicated()]] = True
-        out["amount"] = (part + cents.where(first & split, 0.0)).round(2)
-        for c in ("hours", "fte"):
-            out.loc[split, c] = (
-                pd.to_numeric(out.loc[split, c], errors="coerce").fillna(0.0)
-                * out.loc[split, "share"]
-            ).round(4)
+    out = _split_shares(out)
     return (
         out.sort_values("_line", kind="stable")
         .drop(columns=["_line", "share"])
         .reset_index(drop=True)
     )
+
+
+def _split_shares(out: pd.DataFrame) -> pd.DataFrame:
+    """Split the ``amount`` of lines that appear on several rows (same ``_line``) by ``share``.
+
+    To the cent, with any rounding cent on the largest share so every line still sums to its
+    original amount; ``hours`` and ``fte``, when present, in proportion. Rows of a line that
+    appears once keep it whole.
+    """
+    split = out["_line"].duplicated(keep=False)
+    if not split.any():
+        return out
+    amt = pd.to_numeric(out["amount"], errors="coerce").fillna(0.0)
+    part = (amt * out["share"]).round(2)
+    part[~split] = amt[~split]
+    cents = (
+        amt.groupby(out["_line"]).transform("first") - part.groupby(out["_line"]).transform("sum")
+    ).round(2)
+    top = out.assign(_s=out["share"]).sort_values(["_line", "_s"], ascending=[True, False]).index
+    first = pd.Series(False, index=out.index)
+    first[top[~out.loc[top, "_line"].duplicated()]] = True
+    out["amount"] = (part + cents.where(first & split, 0.0)).round(2)
+    for c in ("hours", "fte"):
+        if c in out.columns:
+            out.loc[split, c] = (
+                pd.to_numeric(out.loc[split, c], errors="coerce").fillna(0.0)
+                * out.loc[split, "share"]
+            ).round(4)
+    return out
 
 
 #: Columns of :func:`unmapped_people`.
@@ -478,27 +491,73 @@ def unmapped_people(payroll: pd.DataFrame, team_map: pd.DataFrame) -> pd.DataFra
     return out[UNMAPPED_COLUMNS].reset_index(drop=True)
 
 
-def _spec_of(po: pd.DataFrame | None, doc: str) -> str:
-    """Look up the ``po_map`` spec of a document number (``""`` when unmapped).
+def _po_map_table(po_map: pd.DataFrame | None) -> pd.DataFrame | None:
+    """Normalize ``po_map.csv`` for :func:`_map_orders` (None when the table is empty).
+
+    Columns ``_key`` (``doc_number``), ``spec``, ``_po_wbs`` (``wbs``), ``_acct`` (``account``,
+    ``""`` for every account) and ``share`` (``pct`` / 100, 1 when blank). Rule R7 has checked the
+    table (:func:`finrep.config._po_map_issues`).
+    """
+    if po_map is None or not len(po_map):
+        return None
+    col = lambda c: po_map.get(c, pd.Series("", index=po_map.index)).astype(str).str.strip()  # noqa: E731
+    return pd.DataFrame(
+        {
+            "_key": col("doc_number"),
+            "spec": col("spec"),
+            "_po_wbs": col("wbs").map(try_norm),
+            "_acct": col("account"),
+            "share": pd.to_numeric(col("pct").replace("", "100"), errors="coerce") / 100.0,
+        }
+    ).reset_index(drop=True)
+
+
+def _map_orders(df: pd.DataFrame, pm: pd.DataFrame | None) -> pd.DataFrame:
+    """Give actual or encumbrance rows their ``po_map`` ``spec`` and ``_po_wbs`` (P89).
+
+    A row matches the ``po_map`` rows whose ``doc_number`` is the row's ``doc_number``, or else its
+    ``po_number`` (the purchase order a payment, amendment or F&A line belongs to, when the
+    adapter gives it). Rows naming the row's account win over rows for every account. A line
+    matched by several rows (a split) becomes one row per share, ``amount`` to the cent with any
+    rounding cent on the largest share, as :func:`split_labor` splits a person's payroll.
 
     Parameters
     ----------
-    po : pandas.DataFrame or None
-        The ``po_map`` table indexed by ``doc_number`` (None when the table is empty).
-    doc : str
-        A row's ``doc_number``.
+    df : pandas.DataFrame
+        Rows with ``account``, ``amount`` and ``doc_number`` (optional ``po_number``).
+    pm : pandas.DataFrame or None
+        From :func:`_po_map_table`.
 
     Returns
     -------
-    str
-        The first ``spec`` on file for the document, or ``""`` when it is not mapped.
+    pandas.DataFrame
+        ``df`` with ``spec`` and ``_po_wbs`` (``""`` when unmapped), split rows in place.
     """
-    if po is None or doc == "" or doc not in po.index:
-        return ""
+    df = df.copy()
+    if pm is None or not len(df):
+        df["spec"], df["_po_wbs"] = "", ""
+        return df
+    text = lambda c: (  # noqa: E731
+        df[c].fillna("").astype(str).str.strip()
+        if c in df.columns
+        else pd.Series("", index=df.index)
+    )
+    keys = set(pm["_key"])
+    doc, po_no, acct = text("doc_number"), text("po_number"), text("account")
+    key = doc.where(doc.isin(keys), po_no.where(po_no.isin(keys), ""))
+    own = set(zip(pm["_key"], pm["_acct"]))
+    df["_line"] = range(len(df))
+    df["_key"] = key.values
+    df["_acct"] = [a if (k, a) in own else "" for k, a in zip(key, acct)]
+    out = df.merge(pm, on=["_key", "_acct"], how="left", sort=False)
+    out["spec"] = out["spec"].fillna("")
+    out["_po_wbs"] = out["_po_wbs"].fillna("")
+    out["share"] = out["share"].fillna(1.0)
+    out = _split_shares(out)
     return (
-        str(po.loc[doc, "spec"])
-        if not isinstance(po.loc[doc], pd.DataFrame)
-        else str(po.loc[doc].iloc[0]["spec"])
+        out.sort_values("_line", kind="stable")
+        .drop(columns=["_line", "_key", "_acct", "share"])
+        .reset_index(drop=True)
     )
 
 
@@ -525,7 +584,7 @@ def _wbs_from_spec(hw: pd.DataFrame | None, spec: str) -> str:
 def _place_nonlabor(
     df: pd.DataFrame, ac: pd.DataFrame, hw: pd.DataFrame | None, row_wbs: bool
 ) -> None:
-    """Give non-labor rows their WBS and ``wbs_rule``: row ``wbs`` > ``spec`` > ``default_wbs``.
+    """Give non-labor rows their WBS and ``wbs_rule``: row ``wbs`` > ``po_map`` > ``default_wbs``.
 
     Parameters
     ----------
@@ -541,17 +600,25 @@ def _place_nonlabor(
 
     Notes
     -----
-    The rules are :data:`WBS_RULES` ``row``, ``po_map`` and ``default``, in that order.
+    The rules are :data:`WBS_RULES` ``row``, ``po_map_wbs`` or ``po_map`` (the ``po_map`` row's
+    own ``wbs``, else its spec's) and ``default``, in that order. ``_po_wbs`` (from
+    :func:`_map_orders`) is consumed.
     """
     explicit = (
         df["wbs"].map(try_norm)
         if row_wbs and "wbs" in df.columns
         else pd.Series("", index=df.index)
     )
+    from_map = (
+        df.pop("_po_wbs").fillna("").astype(str)
+        if "_po_wbs" in df.columns
+        else pd.Series("", index=df.index)
+    )
     from_spec = df["spec"].map(lambda s: _wbs_from_spec(hw, s))
-    df["wbs"] = explicit.where(explicit.ne(""), from_spec)
+    df["wbs"] = explicit.where(explicit.ne(""), from_map.where(from_map.ne(""), from_spec))
     df["wbs_rule"] = WBS_RULES["row"]
     df.loc[explicit.eq(""), "wbs_rule"] = WBS_RULES["po_map"]
+    df.loc[explicit.eq("") & from_map.ne(""), "wbs_rule"] = WBS_RULES["po_map_wbs"]
     df.loc[df["wbs"].eq(""), "wbs_rule"] = WBS_RULES["default"]
     df["wbs"] = df["wbs"].where(df["wbs"].ne(""), df["account"].map(ac["default_wbs"]))
 
@@ -602,7 +669,7 @@ def _actual_rows(
     ledger : Ledger
         Its ``actuals`` frame.
     ac, po, hw : pandas.DataFrame
-        ``accounts`` indexed by ``account``, ``po_map`` indexed by ``doc_number`` (or None) and
+        ``accounts`` indexed by ``account``, ``po_map`` from :func:`_po_map_table` (or None) and
         the hardware model indexed by ``spec`` (or None).
 
     Returns
@@ -612,9 +679,7 @@ def _actual_rows(
     """
     gl = ledger.actuals.copy()
     gl["source"], gl["kind"] = "ledger_actual", "actual"
-    gl["spec"] = (
-        gl["doc_number"].map(lambda d: _spec_of(po, d)) if "doc_number" in gl.columns else ""
-    )
+    gl = _map_orders(gl, po)
     _place_nonlabor(gl, ac, hw, row_wbs=True)
     gl["team"], gl["person_key"], gl["labor_category"], gl["salary_or_ere"] = "", "", "", ""
     gl["fte"], gl["hours"] = 0.0, 0.0
@@ -685,7 +750,7 @@ def _encumbrance_rows(
     if not len(enc):
         return enc
     enc["source"], enc["kind"] = "ledger_encumbrance", "encumbrance"
-    enc["spec"] = enc["doc_number"].map(lambda d: _spec_of(po, d))
+    enc = _map_orders(enc, po)
     _place_nonlabor(enc, ac, hw, row_wbs=False)
     enc["team"], enc["person_key"], enc["labor_category"], enc["salary_or_ere"] = "", "", "", ""
     enc["fte"], enc["hours"], enc["post_date"] = 0.0, 0.0, ""
@@ -714,7 +779,8 @@ def _assemble(
     fy_start_month : int
         For the calendar columns (:func:`_calendar`).
     explain : bool
-        Keep the ``wbs_rule`` column after :data:`FACT_COLUMNS`.
+        Unused: ``wbs_rule`` is always kept after :data:`FACT_COLUMNS` here (CHK18 reads it) and
+        :func:`build_fact_actuals` drops it unless asked to explain.
 
     Returns
     -------
@@ -733,7 +799,7 @@ def _assemble(
         for c in ("object_name", "description", "vendor", "doc_number", "post_date"):
             if c not in df.columns:
                 df[c] = ""
-    cols = FACT_COLUMNS + (["wbs_rule"] if explain else [])
+    cols = FACT_COLUMNS + ["wbs_rule"]  # dropped by build_fact_actuals unless explain
     fc = pd.concat([df.reindex(columns=cols) for df in parts], ignore_index=True)
     fc = _calendar(fc, fy_start_month)
     fc["amount"] = fc["amount"].astype(float).round(2)
@@ -782,7 +848,8 @@ def _unmapped_warnings(
         Whether the ledger had encumbrance rows (CHK18 is only computed then).
     warn : dict of str to pandas.DataFrame
         Gets ``CHK01`` (object codes with no ``eoc``, per account), ``CHK02`` (accounts not in
-        ``accounts.csv``) and ``CHK18`` (encumbrances on a hardware WBS with no ``po_map`` spec).
+        ``accounts.csv``) and ``CHK18`` (encumbrances on a hardware WBS with no ``po_map`` spec,
+        except orders ``po_map`` places there by ``wbs`` on purpose).
     """
     warn["CHK01"] = (
         fc[fc["eoc"].isna()]
@@ -795,7 +862,10 @@ def _unmapped_warnings(
     )
     if hw is not None and has_enc:
         hw_wbs = set(hw["wbs"])
-        e = fc[(fc["kind"] == "encumbrance") & fc["wbs"].isin(hw_wbs) & fc["spec"].eq("")]
+        chosen = fc.get("wbs_rule", pd.Series("", index=fc.index)).eq(WBS_RULES["po_map_wbs"])
+        e = fc[
+            (fc["kind"] == "encumbrance") & fc["wbs"].isin(hw_wbs) & fc["spec"].eq("") & ~chosen
+        ]
         warn["CHK18"] = e.groupby(["account", "doc_number"])["amount"].sum().reset_index()
 
 
@@ -843,7 +913,7 @@ def build_fact_actuals(
     oc = project.table("object_codes").set_index("object_code")
     ac = project.table("accounts").set_index("account")
     tm = project.table("team_map").copy()
-    po = project.table("po_map").set_index("doc_number") if len(project.table("po_map")) else None
+    po = _po_map_table(project.table("po_map"))
     hw = hardware.set_index("spec") if hardware is not None and len(hardware) else None
     salt = _salt(salt_file or project.root / "data" / ".salt")
     warn: dict[str, pd.DataFrame] = {}
@@ -856,4 +926,6 @@ def build_fact_actuals(
     fc = _assemble(parts, oc, ac, project.fy_start_month, explain)
     fc = _drop_open_months(fc, project.as_of_ord, warn)
     _unmapped_warnings(fc, hw, len(enc) > 0, warn)
+    if not explain:
+        fc = fc.drop(columns=["wbs_rule"])
     return fc, warn

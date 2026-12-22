@@ -278,6 +278,10 @@ def hardware_status(hw: pd.DataFrame, fact: pd.DataFrame, as_of_ord: int) -> pd.
         ``actual + encumbered > best``.
     """
     f = fact[fact["period_ord"] <= as_of_ord]
+    if (
+        "eoc" in f.columns
+    ):  # a spec's cost basis is direct cost; F&A on its order is not part of it (P89)
+        f = f[f["eoc"].ne("INDIRECT")]
     act = f[f["kind"].eq("actual")].groupby("spec")["amount"].sum()
     enc = f[f["kind"].eq("encumbrance")].groupby("spec")["amount"].sum()
     out = hw[

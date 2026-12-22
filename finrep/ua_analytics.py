@@ -95,6 +95,7 @@ __all__ = [
     "check_enc1",
     "encumbrance_lines",
     "COPY_RULES",
+    "PURCHASING_DOCUMENTS",
     "check_f25",
     "check_f30",
     "checks",
@@ -195,6 +196,7 @@ READ_COLUMNS: dict[str, frozenset] = {
             "Period Number",
             "Document",
             "Document Number",
+            "Reference Document Number",
             "Vendor Name",
             "Category Description",
             "Current Month Actuals",
@@ -715,6 +717,20 @@ def _vendor(v) -> str:
     return "" if s == "-" else s
 
 
+#: General-ledger document types of UA's purchasing system, whose ``Reference Document Number`` is
+#: the purchase order number: the order, its amendments, close, void and reopen, payment requests
+#: and credit memos (P89). The F&A encumbrance of an order is a ``PO`` line with no vendor.
+PURCHASING_DOCUMENTS = frozenset({"PO", "POA", "POC", "POV", "POR", "PREQ", "PRNC", "CM", "CMNC"})
+
+
+def _po_number(gl: pd.DataFrame) -> pd.Series:
+    """Give each GL line of a purchasing document its purchase order number, else ``""`` (P89)."""
+    if "ref_doc" not in gl.columns:
+        return pd.Series("", index=gl.index, dtype=object)
+    ref = gl["ref_doc"].astype(str).str.strip()
+    return ref.where(gl["document"].isin(PURCHASING_DOCUMENTS) & ref.ne(""), "")
+
+
 def canon_gl(e: Export) -> pd.DataFrame:
     """General-ledger detail -> canonical columns (``balance_type`` crosswalked, else ``""``)."""
     bt = _col(e, _first(e, BALANCE_TYPE_COLUMNS), _label)
@@ -729,6 +745,7 @@ def canon_gl(e: Export) -> pd.DataFrame:
             "period_label": _col(e, "Period Number", code_str),
             "document": _col(e, "Document", code_str),
             "doc_number": _col(e, "Document Number", code_str),
+            "ref_doc": _col(e, "Reference Document Number", _vendor),
             "vendor": _col(e, "Vendor Name", _vendor),
             "description": _col(e, _first(e, DESCRIPTION_COLUMNS), code_str),
             "balance_type_label": bt,
@@ -859,7 +876,7 @@ def _row_key(df: pd.DataFrame, without=()) -> pd.Series:
         c
         for c in df.columns
         if not c.startswith("src_")
-        and c not in ("period_label", "balance_type_label", "flag_label", *without)
+        and c not in ("period_label", "balance_type_label", "flag_label", "ref_doc", *without)
     ]
     key = df[content].apply(
         lambda col: col.map(str)
@@ -1340,6 +1357,7 @@ def to_ledger(months: list[Month]) -> Ledger:
             "object_name": ac["object_name"],
             "amount": ac["amount"].astype(float),
             "doc_number": ac["doc_number"],
+            "po_number": _po_number(ac),
             "vendor": ac["vendor"],
             "description": ac["description"],
             "wbs": "",
@@ -1353,6 +1371,7 @@ def to_ledger(months: list[Month]) -> Ledger:
             "account": en["account"],
             "object_code": en["object_code"],
             "doc_number": en["doc_number"],
+            "po_number": _po_number(en),
             "vendor": en["vendor"],
             "amount": en["enc_amount"].astype(float),
             "description": en["description"],

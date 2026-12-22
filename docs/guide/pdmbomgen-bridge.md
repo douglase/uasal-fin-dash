@@ -27,7 +27,8 @@ column through untouched. The budget repository adds three:
 - **Cost-only specs**: `costs.csv` rows whose spec covers no BOM file (planned ahead of CAD). The pdmbomgen total omits them
   (warning V16); finrep carries them as their own lines, marks them `in_bom = False`, and excludes them from R6 (decision P30).
 - **Per-spec status** (`hardware_status`): `actual` and `encumbered` come from `fact_cost` rows tied to the spec through
-  `po_map.csv`; `remaining = max(Best − actual, encumbered)`, so the forecast never drops below what is already on order.
+  `po_map.csv` (by document or purchase order number; F&A on the order is left out, since Best is a direct cost; P89);
+  `remaining = max(Best − actual, encumbered)`, so the forecast never drops below what is already on order.
   `[closed]` in the note zeroes it. Uncosted specs (no WAG/ROM/Quote) are warning CHK14 and are shown as *uncosted*, never $0.
   A spec whose actual + open orders already exceed Best is warning CHK23: the estimate is stale.
 - **Phasing** (`hardware_etc_rows`): the remainder is a forecast row in the `Need By` month, or the month after the as-of month if

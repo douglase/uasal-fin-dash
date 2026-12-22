@@ -778,6 +778,43 @@ def _lien_issues(liens: pd.DataFrame, wbs: pd.DataFrame | None) -> list[str]:
     return out
 
 
+def _po_map_issues(po_map: pd.DataFrame, wbs: pd.DataFrame | None) -> list[str]:
+    """Return what is wrong with ``po_map.csv``, one message per problem (rule R7, P89).
+
+    Every row needs a ``doc_number`` (a document number or a purchase order number) and either a
+    ``spec`` or a ``wbs`` of ``wbs.csv``, not both. The rows of one ``doc_number`` and ``account``
+    (blank: every account) split it by ``pct``, which must be numbers above 0 adding to 100; a
+    split row cannot name a spec, so a spec's actuals and open orders are never a share of a line.
+    """
+    out = []
+    col = lambda c: po_map.get(c, pd.Series("", index=po_map.index)).astype(str).str.strip()  # noqa: E731
+    doc, spec, code, acct, pct_raw = (
+        col("doc_number"),
+        col("spec"),
+        col("wbs"),
+        col("account"),
+        col("pct"),
+    )
+    pct = pd.to_numeric(pct_raw.replace("", "100"), errors="coerce")
+    codes = set(wbs["wbs"]) if wbs is not None else None
+    known = code.map(try_norm).isin(codes) if codes is not None else code.ne("")
+    group = doc + "\x1f" + acct
+    split = group.duplicated(keep=False)
+    total = pct.groupby(group).transform("sum")
+    for bad, message in (
+        (doc.eq(""), "doc_number missing"),
+        (spec.eq("") & code.eq(""), "needs a spec or a wbs"),
+        (spec.ne("") & code.ne(""), "has both a spec and a wbs"),
+        (code.ne("") & ~known, "wbs is not a code of wbs.csv"),
+        (~(pct > 0) | (pct > 100), "pct is not a number above 0 and at most 100"),
+        (split & spec.ne(""), "a split row cannot name a spec"),
+        ((total - 100).abs() > 1e-6, "pct of one doc_number and account does not add to 100"),
+    ):
+        if bad.any():
+            out.append(f"{message}: {sorted(set(doc[bad]))}")
+    return out
+
+
 def _check_enumerations(p: Project) -> None:
     """Check ``object_codes.eoc``, ``changes.status``, ``team_map`` shares and funding months (R7).
 
@@ -802,6 +839,9 @@ def _check_enumerations(p: Project) -> None:
     tm = p.tables.get("team_map")
     if tm is not None and len(tm):
         p.issues.extend(team_map_shares(tm)[1])
+    pm = p.tables.get("po_map")
+    if pm is not None and len(pm):
+        p.issues.extend(Issue("R7", "po_map", m) for m in _po_map_issues(pm, p.tables.get("wbs")))
     li = p.tables.get("liens")
     if li is not None and len(li):
         p.issues.extend(Issue("R7", "liens", m) for m in _lien_issues(li, p.tables.get("wbs")))

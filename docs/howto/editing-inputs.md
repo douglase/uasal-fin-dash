@@ -137,8 +137,22 @@ page says how); otherwise download it from the pipeline's artifacts (`out/histor
 
 ### `po_map.csv`: purchase orders mapped to hardware specifications
 
-`doc_number, spec, note`. Ties invoices and open purchase orders (PO) in the accounting extract to the engineering
-budget's specification ids, so the hardware table can show actual against estimate per specification.
+`doc_number, spec, wbs, account, pct, note` (`wbs`, `account` and `pct` optional). Ties invoices and open purchase
+orders (PO) in the accounting extract to the engineering budget's specification ids, so the hardware table can show
+actual against estimate per specification, or to a work element for an order that buys no hardware (a subaward, a
+consultant).
+
+- `doc_number` is a document number of the extract or a purchase order number. A line matches its own document
+  first, then its purchase order, so one row for the order also catches its payments, amendments and F&A. Map a
+  document on its own when one order buys items for different specifications.
+- Each row names a `spec` or a `wbs`, not both. F&A on an order lands on the order's work element but is never
+  counted in the specification's actual or open order.
+- Several rows for one `doc_number` split it: give each a `wbs` and a `pct`, adding to 100. Lines are split to
+  the cent. A specification cannot be split.
+- `account` limits a row to one account (for an order charged to two task orders); a row naming the account wins
+  over a row for every account.
+
+Unless a row is right, the build stops (rule R7).
 
 ### `liens.csv`: liens and threats against the reserve
 

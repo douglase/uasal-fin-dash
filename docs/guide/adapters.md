@@ -10,8 +10,10 @@ Reads four flat CSV files, listed in [Editing the inputs](../howto/editing-input
 
 - **Money** parses `$12,000.50` and `12000.5`; anything else is an error, never a silent zero.
 - **Periods** are `(fiscal_year, fiscal_period)` in the files; the calendar view is derived from `fy_start_month`.
-- **WBS assignment**, in order: an explicit `wbs` on the row; the purchase order's pdmbomgen spec (`po_map` → `costs.csv`
-  `WBS`); the person's `team_map` rows (payroll: a person with several rows has each payroll line split across them
+- **WBS assignment**, in order: an explicit `wbs` on the row; the row's `po_map` entry, matched on its document
+  number or else its purchase order number (`po_number`, so a payment, an amendment and the order's F&A follow the
+  order; P89): the entry's `wbs`, split by `pct` when the order has several rows, else its pdmbomgen spec's
+  (`costs.csv` `WBS`); the person's `team_map` rows (payroll: a person with several rows has each payroll line split across them
   by `alloc_pct`, to the cent, decision P69); the account's `default_wbs`. People who fell back to the default are
   reported (warning CHK04). Non-labor rows on the default WBS are not warned about as such, so keep `po_map` and the
   `wbs` column of the extract complete; when they land on an element with no budget, CHK33 lists it, and
@@ -106,7 +108,7 @@ the comparison UA2. There is no posting-window logic, derived history or replay,
 
 | Frame | Rows | Columns ← raw |
 |---|---|---|
-| `actuals` | GL detail, balance type AC, consolidation not labor (D6) | `post_date` ← Post Date (ISO), `fiscal_year` ← Fiscal Year, `fiscal_period` ← Period Number, `account`, `object_code` (4-digit text), `object_name` ← Object Code Name, `amount` ← Current Month Actuals, `doc_number` ← Document Number, `vendor` ← Vendor Name (`-` → blank), `description` ← a line-description column if present (`DESCRIPTION_COLUMNS`; `Document Description` is not one), `wbs` blank |
+| `actuals` | GL detail, balance type AC, consolidation not labor (D6) | `post_date` ← Post Date (ISO), `fiscal_year` ← Fiscal Year, `fiscal_period` ← Period Number, `account`, `object_code` (4-digit text), `object_name` ← Object Code Name, `amount` ← Current Month Actuals, `doc_number` ← Document Number, `po_number` ← Reference Document Number on purchasing documents only (`PURCHASING_DOCUMENTS`: PO, POA, POC, POV, POR, PREQ, PRNC, CM, CMNC; the order's F&A line is a `PO` line with no vendor), else blank (P89), `vendor` ← Vendor Name (`-` → blank), `description` ← a line-description column if present (`DESCRIPTION_COLUMNS`; `Document Description` is not one), `wbs` blank |
 | `encumbrances` | GL detail, balance type EX or IE | as for actuals; `amount` ← Encumbrance Amount (issue +, relief −) |
 | `payroll` | every payroll report, after D4 | `fiscal_year`, `fiscal_period` ← Fiscal Period, `account`, `object_code`, `person_id` ← Employee Id (hashed in `fact_cost`), `salary_or_ere`, `hours` ← Hours Worked, `amount` ← Expenditure Amount |
 | `purchase_orders` | the newest month's PO report, when it has an `Encumbrance Flag` (otherwise None) | `account`, `po_number` ← PO Number, `frs_po_number`, `vendor` ← Vendor (Ledger Entry Description), `object_code`, `status` ← Encumbrance Flag (open / closed), `fiscal_year`, `fiscal_period` ← Period Number (blank for `BB`), `transaction_date`, `available` ← Available Balance of Encumbrance, `liquidated` ← Liquidated Encumbrance. Management information only: never cost |
