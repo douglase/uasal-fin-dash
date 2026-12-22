@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# SPDX-FileCopyrightText: 2026 E Douglas, University of Arizona and contributors
 """`finrep report`: execute the notebook on out/ and export offline HTML (plan M7)."""
 
 from __future__ import annotations

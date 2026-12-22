@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# SPDX-FileCopyrightText: 2026 E Douglas, University of Arizona and contributors
 """Monte Carlo cost risk on the estimate at completion (P77).
 
 Labor is drawn by WBS element and hardware by spec.

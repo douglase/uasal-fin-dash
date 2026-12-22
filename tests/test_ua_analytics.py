@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# SPDX-FileCopyrightText: 2026 E Douglas, University of Arizona and contributors
 """The UA Analytics adapter (:mod:`finrep.ua_analytics`) on synthetic month-end exports.
 
 Synthetic data only, built in ``tmp_path`` by :mod:`tests.ua_synth`; invented accounts (1000001,

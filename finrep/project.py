@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# SPDX-FileCopyrightText: 2026 E Douglas, University of Arizona and contributors
 """Drive the generic pipeline: ``finrep build`` and ``finrep report`` with ``-c finrep.toml``.
 
 :func:`build` reads a project (:mod:`finrep.config`), the ledger (:mod:`finrep.ledger`, or the raw

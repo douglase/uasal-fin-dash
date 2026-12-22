@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# SPDX-FileCopyrightText: 2026 E Douglas, University of Arizona and contributors
 """WBS code normalization and R10 (WBS integrity) validation.
 
 Codes carry NO leading zeros (5.1.7.1).

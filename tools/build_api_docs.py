@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
+# SPDX-FileCopyrightText: 2026 E Douglas, University of Arizona and contributors
 """Render finrep's numpydoc docstrings to Markdown for the docsify site (``automodapi`` stand-in).
 
 Astropy documents every public module with ``sphinx-automodapi``: a module page with the module

@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
+# SPDX-FileCopyrightText: 2026 E Douglas, University of Arizona and contributors
 """Profile an uncontrolled UA Analytics .xlsx into a small, upload-safe markdown summary.
 
 Implements milestone M1 of the project plan: the implementing Claude

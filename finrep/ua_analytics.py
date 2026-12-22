@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# SPDX-FileCopyrightText: 2026 E Douglas, University of Arizona and contributors
 """UA Analytics adapter: raw University of Arizona reports -> :class:`finrep.ledger.Ledger`.
 
 The monthly workbooks (:mod:`finrep.workbook`) were assembled by hand from UA Analytics; this

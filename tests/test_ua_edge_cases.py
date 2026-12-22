@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# SPDX-FileCopyrightText: 2026 E Douglas, University of Arizona and contributors
 """Edge cases of the UA adapter's copy detection, encumbrances and ENC1 (review of P88).
 
 They pin behaviour down, including the four defects the review found and P88 then fixed (the

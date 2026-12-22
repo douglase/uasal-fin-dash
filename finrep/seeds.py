@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# SPDX-FileCopyrightText: 2026 E Douglas, University of Arizona and contributors
 """Seed-table builders for the control workbook (plan §3.3–3.5; decisions P13, P14, P20, P23).
 
 Pure Python (no pandas) so it runs in browser sessions. Rules are deliberately simple

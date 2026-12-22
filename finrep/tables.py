@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# SPDX-FileCopyrightText: 2026 E Douglas, University of Arizona and contributors
 """Report tables T1-T8 as pure pandas builders (plan §2.1).
 
 Every builder takes the assembled, rolled-up ``fact_cost`` and the :class:`~finrep.config.Project`

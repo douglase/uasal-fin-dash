@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# SPDX-FileCopyrightText: 2026 E Douglas, University of Arizona and contributors
 """A person split across several team_map rows (decision P69).
 
 Labor is divided by alloc_pct, to the cent.

@@ -1,5 +1,8 @@
+# SPDX-License-Identifier: MIT
+# SPDX-FileCopyrightText: 2026 E Douglas, University of Arizona and contributors
 [build-system]
-requires = ["setuptools>=68"]
+# >=77 for the SPDX string form of project.license and license-files
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -7,7 +10,8 @@ name = "finrep"
 version = "0.2.0.dev0"
 description = "NF 533-traceable monthly cost reports and cost-at-completion briefs for instrument projects"
 readme = "README.md"
-license = { file = "LICENSE" }
+license = "MIT"
+license-files = ["LICENSE"]
 requires-python = ">=3.10"
 # the report packages are core: `finrep report` is a core command (P59)
 dependencies = ["pandas>=2.0", "openpyxl>=3.1", "tomli>=2.0; python_version < '3.11'",
@@ -26,7 +30,7 @@ finrep = "finrep.cli:main"
 packages = ["finrep"]
 
 [tool.setuptools.package-data]
-finrep = ["notebooks/*.ipynb"]     # the shipped reports: a data repository's CI runs them from the installed package
+finrep = ["notebooks/*.ipynb", "chart_bundle_notice.txt"]     # the shipped reports: a data repository's CI runs them from the installed package
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

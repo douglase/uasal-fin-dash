@@ -51,6 +51,7 @@ render them offline through `vega_bundle_html` and `embed_html`.
 - `MUTED` = `'#b8bcc2'`
 - `EOC_COLOR` = `{'LABOR_DIRECT': '#257de0', 'FRINGE': '#f47230', 'INDIRECT': '#00b894', 'SUBCONTRACT': '#f2a600', 'MATERIALS': '#ee7fac', 'EQUIPMENT': '#008a17', 'TRAVEL': '...`
 - `MATURITY_COLOR` = `{'Quote': '#257de0', 'ROM': '#00b894', 'WAG': '#f2a600', 'uncosted': '#b8bcc2'}`
+- `BUNDLE_NOTICE` = `PosixPath('<repo>/finrep/chart_bundle_notice.txt')`
 - `RISK_COLOR` = `{'Labor': '#6a4ce2', 'Hardware': '#f2a600', 'Total': '#257de0'}`
 - `REALIZED_COLOR` = `{'Labor': '#4c37a3', 'Hardware': '#ae7800', 'Total': '#1b5aa1'}`
 - `RESERVE_PARTS` = `['Reserve', 'Lien, encumbered', 'Lien, not encumbered', 'Threat']`
@@ -371,3 +372,5 @@ finrep.figures.vega_bundle_html() -> 'str'
 ```
 
 `<script>` tag inlining the vega-embed bundle so the exported HTML works offline.
+
+`BUNDLE_NOTICE`, naming the libraries in the bundle and their licenses, comes first.

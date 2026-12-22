@@ -25,3 +25,7 @@ __pycache__/
 .coverage
 .coverage.*
 htmlcov/
+
+# packaging leftovers (pip wheel ., python -m build)
+build/
+dist/

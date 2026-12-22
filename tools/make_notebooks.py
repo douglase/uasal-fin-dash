@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
+# SPDX-FileCopyrightText: 2026 E Douglas, University of Arizona and contributors
 """Write the generic ledger-project report notebook (outputs empty; committed). Plan §2, M7.
 
 ``finrep/notebooks/ledger_cost_report.ipynb`` is one document for both audiences: it opens with a

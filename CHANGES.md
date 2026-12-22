@@ -7,6 +7,10 @@ Dates are ISO; decision ids (`P<n>`) refer to the [decision log](docs/developmen
 
 ### New Features
 
+- **Open-source release review** (decision P89): SPDX license and copyright lines on every source file; the license
+  texts of the vendored docsify and Prism files; a notice in every generated report naming the chart libraries it
+  carries; a license scan on every pull request (`.github/workflows/scancode.yml`,
+  `scripts/check_scancode_allowlist.py`); Dependabot; and a *License notes* page in the documentation.
 - **UA Analytics adapter** (decision P88): genuine repeated transactions in the general ledger and payroll are no
   longer dropped as pasted copies (a stretch starts at a repeated header or a step back of two months or more; the
   PO report keeps its rule); the payroll row key adds the earn date and payroll document, among exports that all

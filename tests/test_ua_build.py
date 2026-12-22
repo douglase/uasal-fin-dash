@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# SPDX-FileCopyrightText: 2026 E Douglas, University of Arizona and contributors
 """The UA workbook pipeline end to end: ``finrep build RAW --out --inputs`` on synthetic data."""
 
 import json

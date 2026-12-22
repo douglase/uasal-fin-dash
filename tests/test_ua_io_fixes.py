@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# SPDX-FileCopyrightText: 2026 E Douglas, University of Arizona and contributors
 """Robustness fixes to the UA workbook readers (UA Analytics adapter plan, step 1).
 
 Synthetic data only; invented account numbers.

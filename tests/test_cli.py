@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# SPDX-FileCopyrightText: 2026 E Douglas, University of Arizona and contributors
 """``finrep`` subcommands in ledger mode, in process (the UA mode is in test_ua_build.py)."""
 
 import pytest

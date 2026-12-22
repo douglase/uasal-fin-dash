@@ -28,6 +28,9 @@ and narrative docs for every subpackage.
 - **No project data in this repository.** It is public. Account numbers, dollar figures from real ledgers, waivers and
   receipts on real files belong in the project's data repository ([Public code, private data](../guide/deployment.md));
   tests and examples use invented values.
+- **Licensing.** The project is MIT. A new source file starts with the two SPDX lines (a test checks), and nothing is
+  copied in from elsewhere without recording its origin and license in [License notes](license.md). A pull request
+  runs a license scan that fails on any license outside its allowlist.
 - **Changelog.** Every user-visible change adds a line to `CHANGES.md` under the unreleased version, in the astropy sections:
   *New Features*, *API Changes*, *Bug Fixes*, *Other Changes and Additions*.
 

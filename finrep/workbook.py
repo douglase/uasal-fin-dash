@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# SPDX-FileCopyrightText: 2026 E Douglas, University of Arizona and contributors
 """Read UA *Monthly Financial Report* workbooks (one .xlsx per month, many sheets).
 
 Plan refs: §5.1-5.2 (profile first; fail loudly), §5.8 (export quirks), §9 (data handling),

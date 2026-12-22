@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# SPDX-FileCopyrightText: 2026 E Douglas, University of Arizona and contributors
 """Direct UA Analytics export loader: PLACEHOLDER (decision P10).
 
 Plan refs: §5.2 steps 3-9, §5.7.3 (must reproduce profiler counts/sums),

@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# SPDX-FileCopyrightText: 2026 E Douglas, University of Arizona and contributors
 """Small-cell suppression for published labor tables (plan §9).
 
 Primary suppression hides a group's dollars when it has fewer than `min_cell` people. Because the

@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# SPDX-FileCopyrightText: 2026 E Douglas, University of Arizona and contributors
 """Monte Carlo cost risk (finrep.risk, P77) on pdmbomgen's engine.
 
 Items, ties, curves, privacy roll-up, settings.

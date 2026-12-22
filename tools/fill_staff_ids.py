@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# SPDX-FileCopyrightText: 2026 E Douglas, University of Arizona and contributors
 r"""Draft ``staff_ids.csv`` (name -> UA Employee Id) from the UA payroll exports (P68).
 
 For ``staff_to_wbs.py``.

@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# SPDX-FileCopyrightText: 2026 E Douglas, University of Arizona and contributors
 """The ``fact_cost`` model: assembly, WBS roll-up and the NF 533 column arithmetic.
 
 Every table in the report is a ``groupby`` over the one long table assembled here, so the

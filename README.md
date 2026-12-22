@@ -5,6 +5,7 @@ accounting system's own extracts and a [pdmbomgen](https://github.com/douglase/p
 
 [![Tests](https://github.com/douglase/uasal-fin-dash/actions/workflows/ci.yml/badge.svg)](https://github.com/douglase/uasal-fin-dash/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![License scan](https://github.com/douglase/uasal-fin-dash/actions/workflows/scancode.yml/badge.svg)](https://github.com/douglase/uasal-fin-dash/actions/workflows/scancode.yml)
 
 **Documentation: <https://douglase.github.io/uasal-fin-dash/>**, built and deployed by GitHub Actions (see
 [docs/development/docs.md](docs/development/docs.md)). It has a manager track and a developer track.
@@ -51,5 +52,8 @@ bash scripts/build_site.sh _site && python3 -m http.server -d _site 8000
 
 ## License
 
-MIT. Vendored docsify and Prism assets in `docs/vendor/` are MIT (see `docs/development/docs.md`). This project was
-largely written with Claude Code (AI assistance disclosure).
+MIT; see [LICENSE](LICENSE). Every source file carries an `SPDX-License-Identifier: MIT` header. The vendored docsify
+and Prism files in `docs/vendor/` are MIT too, with their license texts beside them. The dependencies' licenses, where
+the example data comes from, and the license scan that runs on every pull request are in
+[docs/development/license.md](docs/development/license.md). This project was largely written with Claude Code (AI
+assistance disclosure).

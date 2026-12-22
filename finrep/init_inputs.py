@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# SPDX-FileCopyrightText: 2026 E Douglas, University of Arizona and contributors
 """`finrep init-inputs`: build the UA workbook pipeline's control workbook from its seed tables.
 
 Needs openpyxl. Writes inputs/report_inputs.xlsx with headers, EOC/boolean drop-downs, and

@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
+# SPDX-FileCopyrightText: 2026 E Douglas, University of Arizona and contributors
 """Build ua_object_codes.csv from UA Financial Services' published workbooks.
 
 Source page: https://finance.arizona.edu/accounting/object-codes/

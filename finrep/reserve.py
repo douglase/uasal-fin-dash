@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# SPDX-FileCopyrightText: 2026 E Douglas, University of Arizona and contributors
 """The reserve, and the liens and threats against it (decision P85).
 
 The terms are NASA's. The NASA Project Planning and Control Handbook (NASA/SP-2016-3424, section

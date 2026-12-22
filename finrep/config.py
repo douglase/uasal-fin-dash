@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# SPDX-FileCopyrightText: 2026 E Douglas, University of Arizona and contributors
 """Project configuration (``finrep.toml``) and fiscal-period helpers for the generic pipeline.
 
 A *project* is one directory holding a ``finrep.toml`` and the human-maintained input

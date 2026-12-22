@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# SPDX-FileCopyrightText: 2026 E Douglas, University of Arizona and contributors
 """Bridge to the pdmbomgen budget tables (plan §6.2, milestone M4).
 
 pdmbomgen's cost model of record is two CSV tables next to the CAD BOM export:

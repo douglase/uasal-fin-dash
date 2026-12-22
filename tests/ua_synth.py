@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# SPDX-FileCopyrightText: 2026 E Douglas, University of Arizona and contributors
 """Synthetic UA Analytics month-end exports for the adapter tests.
 
 Every account, person and vendor is invented.

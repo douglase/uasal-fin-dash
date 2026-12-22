@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# SPDX-FileCopyrightText: 2026 E Douglas, University of Arizona and contributors
 """Estimate-to-complete and plan rows (plan §6.1, §6.3, §3.11; milestones M5-M6).
 
 Everything here returns ``fact_cost``-shaped rows so that the single long table stays the

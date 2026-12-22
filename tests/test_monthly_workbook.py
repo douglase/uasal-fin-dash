@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# SPDX-FileCopyrightText: 2026 E Douglas, University of Arizona and contributors
 """Synthetic monthly-report workbooks reproducing every quirk found in the May/June 2026
 files (the project's verification log). No real data: workbooks are built in tmp_path."""
 

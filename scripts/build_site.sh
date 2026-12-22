@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: MIT
+# SPDX-FileCopyrightText: 2026 E Douglas, University of Arizona and contributors
 # Assemble the published documentation site into OUTDIR:
 #   docs/            the docsify shell, hand-written pages and vendored assets
 #   api/             regenerated from the numpydoc docstrings

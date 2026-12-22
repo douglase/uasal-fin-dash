@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# SPDX-FileCopyrightText: 2026 E Douglas, University of Arizona and contributors
 """`finrep build`: monthly-report workbooks -> fact_cost + receipts (plan M3, §5, §7).
 
 Offline by design: reads data/raw/*.xlsx, writes out/ (both git-ignored, §9).

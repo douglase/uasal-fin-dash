@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# SPDX-FileCopyrightText: 2026 E Douglas, University of Arizona and contributors
 """The report history, the funding runway and the variance heat map, on the Carruthers example."""
 
 import json

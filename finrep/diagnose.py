@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# SPDX-FileCopyrightText: 2026 E Douglas, University of Arizona and contributors
 """Step-by-step diagnostics for ``finrep build -c ... --verbose`` (P67).
 
 Each function returns plain text lines describing one step of :func:`finrep.project.build`: what

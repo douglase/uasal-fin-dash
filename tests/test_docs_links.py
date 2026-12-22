@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# SPDX-FileCopyrightText: 2026 E Douglas, University of Arizona and contributors
 """Every Markdown link in ``docs/`` resolves the way docsify resolves it (``relativePath: true``).
 
 A page's links are relative to that page; the sidebar's and any ``/``-prefixed link are relative

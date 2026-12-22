@@ -1,0 +1,67 @@
+# SPDX-License-Identifier: MIT
+# SPDX-FileCopyrightText: 2026 E Douglas, University of Arizona and contributors
+name: License scan
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+concurrency:
+  group: scancode-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  scancode:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install scancode-toolkit
+        # Pinned; Dependabot does not see this line, so raise the version by hand.
+        # pluggy 1.7.0 breaks hook discovery in plugincode 32.0.0.
+        run: pip install scancode-toolkit==32.5.0 cffi pluggy==1.6.0
+
+      # Four files name other projects' terms in prose; left in scope, the scanner would read
+      # those names as if the files carried those terms: the license notes page, the allowlist
+      # checker and its test, and the notice that finrep writes into each report beside the
+      # chart libraries the report carries. template-data-repo is the starting point of another
+      # repository and has no headers of its own. Patterns start with "*/" because the scanner
+      # matches them against paths that begin with the scanned folder's name; a pattern written
+      # from the repository root matches nothing. Keep comments in this file free of
+      # identifier-shaped strings: the scanner reads this file too.
+      - name: Run scancode
+        run: |
+          mkdir -p scancode-results
+          scancode --license --copyright --info \
+            --ignore '*/docs/development/license.md' \
+            --ignore '*/scripts/check_scancode_allowlist.py' \
+            --ignore '*/tests/test_scancode_allowlist.py' \
+            --ignore '*/finrep/chart_bundle_notice.txt' \
+            --ignore '*/template-data-repo/*' \
+            --ignore '*/scancode-results/*' \
+            --ignore '*/__pycache__/*' \
+            --ignore '*/.pytest_cache/*' \
+            --ignore '*/build/*' \
+            --ignore '*.egg-info' \
+            --json-pp scancode-results/scancode.json \
+            .
+
+      - name: Check against the allowlist
+        run: python scripts/check_scancode_allowlist.py scancode-results/scancode.json
+
+      - name: Upload the scancode report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: scancode-report
+          path: scancode-results/
+          retention-days: 30

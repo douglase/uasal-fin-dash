@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# SPDX-FileCopyrightText: 2026 E Douglas, University of Arizona and contributors
 """Figures F1-F21 as Vega-Altair charts (plan §2.2), following the dataviz method.
 
 Conventions (from the dataviz skill's reference palette, validated for colour-vision deficiency):
@@ -13,6 +15,7 @@ render them offline through :func:`vega_bundle_html` and :func:`embed_html`.
 from __future__ import annotations
 
 import json
+from pathlib import Path
 
 import pandas as pd
 
@@ -60,14 +63,27 @@ def theme(chart):
     )
 
 
+#: The notice written into every report beside the chart libraries it carries
+#: (``chart_bundle_notice.txt``, package data). The bundle that vl-convert builds has no notices
+#: of its own, and a report is a copy of those libraries.
+BUNDLE_NOTICE = Path(__file__).with_name("chart_bundle_notice.txt")
+
+
 def vega_bundle_html() -> str:
-    """``<script>`` tag inlining the vega-embed bundle so the exported HTML works offline."""
+    """``<script>`` tag inlining the vega-embed bundle so the exported HTML works offline.
+
+    :data:`BUNDLE_NOTICE`, naming the libraries in the bundle and their licenses, comes first.
+    """
     import vl_convert as vlc
 
     alt = _alt()
     vl = ".".join(alt.SCHEMA_VERSION.lstrip("v").split(".")[:2])
+    notice = BUNDLE_NOTICE.read_text().format(
+        vega=vlc.get_vega_version(), vegalite=vl, embed=vlc.get_vega_embed_version()
+    )
     return (
-        '<script type="module">'
+        notice
+        + '<script type="module">'
         + vlc.javascript_bundle(vl_version=vl)
         + "\nwindow.vegaEmbed = vegaEmbed;</script>"
     )

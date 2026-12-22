@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# SPDX-FileCopyrightText: 2026 E Douglas, University of Arizona and contributors
 """UA fiscal-period helpers. Plan §5.2 step 6; decision P11 (periods are the time key)."""
 
 from __future__ import annotations

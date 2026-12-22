@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# SPDX-FileCopyrightText: 2026 E Douglas, University of Arizona and contributors
 """Draft finrep's ``team_map.csv`` from the monthly staff allocation workbook (P68).
 
 finrep's ``team_map`` is keyed by ``person_id``, the UA Employee Id the payroll report carries, and

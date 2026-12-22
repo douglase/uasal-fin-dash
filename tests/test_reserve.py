@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# SPDX-FileCopyrightText: 2026 E Douglas, University of Arizona and contributors
 """The reserve against its liens and threats (finrep.reserve), on the Carruthers example."""
 
 import json

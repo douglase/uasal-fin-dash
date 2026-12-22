@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# SPDX-FileCopyrightText: 2026 E Douglas, University of Arizona and contributors
 """Checks with receipts for the generic (ledger) pipeline.
 
 R1, R2, R3, R4, R6, R10, CHK16 and warnings.

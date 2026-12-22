@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# SPDX-FileCopyrightText: 2026 E Douglas, University of Arizona and contributors
 """Assemble `fact_cost` actuals from monthly-report snapshots (plan §4, §5.2-5.5; P40-P46).
 
 Sources, in order of authority (receipts: the project's verification log, kept with its data):

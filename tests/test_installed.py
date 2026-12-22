@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# SPDX-FileCopyrightText: 2026 E Douglas, University of Arizona and contributors
 """finrep as an installed library outside any checkout, as a data repository's CI runs it.
 
 The data-repository template (``template-data-repo/``) is checked here too: its CI file, and a

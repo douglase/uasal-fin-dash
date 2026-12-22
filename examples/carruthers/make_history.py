@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
+# SPDX-FileCopyrightText: 2026 E Douglas, University of Arizona and contributors
 """Write the report history of the Carruthers example: ``history/1971-07.csv`` .. ``1971-11.csv``.
 
 A real project gets one snapshot from each month's ``finrep build`` (``[paths] history``). The

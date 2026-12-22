@@ -1,0 +1,12 @@
+<!--
+The script below is a bundle of third-party chart libraries, built by vl-convert and copied into
+this report so that it draws its charts with no network connection:
+  Vega {vega}, Vega-Lite {vegalite} and Vega-Embed {embed}: Copyright University of Washington
+    Interactive Data Lab. BSD 3-Clause License.
+    https://github.com/vega/vega/blob/main/LICENSE
+    https://github.com/vega/vega-lite/blob/main/LICENSE
+    https://github.com/vega/vega-embed/blob/main/LICENSE
+  D3 modules, used by Vega: Copyright Mike Bostock. ISC License. https://github.com/d3/d3
+  vl-convert: Copyright Jon Mease. BSD 3-Clause License. https://github.com/vega/vl-convert
+The report itself is produced by finrep (MIT License).
+-->

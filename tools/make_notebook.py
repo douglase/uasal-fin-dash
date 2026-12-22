@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
+# SPDX-FileCopyrightText: 2026 E Douglas, University of Arizona and contributors
 """Write notebooks/ua_workbook_report.ipynb (outputs empty; committed). Plan §2, M7.
 
 The notebook reads only out/ (built by `finrep build`) and never the raw workbooks.

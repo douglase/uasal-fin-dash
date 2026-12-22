@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# SPDX-FileCopyrightText: 2026 E Douglas, University of Arizona and contributors
 """Seed tests: pure Python, run in browser sessions too."""
 
 from pathlib import Path

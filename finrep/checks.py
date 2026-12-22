@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# SPDX-FileCopyrightText: 2026 E Douglas, University of Arizona and contributors
 """Validation with receipts (plan §7; GAO-20-283G electronic testing and tracing).
 
 Every check returns a CheckResult carrying its numbers, so out/checks.md is the receipt.

@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# SPDX-FileCopyrightText: 2026 E Douglas, University of Arizona and contributors
 """tools/fill_staff_ids.py and tools/staff_to_wbs.py (P68).
 
 The chain is staff allocation -> staff_ids.csv -> team_map.csv.

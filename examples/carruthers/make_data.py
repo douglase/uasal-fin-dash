@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
+# SPDX-FileCopyrightText: 2026 E Douglas, University of Arizona and contributors
 """Generate the SYNTHETIC ledger extracts for the Carruthers FUVC worked example.
 
 Writes, deterministically (fixed seed, so a rebuild is byte-identical):

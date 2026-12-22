@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# SPDX-FileCopyrightText: 2026 E Douglas, University of Arizona and contributors
 # Build the documentation site (docsify + compiled Carruthers example + pdmbomgen pages)
 # on every push to the mainline branch and deploy it to GitHub Pages through Actions.
 #

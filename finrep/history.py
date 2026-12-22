@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# SPDX-FileCopyrightText: 2026 E Douglas, University of Arizona and contributors
 """The report history: what each month's report said, kept so the next one can compare.
 
 A build overwrites ``out/``, so nothing in it remembers last month's estimate at completion. With

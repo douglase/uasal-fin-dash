@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# SPDX-FileCopyrightText: 2026 E Douglas, University of Arizona and contributors
 """Control-workbook WBS tabs.
 
 `wbs` (editable), `_lists` (hidden, CHARGEABLE_WBS) and `wbs_tree` (read-only).

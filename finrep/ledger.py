@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# SPDX-FileCopyrightText: 2026 E Douglas, University of Arizona and contributors
 """Generic ledger adapter: long-format CSV extracts -> ``fact_cost`` actuals and encumbrances.
 
 Most accounting systems can export three flat files; this adapter reads them and produces the

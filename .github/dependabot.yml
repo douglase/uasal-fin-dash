@@ -1,0 +1,24 @@
+# SPDX-License-Identifier: MIT
+# SPDX-FileCopyrightText: 2026 E Douglas, University of Arizona and contributors
+#
+# Watches the GitHub Actions used in .github/workflows/ and the Python dependencies declared in
+# pyproject.toml. Updates arrive as pull requests to review and merge. Not applied to
+# template-data-repo/requirements.txt, which installs finrep from a git address that the pip
+# ecosystem cannot bump.
+
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    labels:
+      - dependencies
+      - github-actions
+  - package-ecosystem: pip
+    directory: /
+    schedule:
+      interval: weekly
+    labels:
+      - dependencies
+      - python

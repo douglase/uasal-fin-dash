@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# SPDX-FileCopyrightText: 2026 E Douglas, University of Arizona and contributors
 """Pure-Python tests (no pandas) so they also run in browser sessions."""
 
 from finrep.periods import period_ord, ua_period_to_calendar

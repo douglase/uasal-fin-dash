@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# SPDX-FileCopyrightText: 2026 E Douglas, University of Arizona and contributors
 """Name the people whose payroll finrep could not place on the WBS (CHK04), to fix team_map.
 
 The build counts these people (CHK04) and books their labor on their account's ``default_wbs``; it

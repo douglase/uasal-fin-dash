@@ -11,7 +11,7 @@ file you read on GitHub. The published site adds generated content.
 | `docs/guide/` | the user guide (narrative, astropy-style) | hand-written |
 | `docs/api/` | the API reference, one page per module | **generated** by `tools/build_api_docs.py` from numpydoc docstrings (committed so GitHub renders it too) |
 | `docs/development/` | these pages | hand-written |
-| `docs/vendor/` | docsify 4.13.1 and Prism 1.29.0, MIT, copied from pdmbomgen's vendored set (no CDN, no fonts) | vendored |
+| `docs/vendor/` | docsify 4.13.1 and Prism 1.29.0, MIT, identical to the npm releases but for a removed font import, with their license texts ([License notes](license.md)) | vendored |
 | `_site/example/` | the compiled Carruthers reports, checks, WBS dictionary and pdmbomgen pages | **generated** by `scripts/build_site.sh` |
 | `_site/CHANGES.md` | the changelog | copied |
 

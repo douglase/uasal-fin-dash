@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# SPDX-FileCopyrightText: 2026 E Douglas, University of Arizona and contributors
 """Assemble actuals from overlapping monthly snapshots. Plan §5.3, §5.5; decision P12.
 
 PARTITION REPLACEMENT by (fiscal_year, fiscal_period), not row-level dedup:

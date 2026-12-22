@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# SPDX-FileCopyrightText: 2026 E Douglas, University of Arizona and contributors
 """Every chart builder on the example project: each returns an Altair chart that serializes."""
 
 import json
@@ -44,6 +46,12 @@ def spec(chart) -> dict:
 
 def test_html_helpers():
     bundle = G.vega_bundle_html()
+    # the report carries the chart libraries, so it names them and their licenses
+    notice = bundle.split("-->")[0]
+    assert bundle.startswith("<!--") and "{" not in notice
+    assert all(
+        name in notice for name in ("Vega-Lite", "Vega-Embed", "D3", "vl-convert", "License")
+    )
     assert "<script" in bundle and "vega" in bundle.lower()
     chart = alt.Chart(pd.DataFrame({"x": [1], "y": [2]})).mark_point().encode(x="x", y="y")
     html = G.embed_html(chart, "f0")
