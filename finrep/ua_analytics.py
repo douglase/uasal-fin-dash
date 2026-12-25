@@ -723,6 +723,17 @@ def _vendor(v) -> str:
 PURCHASING_DOCUMENTS = frozenset({"PO", "POA", "POC", "POV", "POR", "PREQ", "PRNC", "CM", "CMNC"})
 
 
+def _earn_date(pay: pd.DataFrame) -> pd.Series:
+    """Give each payroll line its pay period's last day (ISO), ``""`` when unknown (P90).
+
+    UA writes ``1900-01-01`` on lines that belong to no pay period (supplemental pay).
+    """
+    if "earn_date" not in pay.columns:
+        return pd.Series("", index=pay.index, dtype=object)
+    d = pay["earn_date"].fillna("").astype(str).str.strip()
+    return d.where(d.str.match(r"^(19[5-9]\d|2\d{3})-\d{2}-\d{2}$"), "")
+
+
 def _po_number(gl: pd.DataFrame) -> pd.Series:
     """Give each GL line of a purchasing document its purchase order number, else ``""`` (P89)."""
     if "ref_doc" not in gl.columns:
@@ -1390,6 +1401,7 @@ def to_ledger(months: list[Month]) -> Ledger:
             "hours": p["hours"].astype(float),
             "amount": p["amount"].astype(float),
             "post_date": p["post_date"],
+            "earn_date": _earn_date(p),
         }
     ).join(p[SRC])
     ctl = pd.concat([m.control.assign(_pull=i) for i, m in enumerate(months)], ignore_index=True)

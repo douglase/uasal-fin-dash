@@ -31,7 +31,7 @@ from __future__ import annotations
 import pandas as pd
 
 from finrep.checks import CENT
-from finrep.config import Project, parse_month, period_ord
+from finrep.config import Project, cal_to_fiscal, parse_month, period_ord
 from finrep.ledger import open_po_lines
 from finrep.model import columns_533, eac_rows, sort_codes, time_phased, variances
 from finrep.privacy import suppress
@@ -245,10 +245,73 @@ def t3(fact: pd.DataFrame, project: Project) -> pd.DataFrame:
     return t.reindex(order + ["TOTAL"])
 
 
-def workforce(fact: pd.DataFrame, project: Project) -> pd.DataFrame:
-    """Long workforce table by team and month: headcount, FTE-months and labor $.
+#: Hours of one full-time year (P15); a day of a pay period is this / 365.25 of a full-time year.
+FULL_TIME_YEAR_HOURS = 2080
 
-    History and forecast.
+
+def earned_fte(sal: pd.DataFrame, project: Project) -> pd.DataFrame:
+    """Average FTE per team and calendar month worked, from salary lines with an earn date (P90).
+
+    A line earned in a pay period of :attr:`Project.pay_period_days` days ending on its
+    ``earn_date`` puts ``hours / (2080 x days / 365.25)`` FTE on each day of the period; a month's
+    FTE is the sum over its days divided by the days of the month that are covered, which stops at
+    the latest earn date on file (the as-of month's last pay period may end before the month).
+    Biweekly pay posts three times in some months; counting by the month worked keeps a steady
+    full-time person at 1.0 in every month.
+
+    Parameters
+    ----------
+    sal : pandas.DataFrame
+        ``fact_cost`` salary rows (``LABOR_DIRECT``) of kind ``actual`` with ``earn_date`` set,
+        and ``team`` and ``hours``.
+    project : Project
+        Supplies the pay period length and the fiscal calendar.
+
+    Returns
+    -------
+    pandas.DataFrame
+        ``team, period_ord, month, fte`` (no rows when ``sal`` is empty).
+    """
+    cols = ["team", "period_ord", "month", "fte"]
+    if not len(sal):
+        return pd.DataFrame(columns=cols)
+    days = project.pay_period_days
+    end = pd.to_datetime(sal["earn_date"])
+    per_day = pd.to_numeric(sal["hours"], errors="coerce").fillna(0.0) / (
+        FULL_TIME_YEAR_HOURS * days / 365.25
+    )
+    rep = sal.index.repeat(days)
+    offs = pd.to_timedelta(list(range(days)) * len(sal), unit="D")
+    d = pd.DataFrame(
+        {
+            "team": sal.loc[rep, "team"].to_numpy(),
+            "day": end.loc[rep].to_numpy() - offs.to_numpy(),
+            "fte": per_day.loc[rep].to_numpy(),
+        }
+    )
+    last = end.max()
+    d = d[d["day"] <= last]
+    d["y"], d["m"] = d["day"].dt.year, d["day"].dt.month
+    g = d.groupby(["team", "y", "m"], as_index=False)["fte"].sum()
+    month_days = pd.to_datetime(dict(year=g["y"], month=g["m"], day=1)).dt.days_in_month
+    covered = [
+        min(n, last.day) if (y, m) == (last.year, last.month) else n
+        for y, m, n in zip(g["y"], g["m"], month_days)
+    ]
+    g["fte"] = g["fte"] / covered
+    fp = [cal_to_fiscal(int(y), int(m), project.fy_start_month) for y, m in zip(g["y"], g["m"])]
+    g["period_ord"] = [period_ord(*f) for f in fp]
+    g["month"] = pd.to_datetime(dict(year=g["y"], month=g["m"], day=1)).dt.strftime("%b %Y")
+    return g[cols]
+
+
+def workforce(fact: pd.DataFrame, project: Project) -> pd.DataFrame:
+    """Long workforce table by team and month: headcount, FTE and labor $.
+
+    History and forecast. Headcount and labor $ are by the month the payroll posted. FTE is by
+    the month worked when the payroll lines carry an earn date (:func:`earned_fte`, P90), so a
+    month with three biweekly pay dates is not counted as 1.5 months of effort; lines without
+    one, and the forecast, count ``fte`` in the month they are in.
 
     Returns
     -------
@@ -270,6 +333,19 @@ def workforce(fact: pd.DataFrame, project: Project) -> pd.DataFrame:
         .agg(headcount=("person_key", "nunique"), fte=("fte", "sum"))
         .reset_index()
     )
+    dated = (
+        sal["kind"].eq("actual") & sal["earn_date"].astype(str).ne("")
+        if "earn_date" in sal.columns
+        else pd.Series(False, index=sal.index)
+    )
+    if dated.any():
+        posted = (
+            sal[~dated & sal["kind"].eq("actual")].groupby(["team", "period_ord"])["fte"].sum()
+        )
+        earned = earned_fte(sal[dated], project).set_index(["team", "period_ord"])["fte"]
+        act = hc["kind"].eq("actual")
+        keys = list(zip(hc.loc[act, "team"], hc.loc[act, "period_ord"]))
+        hc.loc[act, "fte"] = [earned.get(k, 0.0) + posted.get(k, 0.0) for k in keys]
     usd = lab.groupby(["team", "period_ord"])["amount"].sum()
     hc["labor_usd"] = [
         round(usd.get((t, p), 0.0), 2) for t, p in zip(hc["team"], hc["period_ord"])

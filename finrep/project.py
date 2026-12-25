@@ -631,6 +631,7 @@ def read_fact_cost(out_dir: str | Path) -> pd.DataFrame:
         "vendor",
         "description",
         "post_date",
+        "earn_date",
         "src_file",
         "src_sheet",
         "src_sha256",

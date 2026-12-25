@@ -95,13 +95,18 @@ def test_a_folder_with_the_dump_and_the_separate_payroll_reports_counts_payroll_
 
 
 def test_key_only_payroll_columns_reach_no_output(tmp_path):
-    """Earn date and payroll document are read for the row key and stop at the month's frames."""
+    """The payroll document is read for the row key only; the earn date reaches the ledger (P90).
+
+    The earn date (a pay period's last day) lets the workforce view count FTE by the month
+    worked; the document number and type still stop at the month's frames, and no check shows
+    any of them.
+    """
     m = UA.read_month(S.write_dump(tmp_path / "m", 4, pasted=True))
     assert KEY_ONLY <= set(m.payroll.columns) and len(m.copies)  # in memory, with copies dropped
     led = UA.to_ledger([m])
-    assert not KEY_ONLY & set(led.payroll.columns)
+    assert set(KEY_ONLY) & set(led.payroll.columns) == {"earn_date"}
     for r in UA.checks([m]):
-        assert r.table is None or not KEY_ONLY & set(r.table.columns), r.check_id
+        assert r.table is None or not set(KEY_ONLY) & set(r.table.columns), r.check_id
         assert not any(k in json.dumps(r.summary) for k in KEY_ONLY), r.check_id
 
 

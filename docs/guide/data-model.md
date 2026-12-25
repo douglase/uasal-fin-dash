@@ -16,7 +16,8 @@ One row per source line after normalization. The columns every adapter must prod
 | `source` | text | `ledger_actual`, `ledger_payroll`, `ledger_encumbrance`, `ua_actual`, `ua_encumbrance`, `ua_derived`, `labor_fcst`, `nonlabor_fcst`, `hw_fcst`, `indirect_fcst`, `baseline`, `change` |
 | `kind` | text | `actual`, `encumbrance`, `forecast`, `plan` |
 | `amount` | float | USD, two decimals |
-| `fte`, `hours` | float | charged FTE-months and hours, salary rows only |
+| `fte`, `hours` | float | charged FTE-months (hours ÷ 173.33, in the month posted) and hours, salary rows only |
+| `earn_date` | text | payroll rows: the last day of the pay period the line was earned in (ISO), when the adapter gives it; the workforce view (T4, F3, F4) counts FTE by the month worked from it (P90). Local only, like every person-keyed row |
 | `spec`, `doc_number`, `vendor`, `description`, `post_date` | text | procurement attributes (`spec` ties to pdmbomgen through `po_map`) |
 | `src_file`, `src_sheet`, `src_row`, `src_sha256`, `snapshot_id` | provenance | which file, sheet and row the line came from |
 | `t2_wbs`, `t2_title`, `wbs_title`, `nasa_l2`, `l2`, `l3`, `l4` | roll-up | added by `finrep.model.rollup` |

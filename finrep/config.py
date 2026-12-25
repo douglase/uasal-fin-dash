@@ -345,6 +345,16 @@ class Project:
         """The as-of month as ``fiscal_year * 100 + fiscal_period``."""
         return period_ord(*self.as_of)
 
+    @property
+    def pay_period_days(self) -> int:
+        """``[pay_periods] days``: the length of a pay period in days (default 14).
+
+        A payroll line with an earn date (the last day of its pay period) covers this many days
+        ending on it (:func:`finrep.tables.earned_fte`, P90).
+        """
+        pp = self.cfg.get("pay_periods")
+        return int(pp.get("days", 14)) if isinstance(pp, dict) else 14
+
     def pay_periods(self, count: int | None = None) -> list[tuple[dt.date, dt.date]]:
         """Return the last ``count`` pay periods ending on or before the end of the as-of month.
 

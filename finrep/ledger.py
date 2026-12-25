@@ -12,7 +12,9 @@ Input files (paths from ``[paths]`` in ``finrep.toml``; all columns read as text
     doc_number, vendor, description[, wbs, po_number]``.
 ``payroll.csv``
     One row per payroll distribution line:
-    ``fiscal_year, fiscal_period, account, object_code, person_id, salary_or_ere, hours, amount``.
+    ``fiscal_year, fiscal_period, account, object_code, person_id, salary_or_ere, hours, amount``,
+    optionally ``post_date`` and ``earn_date`` (the last day of the pay period the line was earned
+    in, ISO; the workforce view counts FTE by the months worked, P90).
     ``person_id`` is hashed with a local salt at read time (never published); hours on
     ``SALARY`` rows give FTE-months (hours / 173.33, decision P15).
 ``encumbrances.csv``
@@ -73,6 +75,7 @@ FACT_COLUMNS = [
     "vendor",
     "description",
     "post_date",
+    "earn_date",
     "src_file",
     "src_sheet",
     "src_row",
@@ -724,6 +727,11 @@ def _payroll_rows(
     lab["post_date"] = (
         lab["post_date"].fillna("").astype(str) if "post_date" in lab.columns else ""
     )
+    # optional last day of the pay period each line was earned in: the workforce view counts
+    # FTE in the months worked, not the months paid (P90)
+    lab["earn_date"] = (
+        lab["earn_date"].fillna("").astype(str) if "earn_date" in lab.columns else ""
+    )
     _sources(lab, ledger, "payroll")
     return lab.drop(columns=["person_id"]), f04
 
@@ -796,7 +804,7 @@ def _assemble(
         df["product"] = df["account"].map(ac["product"])
         df["in_scope"] = df["account"].map(ac["in_scope"]).astype(str).str.lower().eq("true")
         df["snapshot_id"] = 0
-        for c in ("object_name", "description", "vendor", "doc_number", "post_date"):
+        for c in ("object_name", "description", "vendor", "doc_number", "post_date", "earn_date"):
             if c not in df.columns:
                 df[c] = ""
     cols = FACT_COLUMNS + ["wbs_rule"]  # dropped by build_fact_actuals unless explain

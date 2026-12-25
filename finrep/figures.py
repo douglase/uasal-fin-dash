@@ -371,7 +371,7 @@ def _highlight_width(pick, hover):
 
 
 def f4_teams(workforce: pd.DataFrame, project, order: list[str]):
-    """F4: FTE-months charged per team, every team on one full-width chart.
+    """F4: FTE-months worked per team, every team on one full-width chart.
 
     Each team keeps a fixed colour **and** a fixed dash pattern, so the lines stay apart in print
     and for colour-blind readers. History runs to the as-of month at full opacity with point
@@ -391,7 +391,7 @@ def f4_teams(workforce: pd.DataFrame, project, order: list[str]):
     )
     base = alt.Chart(w).encode(
         x=month_axis(order, title="Month"),
-        y=alt.Y("fte:Q", title="FTE-months charged (hours ÷ 173.33)", axis=alt.Axis(format=".1f")),
+        y=alt.Y("fte:Q", title="FTE-months worked (P90)", axis=alt.Axis(format=".1f")),
         color=color,
         strokeDash=dash,
         detail="phase:N",
@@ -440,7 +440,7 @@ def f4_teams(workforce: pd.DataFrame, project, order: list[str]):
         width=900,
         height=360,
         title=alt.Title(
-            f"F4. FTE-months charged per team by month: history through "
+            f"F4. FTE-months worked per team by month: history through "
             f"{project.as_of_label} (left of the dotted line), forecast after it",
             subtitle="Hover to preview a team; click a line or legend entry to keep it "
             "highlighted; shift-click to add another; double-click to clear.",
@@ -451,7 +451,7 @@ def f4_teams(workforce: pd.DataFrame, project, order: list[str]):
 
 
 def f3_overall(workforce: pd.DataFrame, project, order: list[str]):
-    """F3: all teams together: FTE-months charged and headcount by month.
+    """F3: all teams together: FTE-months worked and headcount by month.
 
     History solid, forecast dashed.
     """
@@ -481,9 +481,9 @@ def f3_overall(workforce: pd.DataFrame, project, order: list[str]):
     return alt.hconcat(
         panel(
             "fte",
-            "FTE-months charged (hours ÷ 173.33)",
+            "FTE-months worked (by pay period, P90)",
             ",.1f",
-            "F3. All teams: FTE-months charged per month",
+            "F3. All teams: FTE-months worked per month",
         ),
         panel(
             "headcount", "People with salary charges", ",d", "F3. All teams: headcount per month"
